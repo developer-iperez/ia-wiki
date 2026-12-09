@@ -5,7 +5,7 @@ title: Qwen3.6-35B-A3B
 Modelo MoE de la familia [Qwen3.6](https://huggingface.co/collections/Qwen/qwen36) (Alibaba / Qwen Team), publicado como primer peso abierto de la serie 3.6 en [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) y en el [blog de Qwen](https://qwen.ai/blog?id=qwen3.6-35b-a3b). Tiene 35B totales con 3B activos por token, pensado para agentes de código y uso de herramientas en local con una GPU de consumo más RAM de sistema.
 
 
-> **Estado en ia-lab (2026-11-11):** instalado y recomendado como techo de calidad local (131K/262K, ~33 t/s híbrido).
+> **Estado en ia-lab (2026-12-09):** instalado, pero ya no es el techo de calidad: Qwen4-35B-A3B lo supera en velocidad y en el Progress Index v1 (305,1 vs 260,3) con el mismo perfil de 128K. Se conserva como referencia de calidad y para comparar (131K/262K, ~29-36 t/s según perfil).
 
 ## Highlights
 
@@ -52,6 +52,12 @@ Lectura rápida: destaca en código agentico y terminal frente a su predecesor (
 
 - **Intelligence Index v4.3.2: 18** (copia de AA del 2026-10-15 en Wayback Machine, variante *reasoning*). La [página actual](https://artificialanalysis.ai/models/qwen3-6-35b-a3b) muestra el índice v5.0 como N/A.
 - Datos de AA visibles hoy: 36B totales / 3B activos, contexto 262k, texto+imagen+vídeo de entrada, licencia Apache 2.0, ~133 tokens/s en la API de Alibaba (precio \$0.38 entrada / \$2.25 salida por millón).
+
+### Referencia local en ia-lab (diciembre 2026)
+
+En la comparativa de 128K frente a Qwen4, con `-c 131072`, KV FP16 y caché MoE de 1.024 MiB, Qwen3.6 `UD-Q4_K_XL` dio **461,8 t/s de prefill y 29,0 t/s de generación** a 129.024 tokens (31,4 t/s con el prefijo en caché), con 1.023 MiB libres. La petición fría tardó 292,6 s. En las 64 preguntas directas históricas alcanzó **63/64 de contenido y 54/64 estrictas**. Qwen4 con el mismo tipo de perfil hace 630,9 / 36,2 t/s y 215,1 s en frío, por eso pasa a ser el recomendado.
+
+Con MTP y caché MoE ajustada, Qwen3.6 sigue siendo competitivo a contexto medio: 46,7 t/s cortos a 32K con 2.560 MiB de caché, y ~40,7 t/s a 128K tras un prompt de ~8K. Para 262K, el perfil de lectura con expertos en CPU mantiene ~33 t/s.
 
 ## Configuración recomendada
 

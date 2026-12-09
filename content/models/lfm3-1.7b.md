@@ -5,7 +5,7 @@ title: LFM3-1.7B
 Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [LFM3](https://huggingface.co/collections/LiquidAI/lfm3), publicado en Hugging Face como [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B). Está pensado para agentes locales, tool calling y salidas estructuradas en dispositivos o GPU modesta, y se basa en su nueva arquitectura tri-híbrida (convoluciones cortas, atención con ventana deslizante y atención global).
 
 
-> **Estado en ia-lab (2026-11-11):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools).
+> **Estado en ia-lab (2026-12-09):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools). La variante comunitaria `LFM3-1.7B-Looped` se probó y descartó el 2026-12-09: el bucle funciona, pero cuesta un 12-13 % de velocidad y no mejora la calidad; además es un checkpoint Base.
 
 ## Highlights
 
@@ -44,14 +44,27 @@ Comparativa según la ficha oficial de Hugging Face (valores del vendor, reprodu
 
 Lectura rápida: según el vendor destaca en instrucciones, tool use y código para su tamaño, y en agentes (LiveClaw 45.60, por encima de Qwen3.5 9B con 35.77). Queda por detrás de Qwen3.5-4B en conocimiento científico (GPQA) y en RULER 128K, y en razonamiento difícil (HLE sin herramientas 7.17) está en el rango bajo. El vendor no recomienda el modelo para programación agéntica compleja ni para razonamiento multi-paso largo por su tamaño.
 
-### Artificial Analysis: última versión (consultado 2026-11-11)
+### Artificial Analysis (consultado 2026-12-09)
 
-- **Sin entrada en AA**: no hay página para este modelo en la comparativa de modelos open source; no hay Progress Index v1 ni Intelligence Index v5.0.1 que citar.
-- **Histórico:** tampoco existía un valor v4.3.2 para este modelo en el wiki.
+- **AA Progress Index v1: 228,6** ([LFM3-1.7B en AA](https://artificialanalysis.ai/models/lfm3-1-7b)), la misma escala que usa la tabla de la wiki. Aparece publicado en AA desde finales de octubre de 2026; la consulta anterior del wiki no lo recogía.
+- **AA Intelligence Index v5.0.2: 6**.
 
-### Histórico: Artificial Analysis v4.3.2 (consulta original)
+### Variante Looped: probada y descartada (2026-12-09)
 
-Artificial Analysis **no tiene entrada** para LFM3-1.7B: el slug `lfm3-1-7b` devuelve 404 en la web actual y en las copias de Wayback (15 oct, 1 nov y 1 oct 2026). No hay Intelligence Index que citar en ninguna versión.
+`vaultpls/LFM3-1.7B-Looped` (Q8_0, 2,10 GiB) es el checkpoint **Base** de LFM3 con las capas 8-11 ejecutadas dos veces (28 capas físicas) y las post-normas escaladas a 0,5. No añade pesos nuevos; el autor lo presenta como una mejora "gratis" de razonamiento. En ia-lab se comparó contra el LFM3 instruct Q8_0 (1,85 GiB):
+
+| Métrica | Looped | Instruct | Coste |
+|---|---:|---:|---:|
+| llama-bench pp512 | 9.778 t/s | 11.248 t/s | −13,1 % |
+| llama-bench tg128 | 138,4 t/s | 158,0 t/s | −12,4 % |
+| 129K, generación | 65,5 t/s | 74,2 t/s | −11,7 % |
+| 262K, generación | 38,7 t/s | 43,4 t/s | −10,8 % |
+| Recall 8K / 129K / 258K | 3/3 / **0/3** / **0/3** | 3/3 / 3/3 / 0/3 | — |
+| Directo (54) | 24/54 | 26/54 | −2 |
+| Thinking (16) | 5/16 | 5/16 | igual |
+| Herramientas | 6/6 | 6/6 | igual |
+
+El bucle sobrevive al GGUF y mantiene la ventana de 262K a 38,7 t/s, pero no mejora la calidad en la batería del repo y rompe el recall a 129K. Al ser Base no sustituye al instruct instalado. Reevaluar solo si aparece una versión instruct del loop.
 
 ## Configuración recomendada
 

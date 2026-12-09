@@ -5,7 +5,7 @@ title: Gemma 4 26B-A4B
 Modelo MoE de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4) (Google DeepMind), publicado en Hugging Face como [google/gemma-4-26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B). Es la variante de tamaño medio-grande orientada a servidores y workstations de consumo: con 25,2B totales pero solo 3,8B activos por token, responde casi a la velocidad de un 4B, con calidad cercana al denso 31B.
 
 
-> **Estado en ia-lab (2026-11-11):** instalado y mantenido como opción pesada para 262K; Qwen3.6-35B-A3B lo supera en calidad/contexto y es el recomendado.
+> **Estado en ia-lab (2026-12-04):** retirado para liberar espacio, no descartado. Se probó la versión QAT Q4_0 con el asistente MTP: a 128K subió de 35,9 a 48,8 t/s tras 12.208 tokens y dejó 842 MiB libres. Qwen3.6 y Qwen4 cubren su hueco con más margen.
 
 ## Highlights
 
@@ -52,6 +52,17 @@ Lectura rápida: frente al 31B denso pierde poco en conocimiento, ciencia y mate
 
 - **Intelligence Index v4.3.2: 17 (estimado por AA)** para la variante *reasoning* y **13 (estimado)** para *non-reasoning* (copia de AA del 2026-10-15 en Wayback Machine). En la web actual ambas muestran el índice v5.0 como N/A.
 - Datos que AA publica hoy: 25,2B totales / 3,8B activos, contexto 256K, licencia Apache 2.0, velocidad de salida ~100 tok/s (reasoning) y ~119 tok/s (non-reasoning), precio ~\$0,10 / \$0,34 por millón de tokens de entrada/salida (reasoning).
+
+### Pruebas locales con QAT y MTP (noviembre-diciembre 2026)
+
+Se retiraron `gemma-4-26B_q4_0-it.gguf` (13,45 GiB) y el asistente MTP Q8_0 (441 MiB). El benchmark base con b12283 dio **664,0 t/s de prefill y 46,7 t/s de generación** a contexto corto. Con b12359 y la versión QAT:
+
+| Perfil | Contexto | Generación | VRAM libre |
+|---|---:|---:|---:|
+| MTP + caché MoE 3.072 MiB | 32K FP16 | **~59 t/s** corto (vs. 40 sin MTP) | — |
+| MTP + caché MoE 1.024 MiB | 128K FP16 | **48,8 t/s** tras 12.208 tokens (vs. 35,9) | 842 MiB |
+
+También se verificaron llamadas a herramientas de ficheros y web a 32K con `-ncmoe 24`. El modelo se retiró el 2026-12-04 para liberar disco, no por mal rendimiento: Qwen3.6 y Qwen4 ofrecen más contexto y mejor índice con menos espacio.
 
 ## Configuración recomendada
 
