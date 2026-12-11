@@ -1,5 +1,12 @@
 ---
 title: <Nombre del modelo>
+description: <Una frase con el resumen del modelo>
+tags:
+  - modelos
+  - <moe|denso|hibrido>
+  - <multimodal|solo-texto>
+  - contexto-largo # solo si el contexto nativo es >= 256K
+  - <instalado|probado|retirado|descartado>
 ---
 
 <Frase de contexto: familia/organización, enlace a la fuente (HF/blog), y para qué tamaño/caso está pensado (ej. "ejecución local en una GPU modesta").>
