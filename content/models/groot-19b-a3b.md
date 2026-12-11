@@ -27,16 +27,12 @@ Modelo de razonamiento de [GrootTeam](https://huggingface.co/GrootTeam), publica
 - **MTP de 0,4B**: el GGUF Q4 oficial integra su propio borrador; con tres propuestas llega a ~98 t/s con el prefijo en caché a 8K.
 - **Multimodal texto + imagen**, licencia Apache 2.0 y pesos BF16, FP8, NVFP4 y GGUF.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~19B totales, ~3B activos (MoE, 128 enrutados + 1 compartido, 8 activos) + 0,4B MTP |
 | Capas | 40: 30 de atención lineal + 10 de atención completa; hidden 2.048 |
-| Contexto nativo | 262.144 tokens (256K) |
 | Contexto extendido | ~1M con YaRN (documentado en la ficha) |
-| Modalidad | texto + imagen (entrada); salida solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp / Ollama / LM Studio (GGUF oficial) |
 
 ## Resumen esquemático de benchmarks

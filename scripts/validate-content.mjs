@@ -122,6 +122,25 @@ function check(rel) {
       );
     if (!text.includes("> [!abstract] De un vistazo"))
       errors.push(`${rel}: falta el bloque "De un vistazo"`);
+    if (!text.includes("## Detalle técnico"))
+      errors.push(`${rel}: falta la sección "Detalle técnico"`);
+    if (text.includes("## Parámetros, contexto y tipo de inferencia"))
+      errors.push(
+        `${rel}: usa la sección antigua "Parámetros, contexto y tipo de inferencia"`,
+      );
+    const detail =
+      /## Detalle técnico\n([\s\S]*?)(?=\n## |\Z)/.exec(text)?.[1] ?? "";
+    for (const key of [
+      "Parámetros",
+      "Contexto nativo",
+      "Modalidad",
+      "Licencia",
+    ]) {
+      if (new RegExp(`^\\|\\s*${key}\\s*\\|`, "m").test(detail))
+        errors.push(
+          `${rel}: "${key}" duplicado en Detalle técnico (ya está en De un vistazo)`,
+        );
+    }
   }
 
   if (rel.startsWith("agentes/opencode/") && !tags.includes("opencode"))
@@ -142,7 +161,58 @@ function check(rel) {
   }
 }
 
+function checkComparisonTable() {
+  const indexPath = path.join(ROOT, "models/index.md");
+  if (!fs.existsSync(indexPath)) {
+    errors.push("models/index.md: no existe");
+    return;
+  }
+  const text = fs.readFileSync(indexPath, "utf8");
+  const section = /## Comparativa\n([\s\S]*?)(?=\n## |\Z)/.exec(text)?.[1];
+  if (!section) {
+    errors.push("models/index.md: falta la sección Comparativa");
+    return;
+  }
+
+  const rows = section
+    .split("\n")
+    .filter(
+      (line) =>
+        line.startsWith("|") &&
+        !/^\|\s*-+/.test(line) &&
+        !/\|\s*Modelo\s*\|/.test(line),
+    );
+  const linked = new Set();
+  for (const row of rows) {
+    const match = /^\|\s*<a href="(?:\.\/)?([^"]+)"/.exec(row);
+    if (!match) {
+      errors.push(
+        "models/index.md: fila de la comparativa sin enlace al modelo",
+      );
+      continue;
+    }
+    linked.add(match[1]);
+  }
+
+  const modelFiles = new Set(
+    fs
+      .readdirSync(path.join(ROOT, "models"))
+      .filter((file) => file.endsWith(".md") && file !== "index.md")
+      .map((file) => file.slice(0, -3)),
+  );
+
+  for (const slug of modelFiles) {
+    if (!linked.has(slug))
+      errors.push(`models/index.md: falta ${slug} en la comparativa`);
+  }
+  for (const slug of linked) {
+    if (!modelFiles.has(slug))
+      errors.push(`models/index.md: enlace a ${slug} sin ficha`);
+  }
+}
+
 walk(ROOT);
+checkComparisonTable();
 
 if (warnings.length) {
   console.warn(`Avisos (${warnings.length}):`);

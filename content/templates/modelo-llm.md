@@ -23,16 +23,12 @@ tags:
 
 - <3-5 bullets con los rasgos diferenciales del modelo: arquitectura, entrenamiento, capacidades destacadas>
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | <total, denso o MoE (activos/totales)> |
 | Capas | <nº capas, tipo de bloques si es relevante (híbrido, MoE, etc.)> |
-| Contexto nativo | <tokens> |
 | Contexto extendido | <si aplica, método (YaRN, etc.)> |
-| Modalidad | <texto / texto+imagen / texto+imagen+vídeo> |
-| Licencia | <licencia> |
 | Frameworks de inferencia | <vLLM, SGLang, Transformers, llama.cpp, etc.> |
 
 ## Resumen esquemático de benchmarks

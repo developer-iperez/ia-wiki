@@ -27,16 +27,12 @@ Modelo denso de [SparkLLM / XHToken](https://huggingface.co/XHToken) publicado e
 - **Fuerte en agentes y código para su tamaño**: BFCL-V4 71,8, τ²-bench 86,9, MCP-Atlas 62,4, BrowseComp 53,1 y SWE-bench Verified 62,8 según el vendor, por encima de varios 9B.
 - **Solo texto**, inglés y chino, licencia Apache 2.0 y GGUF oficial para llama.cpp/Ollama/LM Studio.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 4,11B densos (BF16) |
 | Capas | 36: 27 de atención con ventana deslizante + 9 de atención completa (3:1) |
-| Contexto nativo | 1.048.576 tokens (1M) |
 | Contexto extendido | no aplica; el nativo ya es 1M |
-| Modalidad | solo texto (inglés y chino) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp, Ollama, LM Studio, MLX, Ascend NPU |
 
 ## Resumen esquemático de benchmarks

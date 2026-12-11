@@ -27,15 +27,11 @@ Modelo de la familia [LFM2.5](https://www.liquid.ai/blog/lfm2-5-2-6b) (Liquid AI
 - **Inferencia muy eficiente**: 220 tok/s en Apple M5 Max y 113 tok/s en CPU AMD Ryzen, con menos de 2.5 GB de memoria; en GPU (H100) alcanza cerca de 15K tokens/s de salida en alta concurrencia.
 - **16 idiomas soportados**, incluido español.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 2.69 B (denso) |
 | Capas | 30 (22 bloques de convolución corta "double-gated" + 8 de atención GQA) |
-| Contexto nativo | 131.072 tokens (128K) |
-| Modalidad | solo texto (`text-generation`), conversacional |
-| Licencia | LFM Open License 1.0 (`license: other`, ver `LICENSE` del repo) |
 | Frameworks de inferencia | Transformers (≥5.0.0), vLLM, SGLang, llama.cpp (GGUF), MLX (Apple Silicon), LM Studio, ONNX Runtime |
 
 ## Resumen esquemático de benchmarks

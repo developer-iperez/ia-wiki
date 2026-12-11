@@ -27,16 +27,12 @@ Modelo MoE multimodal de la familia [Qwen4](https://huggingface.co/collections/Q
 - **Multimodal**: texto, imagen y vídeo de entrada; salida solo texto. Niveles de razonamiento `off`, `low`, `high` (por defecto) y `xhigh` mediante `reasoning_effort`.
 - **MTP integrado**: una capa de multi-token prediction entrenada en varios pasos, con hasta tres propuestas por paso; en local acelera la decodificación a ventana casi llena.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 35B totales, ~3B activos (MoE, 256 expertos, 8 enrutados + 1 compartido) + ~20,5B PLE + ~2B MTP |
 | Capas | 40: 30 Gated DeltaNet + 10 Qwen Sparse Attention, cada una seguida de MoE; 4 streams residuales con *gated residual* |
-| Contexto nativo | 1.048.576 tokens (1M) |
 | Contexto extendido | no aplica; el nativo ya es 1M |
-| Modalidad | texto + imagen + vídeo (entrada); salida solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, TokenSpeed, llama.cpp, Ollama, Unsloth, MLX-VLM, LiteRT-LM |
 
 ## Resumen esquemático de benchmarks

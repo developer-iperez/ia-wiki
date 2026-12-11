@@ -27,16 +27,12 @@ Modelo de la familia [K2-Horizon](https://ifm.ai/blog/k2/) (Institute of Foundat
 - **Totalmente abierto**: pesos, datos de entrenamiento, receta, código de entrenamiento y checkpoints intermedios.
 - **Solo texto y solo inglés**, licencia Apache 2.0.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 36B totales, 4B activos por token (MoE, 100 expertos, top-8 + 1 compartido; MoVA 64 expertos, top-4) |
 | Capas | 48; hidden 2.560, GQA 32 cabezas Q / 8 KV, head_dim 128, RoPE theta 10M |
-| Contexto nativo | 524.288 tokens (512K) |
 | Contexto extendido | no documentado (el nativo ya es 512K) |
-| Modalidad | solo texto → texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | vLLM, SGLang, Transformers (con `trust_remote_code`), GGUF de la comunidad para llama.cpp |
 
 ## Resumen esquemático de benchmarks

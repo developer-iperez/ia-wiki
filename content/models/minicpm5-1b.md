@@ -27,16 +27,12 @@ Primer modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbm
 - **Datos abiertos**: pretrain con Ultra-FineWeb y UltraData-Math, SFT con UltraData-SFT-2605, y gestión de datos por niveles según [Tiered Data Management](https://arxiv.org/pdf/2602.09003).
 - **Tool-use con parser dedicado**: emite tool calls estilo XML; SGLang lo convierte a `tool_calls` de OpenAI con `--tool-call-parser minicpm5`. En llama.cpp (GGUF) también sale como `tool_calls` estándar según las pruebas locales de ia-lab.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 1.080.632.832 totales (679.552.512 sin embeddings), denso |
 | Capas | 24, GQA con 16 heads Q y 2 KV |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | no documentado (nativo 128K) |
-| Modalidad | solo texto (`text-generation`), EN + ZH |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers (>=5.6), vLLM (>=0.21), SGLang (>=0.5.12), llama.cpp (GGUF), Ollama, LM Studio, MLX, LiteRT-LM, ArcLight |
 
 ## Resumen esquemático de benchmarks

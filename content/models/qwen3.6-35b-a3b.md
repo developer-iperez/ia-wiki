@@ -28,16 +28,12 @@ Modelo MoE de la familia [Qwen3.6](https://huggingface.co/collections/Qwen/qwen3
 - **Multimodal**: encoder de visión integrado (imagen y vídeo, entrada); la salida es solo texto.
 - **Contexto largo**: 262.144 tokens nativos, ampliable a ~1.010.000 con YaRN (con la advertencia de la ficha sobre escalado estático).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 35B totales, 3B activos (MoE, 256 expertos, 8 enrutados + 1 compartido) |
 | Capas | 40; híbrido Gated DeltaNet + Gated Attention, ambos seguidos de MoE |
-| Contexto nativo | 262.144 tokens (262K) |
 | Contexto extendido | hasta ~1.010.000 tokens con YaRN (`factor` 4.0, configurable) |
-| Modalidad | texto + imagen + vídeo (entrada), salida solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM (≥0.19), SGLang (≥0.5.10), KTransformers; GGUF para llama.cpp/Ollama/LM Studio es de la comunidad (no documentado en la ficha oficial) |
 
 ## Resumen esquemático de benchmarks

@@ -27,16 +27,12 @@ Modelo compacto de razonamiento de la familia [Granite 4.2](https://huggingface.
 - **12 idiomas testados**, incluido español (el rendimiento puede variar fuera del inglés).
 - **Integración directa con harnesses agénticos**: recetas oficiales para OpenCode, Pi y OpenHands contra su API OpenAI-compatible.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 3B (denso, BF16) |
 | Capas | 40, Transformer denso con GQA (40 heads, 8 KV), RoPE θ=10M, MLP SwiGLU 8192 |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | hasta 512K |
-| Modalidad | solo texto (`text-generation`), conversacional |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM (parser propio `granite_thinking_parser`), SGLang, llama.cpp (GGUF de la comunidad), Ollama/LM Studio |
 
 ## Resumen esquemático de benchmarks

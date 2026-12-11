@@ -26,16 +26,12 @@ Modelo MoE on-device de [Liquid AI](https://www.liquid.ai/), publicado en [Liqui
 - **Drafter DSpark** opcional de 328M para decodificación especulativa (~2,5× con salidas idénticas).
 - **Licencia LFM Open License 1.0** (uso comercial con condiciones).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 8,3B totales, 1,5B activos (MoE, 32 expertos, top-4) |
 | Capas | 24: 18 convoluciones con doble gate + 6 atención GQA (32 Q / 8 KV) |
-| Contexto nativo | 128.000 tokens |
 | Contexto extendido | no documentado |
-| Modalidad | solo texto → texto |
-| Licencia | LFM Open License 1.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp (GGUF oficial), ONNX, MLX |
 
 ## Resumen esquemático de benchmarks

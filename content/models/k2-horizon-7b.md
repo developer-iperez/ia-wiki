@@ -28,16 +28,12 @@ Modelo medio de la familia [K2-Horizon](https://huggingface.co/collections/IFM/k
 - **Razonamiento siempre activo con nivel configurable**: `reasoning_effort` (high por defecto; medium/low vía `chat_template_kwargs`) y el pensamiento se devuelve en `reasoning_content`.
 - **Tool-calling con parser dedicado**: formatos `xml` (defecto), `json` y `xml_typed`; en vLLM y SGLang se usa `--tool-call-parser k2_horizon`.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~7B denso según la ficha (el GGUF figura como 9B al contar embeddings y cabezales) |
 | Capas | 36, GQA con 32 heads Q y 8 KV, head_dim 128 (dato de ia-lab, no de la ficha) |
-| Contexto nativo | 524.288 tokens (512K) |
 | Contexto extendido | no documentado (nativo 512K) |
-| Modalidad | solo texto (entrada y salida) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | llama.cpp (GGUF, build con soporte `k2-horizon`, mainline desde b11454), vLLM, SGLang, Transformers, Ollama, LM Studio, Jan, Docker Model Runner |
 
 ## Resumen esquemático de benchmarks

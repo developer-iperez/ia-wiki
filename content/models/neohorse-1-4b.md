@@ -28,16 +28,12 @@ Modelo de [TokenRhythm](https://huggingface.co/TokenRhythm), publicado en Huggin
 - **Ganancia media reportada**: 64,87 de media en diez benchmarks frente a 58,94 de Qwen3.5-4B (+5,93), según el vendor.
 - **Solo texto, con formato GGUF**: los pesos de visión no se incluyen; hay GGUF BF16/F16 y cuantizaciones Q8_0, Q5_K_M y Q4_K_M para llama.cpp, Ollama y LM Studio.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~4B (denso); el GGUF Q4_K_M cargado localmente reporta 4,21B. La ficha no da el número exacto |
 | Capas | no documentado en la ficha; la arquitectura es la de Qwen3.5-4B (`qwen3_5_text`, `qwen35` en GGUF) |
-| Contexto nativo | 262.144 tokens |
 | Contexto extendido | hasta 1.010.000 tokens (la ficha no detalla el método; hereda el de Qwen3.5) |
-| Modalidad | solo texto (entrada y salida); sin pesos de visión |
-| Licencia | Apache 2.0 (conserva el aviso de copyright de Alibaba Cloud) |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp (GGUF), Ollama, LM Studio, Docker Model Runner |
 
 ## Resumen esquemático de benchmarks

@@ -27,16 +27,12 @@ Modelo MoE de [OpenBMB](https://huggingface.co/openbmb) publicado el 3 de diciem
 - **Calidad de razonamiento alta para su tamaño**: 7/8 en la batería de razonamiento de ia-lab con thinking (4/4 en los problemas de razonamiento), frente a 16/27 en modo directo; tool calling correcto solo con thinking.
 - **IMO/CMO**: el vendor certifica oro en CMO 2026 (123/126) y 32 puntos en IMO 2026, por encima de la línea de oro (29).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 15B totales, 2,5B activos (MoE, 160 expertos, 16 enrutados + 1 compartido) |
 | Capas | 28: capa 0 densa (MLP 8.192) + 27 MoE; hidden 2.048; GQA 32Q/2KV |
-| Contexto nativo | 524.288 tokens (512K) |
 | Contexto extendido | no aplica; el nativo ya es 512K |
-| Modalidad | solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp / Ollama / LM Studio, MLX, iOS |
 
 ## Resumen esquemático de benchmarks

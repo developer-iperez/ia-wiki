@@ -28,16 +28,12 @@ Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publi
 - **Contexto nativo amplio**: 262.144 tokens, extensible hasta ~1.010.000 con YaRN (estático).
 - **Tool-use reforzado**: la ficha oficial destaca el rendimiento en tool calling y agentes (BFCL-V4, TAU2-Bench), con parser `qwen3_coder` en SGLang y vLLM.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~9B denso (ficha oficial: 9B en el modelo de lenguaje; el visor de HF muestra 10B en safetensors) |
 | Capas | 32: 8 bloques × (3 × Gated DeltaNet → FFN, 1 × Gated Attention → FFN); 16 heads Q / 4 KV en atención completa |
-| Contexto nativo | 262.144 tokens (256K) |
 | Contexto extendido | hasta 1.010.000 tokens con YaRN (`factor` 4.0, configuración en `config.json` o vía `--hf-overrides` en vLLM) |
-| Modalidad | texto + imagen + vídeo de entrada, salida solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, KTransformers (oficiales); llama.cpp/Ollama vía GGUF de terceros (no documentado en la ficha oficial) |
 
 ## Resumen esquemático de benchmarks

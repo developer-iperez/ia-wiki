@@ -28,16 +28,12 @@ Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publi
 - **Cobertura de 201 idiomas y dialectos**.
 - **Modo "thinking" por defecto**: genera un bloque `<think>...</think>` antes de la respuesta final (se puede desactivar, ver más abajo).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~4.66 B (denso, **no** es Mixture-of-Experts — a diferencia de otros modelos Qwen con sufijo "A", este es un modelo denso) |
 | Capas | 32, en bloques de 8 × (3 × [Gated DeltaNet → FFN] → 1 × [Atención completa → FFN]) — mayoría de capas con atención lineal y una de cada cuatro con atención completa |
-| Contexto nativo | 262.144 tokens |
 | Contexto extendido | hasta 1.010.000 tokens vía YaRN (escalado de RoPE), soportado por transformers/vLLM/SGLang/KTransformers |
-| Modalidad | texto + imagen + vídeo → texto (`image-text-to-text`) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Hugging Face Transformers, vLLM, SGLang, KTransformers |
 
 ## Resumen esquemático de benchmarks

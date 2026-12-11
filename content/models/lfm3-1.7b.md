@@ -28,20 +28,15 @@ Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [L
 - **Especialización rápida**: recetas de SFT, DPO, GRPO y CPT con TRL en un solo GPU (cookbook de Liquid AI).
 - **Formatos amplios**: BF16, FP8, NVFP4, GGUF, MLX 4 bits y ONNX. Vocabulario de 128K tokens y 16 idiomas declarados.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 1,73B denso (checkpoint post-entrenado, solo texto) |
 | Capas | 24: 13 convoluciones cortas con puertas, 5 de atención con ventana deslizante, 6 de atención global |
-| Contexto nativo | 256K tokens (entrada + salida) según la ficha oficial |
 | Contexto extendido | no aplica (el 256K es el contexto de la ficha; ver nota de uso práctico abajo) |
-| Modalidad | solo texto; 16 idiomas declarados (incluye español, EN, ZH, FR, DE, IT, JA, KO, PT, AR, VI, TH, ID, HI, RU, PL) |
-| Licencia | LFM Open License v1.0 (licencia propia de Liquid AI, no Apache 2.0) |
 | Frameworks de inferencia | vLLM, SGLang, Transformers (`trust_remote_code=True`), llama.cpp / Ollama / LM Studio (GGUF), MLX, ONNX Runtime, Docker Model Runner |
 
 Nota de uso práctico (datos locales, no del vendor): en la prueba local con llama.cpp y GGUF Q4_K_M, el recall verificado fue 3/3 a 100K con `-c 131072`; el 256K nativo no se ha probado.
-
 ## Resumen esquemático de benchmarks
 
 Comparativa según la ficha oficial de Hugging Face (valores del vendor, reproducidos por Liquid AI; no verificados de forma independiente). Escala 0–100:

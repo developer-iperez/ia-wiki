@@ -27,16 +27,12 @@ Modelo de la familia [Ling 3.0](https://huggingface.co/collections/inclusionAI/l
 - **Nativo para agentes**: parsers propios de razonamiento y tool-calling (`ling3` en SGLang/vLLM), function calling nativo y prompt caching; validado en más de 10.000 entornos interactivos a nivel de familia.
 - **Licencia MIT** (la más permisiva del wiki) y tres precisiones oficiales (BF16, FP8, INT4) más cuantizaciones GGUF de la comunidad.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 7.9B MoE (1.3B activos por token: 8 expertos enrutados + 1 compartido de 128) |
 | Capas | bloques de 4 × (3 × KDA lineal-recurrente + 1 × MLA latente 576-dim); nº total no publicado |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | hasta 262.144 tokens (256K) vía YaRN (factor 2.0), soportado por SGLang/vLLM |
-| Modalidad | solo texto (`text-generation`), conversacional |
-| Licencia | MIT |
 | Frameworks de inferencia | SGLang (imagen docker y cookbook oficiales), vLLM (compilar desde fuente, `trust-remote-code`), Ollama (PR #17643, vía MLX en Apple Silicon, compilar desde fuente), llama.cpp (GGUF de la comunidad), APIs (OpenRouter, Vercel AI Gateway) |
 
 ## Resumen esquemático de benchmarks

@@ -26,16 +26,12 @@ Modelo denso de [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM3-3B),
 - **Tool calling** en formato XML o Python, documentado en la ficha.
 - **Totalmente abierto**: pesos, datos de preentrenamiento y receta; Apache 2.0.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 3B densos |
 | Capas | 36; hidden 2.048, GQA 16 cabezas Q / 4 KV, MLP 11.008, NoPE cada 4 capas |
-| Contexto nativo | 65.536 tokens (64K) |
 | Contexto extendido | hasta 128K con YaRN (256K teóricos) |
-| Modalidad | solo texto → texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp (GGUF de la comunidad) |
 
 ## Resumen esquemático de benchmarks

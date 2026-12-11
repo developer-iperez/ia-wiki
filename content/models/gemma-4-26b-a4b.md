@@ -28,16 +28,12 @@ Modelo MoE de la familia [Gemma 4](https://huggingface.co/collections/google/gem
 - **Razonamiento configurable y tool-use nativo**: modo thinking activable con el token `<|think|>` en el system prompt; soporte de function calling y rol `system` nativo.
 - **Multimodal texto + imagen** (resolución y aspect ratio variables, presupuestos de tokens visuales 70–1120). Audio y vídeo no figuran en la ficha para este modelo (el audio está en E2B, E4B y 12B).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 25,2B totales, MoE con 3,8B activos (8 de 128 expertos + 1 compartido) |
 | Capas | 30; ventana deslizante de 1024 tokens con capa global final; vocabulario 262K |
-| Contexto nativo | 256K tokens |
 | Contexto extendido | no documentado (nativo 256K) |
-| Modalidad | texto + imagen → texto (Artificial Analysis lista también vídeo como entrada) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp (GGUF de la comunidad), Ollama, LM Studio, Docker Model Runner |
 
 ## Resumen esquemático de benchmarks

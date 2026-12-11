@@ -28,16 +28,12 @@ Modelo de la familia [K2-Horizon](https://huggingface.co/collections/IFM/k2-hori
 - **Anti-doom-loop (FTPO)**: etapa final de ~110 pasos para eliminar los bucles de generación que alargan las respuestas hasta el límite de salida.
 - **Razonamiento por nivel**: `reasoning_effort` (high por defecto) y formato de tool calls seleccionable (`json`, `xml`, `xml_typed`), con thinking en `reasoning_content`.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 3,7B denso (5,06B parámetros totales según el fichero GGUF; la ficha de AA indica 3,7B) |
 | Capas | 36, GQA con 32 heads Q y 8 KV, head_dim 128 |
-| Contexto nativo | 524.288 tokens (512K) |
 | Contexto extendido | no documentado (nativo 512K) |
-| Modalidad | solo texto, EN |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | vLLM (`--reasoning-parser k2_horizon`, `--tool-call-parser k2_horizon`), SGLang (recomendado con FA3), Transformers (`trust_remote_code`), llama.cpp (GGUF, build ≥ b11454), Ollama, LM Studio |
 
 ## Resumen esquemático de benchmarks

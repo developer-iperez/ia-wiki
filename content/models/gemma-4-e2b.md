@@ -29,16 +29,12 @@ Modelo de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4
 - **Razonador configurable**: modo thinking activable/desactivable (`enable_thinking` en la chat template, token `<|think|>` en el system prompt); la familia introduce además soporte nativo del rol `system`.
 - **Apache 2.0** (a diferencia de Gemma 3, que usaba Gemma Terms of Use) y variantes QAT/mobile (wNa8o8, QAT Q4_0, LiteRT-LM) optimizadas para NPU/CPU móvil.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 2.3B efectivos (5.1B con embeddings), denso BF16 |
 | Capas | 35, híbrida local SWA-512 + global (final siempre global), vocabulario 262K |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | no documentado (nativo 128K; los medianos de la familia llegan a 256K) |
-| Modalidad | texto + imagen + vídeo + audio → texto (`any-to-any` / `image-text-to-text`) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers (`AutoModelForMultimodalLM`), vLLM, SGLang, llama.cpp / Ollama / LM Studio (vía cuantizaciones de la comunidad), MLX (vía Unsloth), LiteRT-LM y QAT mobile on-device |
 
 ## Resumen esquemático de benchmarks

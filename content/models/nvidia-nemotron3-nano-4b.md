@@ -27,16 +27,12 @@ Modelo pequeño de NVIDIA publicado en [nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF](h
 - **Tool calling** verificado en ia-lab (ficheros + web).
 - **Licencia NVIDIA Nemotron Open Model License**, uso comercial permitido.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 3,97B |
 | Capas | Híbrido Mamba-2 + MLP con 4 capas de atención (arquitectura `nemotron_h`) |
-| Contexto nativo | 262.144 tokens (262K) |
 | Contexto extendido | no documentado; en local el techo práctico es 20.480 tokens |
-| Modalidad | solo texto → texto |
-| Licencia | NVIDIA Nemotron Open Model License |
 | Frameworks de inferencia | llama.cpp (GGUF oficial), Transformers, vLLM |
 
 ## Resumen esquemático de benchmarks

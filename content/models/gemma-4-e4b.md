@@ -29,16 +29,12 @@ Modelo de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4
 - **Atención híbrida eficiente**: sliding-window local (512) intercalada con atención global (última capa siempre global), con claves/valores unificados y p-RoPE para contexto largo con poca memoria.
 - **Apache 2.0** (a diferencia de Gemma 3, que usaba Gemma Terms of Use) y variantes QAT/mobile (wNa8o8, QAT Q4_0, LiteRT-LM) para servir en teléfono, Raspberry Pi o portátil.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 4.5B efectivos (8B con embeddings), denso BF16 |
 | Capas | 42, híbrida local SWA-512 + global (final siempre global), vocabulario 262K |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | no documentado (nativo 128K; los medianos de la familia llegan a 256K) |
-| Modalidad | texto + imagen + vídeo + audio → texto (`any-to-any` / `image-text-to-text`) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers (`AutoModelForMultimodalLM`), vLLM, SGLang, Docker Model Runner, llama.cpp / Ollama / LM Studio (vía cuantizaciones de la comunidad), LiteRT-LM y QAT mobile on-device |
 
 ## Resumen esquemático de benchmarks

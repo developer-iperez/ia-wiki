@@ -27,16 +27,12 @@ Modelo multimodal de [Thinking Machines Lab](https://thinkingmachines.ai/) publi
 - **Agentes y código**: lidera su clase en DeepSWE v1.1 (48,2 %), SWE-bench Pro v2 Hard (77,9 %), Terminal-Bench 2.1 (71,6 %) y Vibe Code Bench (77,9 %) según el vendor, y empata con Qwen3.8-27B en el AA Intelligence Index (20).
 - **Multimodal texto + imagen**, licencia Apache 2.0; pensado para Tinker, Ollama, DGX Spark y GPUs de 24 GB.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 26,4B totales; 3,4B activos únicos, 5,4B efectivos con tres pasadas por el bloque looped |
 | Capas | 24 físicas (12 centrales × 3 = 48 aplicaciones); MoE 8 de 128 expertos por capa |
-| Contexto nativo | 1.048.576 tokens (1M) |
 | Contexto extendido | no aplica; el nativo ya es 1M |
-| Modalidad | texto + imagen (entrada); salida solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp / Ollama / LM Studio (GGUF de Unsloth), Tinker |
 
 ## Resumen esquemático de benchmarks

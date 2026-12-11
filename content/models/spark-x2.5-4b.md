@@ -28,15 +28,11 @@ Modelo de la familia [Spark-X2.5](https://huggingface.co/XHToken/Spark-X2.5-4B) 
 - **Más de 200 idiomas** y compatibilidad amplia de hardware (NVIDIA, Huawei Ascend, Hygon, HOUMO.AI).
 - **Piensa por defecto**: modo thinking activable/desactivable vía `chat_template_kwargs` (igual que la familia Qwen3).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 4B (denso, BF16) |
 | Capas | arquitectura híbrida 1 × atención completa + 3 × sliding-window |
-| Contexto nativo | 1.048.576 tokens (1M, sin YaRN ni extensiones) |
-| Modalidad | solo texto (`text-generation`), conversacional |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers (`trust_remote_code=True`), vLLM, SGLang, llama.cpp (requiere el fork de XHToken), MLX (proyecto Spark-MLX-LLM), Ollama/LM Studio (vía GGUF y builds propios) |
 
 ## Resumen esquemático de benchmarks

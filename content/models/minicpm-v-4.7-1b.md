@@ -27,16 +27,12 @@ Variante de 1B de la familia [MiniCPM-V 4.7](https://huggingface.co/openbmb/Mini
 - **Formatos listos**: BF16, int4 (bitsandbytes), AWQ, GPTQ, GGUF y FP8, además de variantes DSpark para speculative decoding. Los GGUF incluyen una subcarpeta `thinking/` con el template original.
 - **Fine-tuning con SRFT**: el vendor publica Self-Replay Fine-Tuning para extender capacidades reduciendo el olvido.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~1.3B según la tabla oficial de evaluación (la metadata de Hugging Face muestra 2B params; no está desglosado en la ficha) |
 | Capas | no documentado en la ficha. En el GGUF local (bloque texto `qwen35`): 24 capas, GQA 8 Q / 2 KV, head_dim 256 |
-| Contexto nativo | no documentado en la ficha. El GGUF local reporta 262.144 tokens |
 | Contexto extendido | no documentado |
-| Modalidad | texto + imagen + vídeo (imagen única, multi-imagen y vídeo según la ficha) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | SGLang, vLLM, llama.cpp (GGUF), Ollama, Transformers (`AutoModelForMultimodalLM`), OpenVINO |
 
 ## Resumen esquemático de benchmarks

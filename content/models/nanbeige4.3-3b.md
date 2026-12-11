@@ -27,16 +27,12 @@ Modelo denso de [Nanbeige LLM Lab](https://huggingface.co/Nanbeige) (BOSS Zhipin
 - **Líder en su clase**: 15 en el AA Intelligence Index v5.0.2 (el mejor open weights de menos de 20B en el lanzamiento) y 281,4 en Progress Index v1, por delante de MiniCPM5-15B (11 / 264,2) y K2-Horizon-3.7B (8 / 238,8).
 - **Agentes y tool use**: 10/10 en las sondas de ia-lab (forzada, automática con seguimiento, dos en paralelo, no llamar), con y sin system prompt, y también con thinking. En calidad conversacional es muy verboso.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 4,17B totales (3B sin embeddings), denso con looped transformer |
 | Capas | 22 capas de pesos × 2 pasadas = 44 slots de atención efectivos |
-| Contexto nativo | 524.288 tokens (512K) |
 | Contexto extendido | no aplica; el nativo ya es 512K |
-| Modalidad | solo texto (inglés y chino) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM, SGLang, llama.cpp / Ollama / LM Studio (GGUF) |
 
 ## Resumen esquemático de benchmarks

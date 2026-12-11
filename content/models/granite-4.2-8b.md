@@ -26,16 +26,12 @@ Modelo denso de razonamiento de la familia [Granite 4.2](https://huggingface.co/
 - **12 idiomas testados**: inglés, alemán, español, francés, japonés, portugués, árabe, checo, italiano, coreano, neerlandés y chino.
 - **Apache 2.0** y sucesor directo de Granite 4.1 8B.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 8B densos |
 | Capas | 40; hidden 4.096, GQA 32 cabezas Q / 8 KV, head_dim 128, MLP 12.800, RoPE theta 10M |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | hasta 512K con extensión de contexto (no verificada en local) |
-| Modalidad | solo texto → texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | Transformers, vLLM (≥0.20 con parser `granite_thinking_parser`), SGLang, llama.cpp (GGUF oficial y de la comunidad) |
 
 ## Resumen esquemático de benchmarks

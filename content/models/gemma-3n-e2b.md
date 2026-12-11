@@ -26,16 +26,12 @@ Modelo multimodal on-device de [Google DeepMind](https://ai.google.dev/gemma/doc
 - **Carga condicional**: se pueden omitir los parámetros de visión y audio para reducir memoria.
 - **Licencia Gemma** (uso comercial permitido bajo los términos de Google).
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 6B brutos / ~2B efectivos (AA: 5,1B totales, 2,3B activos) |
 | Capas | MatFormer con PLE; la ficha no publica el número de capas |
-| Contexto nativo | 32.768 tokens (32K) |
 | Contexto extendido | no documentado |
-| Modalidad | texto + imagen + vídeo + audio → texto |
-| Licencia | Gemma (términos de Google) |
 | Frameworks de inferencia | Transformers ≥4.53, vLLM, SGLang, llama.cpp/GGUF (solo texto en el GGUF probado) |
 
 ## Resumen esquemático de benchmarks

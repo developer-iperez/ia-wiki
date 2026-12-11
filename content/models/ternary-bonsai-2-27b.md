@@ -29,16 +29,12 @@ Modelo de la familia [Bonsai 2](https://huggingface.co/collections/prism-ml/bons
 - **Contexto de 262K** heredado de Qwen3.8-27B, con una arquitectura híbrida (~75 % atención lineal, ~25 % atención completa) que abarata el KV cache.
 - **Visión opcional**: torre de visión de ~0,46B publicada como mmproj Q8_0 (~0,63 GB), que solo se carga cuando llega una imagen.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 27,36B totales: 24,35B de backbone (64 bloques) + 2,54B de embedding/LM head + 0,46B de torre de visión |
 | Capas | 64 bloques híbridos: ~75 % atención lineal y ~25 % atención completa, SwiGLU, RoPE, RMSNorm |
-| Contexto nativo | 262.144 tokens (262K) |
 | Contexto extendido | no documentado; en local se ha verificado 64K full-GPU, 131K y 262K con capas en CPU |
-| Modalidad | texto + imagen (mmproj opcional); salida solo texto |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | llama.cpp (fork PrismML para PTQ1_0/PQ2_0; upstream b11556+ solo para Q2_0), MLX (variante 2-bit) |
 
 ## Resumen esquemático de benchmarks

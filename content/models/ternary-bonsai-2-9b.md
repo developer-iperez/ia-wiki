@@ -28,16 +28,12 @@ Modelo de la familia [Bonsai 2 Small](https://huggingface.co/collections/prism-m
 - **Visión opcional**: proyector mmproj (Q8_0 recomendado) que solo se carga cuando llega una imagen.
 - **Speculative decoding opcional**: variante MTP (PQ2_0 con cabeza de predicción multi-token) y drafter DFlash2, ambos con el fork de PrismML.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | ~8,95B language model (32 bloques, hidden 4096, embedding y LM head separados) + ~0,46B torre de visión (27 bloques) |
 | Capas | 32 bloques híbridos: 24 de atención lineal + 8 de atención completa (3:1), SwiGLU, RoPE, RMSNorm |
-| Contexto nativo | 262.144 tokens (heredado del modelo base) |
 | Contexto extendido | no documentado; en la práctica local, KV Q4 a 32.768 tokens funciona con recall 3/3 en 25 K (ver nota) |
-| Modalidad | texto + imagen (`image-text-to-text`) |
-| Licencia | Apache 2.0 |
 | Frameworks de inferencia | llama.cpp (fork PrismML para PQ2_0/PTQ1_0/MTP/DFlash2; upstream b11555+ solo Q2_0), MLX (mlx-vlm ≥ 0.7.8), vLLM (según la ficha) |
 
 ## Resumen esquemático de benchmarks

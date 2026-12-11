@@ -26,16 +26,12 @@ Modelo denso de NVIDIA derivado de [Llama-3.1-Minitron-4B-Width-Base](https://hu
 - **Post-entrenamiento agéntico**: SFT de matemáticas, código, razonamiento y tool calling, más RL con RPO.
 - **Licencia NVIDIA Open Model License** + Llama 3.1 Community License.
 
-## Parámetros, contexto y tipo de inferencia
+## Detalle técnico
 
 | | |
 |---|---|
-| Parámetros | 4,5B densos |
 | Capas | 32; hidden 3.072, GQA 32 cabezas Q / 8 KV, head_dim 128, MLP 9.216 |
-| Contexto nativo | 131.072 tokens (128K) |
 | Contexto extendido | no documentado |
-| Modalidad | solo texto → texto |
-| Licencia | NVIDIA Open Model License (+ Llama 3.1 Community License) |
 | Frameworks de inferencia | Transformers, vLLM (parser `llama_nemotron_json`), llama.cpp (GGUF de la comunidad) |
 
 ## Resumen esquemático de benchmarks
