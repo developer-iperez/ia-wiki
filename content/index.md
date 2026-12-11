@@ -2,61 +2,26 @@
 title: IA wiki
 ---
 
-Bienvenido a mi wiki de notas.
+Notas sobre **modelos LLM open source**, **agentes de codificación** y **herramientas** para trabajar con IA en local: fichas con benchmarks, configuración probada y guías prácticas.
 
-## Agentes de codificación
+## Empieza por aquí
 
-- [[agentes/index|Agentes de codificación]] — Claude Code, OpenCode y otros agentes autónomos para trabajar dentro del repositorio.
-  - [[agentes/claude/index|Claude Code]]
-  - [[agentes/opencode/index|OpenCode]]
+- [[models/index|Modelos LLM open source]] 35 fichas con parámetros, contexto nativo, benchmarks y configuración recomendada para ejecución local.
+- [[agentes/index|Agentes de codificación]] Claude Code, OpenCode y otros agentes autónomos: fundamentos, extensión y guías de uso.
+- [[tools/index|Herramientas]] 9 utilidades para ahorrar tokens, comprimir contexto, medir el consumo y enrutar modelos.
 
-## Modelos LLM open source (ejecución local)
+## Lo último en ia-lab
 
-- [[models/index|Comparativa de modelos open source]]
-- [[models/qwen4-35b-a3b|Qwen4-35B-A3B]]
-- [[models/inkling-2-mini|Inkling 2 Mini]]
-- [[models/nanbeige4.3-3b|Nanbeige4.3-3B]]
-- [[models/k2-horizon-mova-36b-a4b|K2-Horizon-MoVA-36B-A4B]]
-- [[models/minicpm5-15b-a2.5b|MiniCPM5-15B-A2.5B]]
-- [[models/k2-horizon-7b|K2-Horizon-7B]]
-- [[models/qwen3.6-35b-a3b|Qwen3.6-35B-A3B]]
-- [[models/gemma-4-26b-a4b|Gemma-4-26B-A4B]]
-- [[models/k2-horizon-4b|K2-Horizon-3.7B (4B)]]
-- [[models/qwen3.5-9b|Qwen3.5-9B]]
-- [[models/ling-3.0-tiny|Ling-3.0-tiny]]
-- [[models/qwen3.5-4b|Qwen3.5-4B]]
-- [[models/minicpm5-2b|MiniCPM5-2B]]
-- [[models/granite-4.2-8b|Granite-4.2-8B]]
-- [[models/granite-4.2-3b|Granite-4.2-3B]]
-- [[models/g9v3|G9v3-3B]]
-- [[models/gemma-4-e4b|Gemma-4-E4B]]
-- [[models/llama-3.1-nemotron-nano-4b|Llama-3.1-Nemotron-Nano-4B]]
-- [[models/nvidia-nemotron3-nano-4b|NVIDIA-Nemotron-3-Nano-4B]]
-- [[models/lfm2.5-2.6b|LFM2.5-2.6B]]
-- [[models/lfm2.5-8b-a1b|LFM2.5-8B-A1B]]
-- [[models/minicpm5-1b|MiniCPM5-1B]]
-- [[models/gemma-3n-e2b|Gemma-3n-E2B]]
-- [[models/gemma-4-e2b|Gemma-4-E2B]]
-- [[models/lfm3-1.7b|LFM3-1.7B]]
-- [[models/groot-19b-a3b|Groot-19B-A3B]]
-- [[models/minicpm-v-4.7-1b|MiniCPM-V-4.7-1B]]
-- [[models/neohorse-1-4b|NeoHorse-1-4B]]
-- [[models/smollm3-3b|SmolLM3-3B]]
-- [[models/spark-x2.5-1.7b|Spark-X2.5-1.7B]]
-- [[models/spark-x2.5-4b|Spark-X2.5-4B]]
-- [[models/spark-x2.6-4b|Spark-X2.6-4B]]
-- [[models/ternary-bonsai-2-27b|Ternary-Bonsai-2-27B]]
-- [[models/ternary-bonsai-2-4b|Ternary-Bonsai-2-4B]]
-- [[models/ternary-bonsai-2-9b|Ternary-Bonsai-2-9B]]
+- [[models/qwen4-35b-a3b|Qwen4-35B-A3B]] 39,3 t/s a 129K con KV Q8; el nuevo techo de la wiki.
+- [[models/qwen3.6-35b-a3b|Qwen3.6-35B-A3B]] referencia de 128K: 29,0 t/s y 63/64 de contenido.
+- [[models/spark-x2.6-4b|Spark-X2.6-4B]] 80,4 t/s en corto y 30,7 @111K; el 4B de referencia.
+- [[models/nanbeige4.3-3b|Nanbeige4.3-3B]] 44,7 t/s, 14/16 en thinking y KV de ~176 KiB/token.
+- [[models/minicpm5-15b-a2.5b|MiniCPM5-15B-A2.5B]] 88,9 t/s en corto; retirado frente a Qwen4.
 
-## Herramientas (ahorro de tokens / optimización de Claude e IA)
+## Fichas destacadas
 
-- [[tools/rtk|rtk (Rust Token Killer)]] — comprime la salida de la terminal antes de que llegue al modelo (hasta 90% menos tokens en outputs de bash).
-- [[tools/claude-mem|claude-mem]] — memoria persistente entre sesiones: resume lo trabajado para no tener que reexplicar contexto (~10x menos tokens de historial).
-- [[tools/headroom|headroom]] — compresión de contexto general (JSON, logs, ficheros, RAG) antes de enviarlo al LLM, en local.
-- [[tools/agentmemory|agentmemory]] — memoria persistente con búsqueda híbrida (BM25 + vectorial + grafos) y visor en tiempo real.
-- [[tools/codeburn|codeburn]] — mide consumo y coste de IA por modelo/proyecto y detecta patrones de desperdicio de tokens.
-- [[tools/caveman|caveman]] — reduce los tokens de salida instruyendo al agente a responder en estilo minimalista (~65% menos en chat).
-- [[tools/llm-router|llm-router]] — dirige cada prompt al modelo más barato capaz de resolverlo, reservando el premium para lo difícil (35-80% de ahorro).
-- [[tools/codegraph|codegraph]] — grafo de conocimiento del código pre-indexado: el agente pregunta al grafo en vez de rastrear ficheros (62% menos tokens).
-- [[tools/graphify|graphify]] — convierte código, docs, SQL y PDFs en un grafo consultable (AST local, sin vectores), con skill /graphify y visor HTML.
+- [[models/qwen3.5-4b|Qwen3.5-4B]] multimodal, 262K de contexto y una relación calidad/tamaño difícil de igualar.
+- [[models/gemma-4-e4b|Gemma-4-E4B]] visión y audio nativos en un modelo compacto; instalado para respuestas directas.
+- [[models/ling-3.0-tiny|Ling-3.0-tiny]] solo 1,3B activos y muy competitivo en contexto largo y agentes.
+- [[models/minicpm5-1b|MiniCPM5-1B]] el modelo más rápido del inventario para agentes simples.
+- [[models/granite-4.2-3b|Granite-4.2-3B]] 3B denso con razonamiento nativo y 128K de contexto.

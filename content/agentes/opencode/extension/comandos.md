@@ -142,7 +142,7 @@ Los comandos Markdown y JSON comparten registro. Las fuentes posteriores reempla
 ## Ver también
 
 - [[agentes/opencode/extension/skills|Skills]]
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 - [[agentes/opencode/fundamentos/cli-tui|CLI y TUI]]
 - [[agentes/opencode/guias/desde-claude-code|Desde Claude Code]]
 

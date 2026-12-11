@@ -16,7 +16,7 @@ Esta sección sigue la misma estructura que la de [[agentes/claude/index|Claude]
 
 ### [[agentes/opencode/extension/index|Extender OpenCode]]
 
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]] — agentes primarios, subagentes y perfiles especializados.
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]] — agentes primarios, subagentes y perfiles especializados.
 - [[agentes/opencode/extension/skills|Skills]] — instrucciones reutilizables con `SKILL.md`.
 - [[agentes/opencode/extension/comandos|Comandos personalizados]] — plantillas de prompts con argumentos y shell.
 - [[agentes/opencode/extension/plugins|Plugins]] — servidor, TUI, escritorio, hooks y herramientas.

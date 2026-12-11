@@ -6,7 +6,7 @@ configuration:
   enablePopovers: true
   analytics:
     provider: plausible
-  locale: en-US
+  locale: es-ES
   baseUrl: developer-iperez.github.io/ia-wiki
   ignorePatterns:
     - private
@@ -221,6 +221,8 @@ plugins:
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
+    options:
+      rootName: Inicio
     layout:
       position: beforeBody
       priority: 5
@@ -237,8 +239,8 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/jackyzha0/quartz
-        Discord Community: https://discord.gg/cRFFHYye7t
+        GitHub: https://github.com/developer-iperez/ia-wiki
+        ia-lab: https://github.com/developer-iperez/ia-lab
     layout:
       position: footer
       priority: 50

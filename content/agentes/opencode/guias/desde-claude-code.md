@@ -101,7 +101,7 @@ Si solo necesitas automatizar un comando antes/después de una tarea, empieza po
 
 - [[agentes/opencode/fundamentos/instrucciones|Instrucciones y AGENTS.md]]
 - [[agentes/opencode/extension/skills|Skills]]
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 - [[agentes/opencode/extension/permisos-politicas|Permisos y políticas]]
 - [[agentes/opencode/extension/plugins|Plugins]]
 - [[agentes/opencode/extension/mcp|MCP]]

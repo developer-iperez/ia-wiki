@@ -1,3 +1,449 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ============================================================================
+// IA wiki — capa visual propia
+// Tokens, tipografía, tarjetas y detalles de usabilidad.
+// ============================================================================
+
+// --- Tokens -----------------------------------------------------------------
+:root {
+  --radius: 14px;
+  --radius-sm: 9px;
+  --surface: #ffffff;
+  --surface-soft: #f5f3f0;
+  --border-soft: #e7e2dc;
+  --shadow-sm:
+    0 1px 2px rgba(18, 32, 31, 0.04), 0 6px 20px rgba(18, 32, 31, 0.05);
+  --shadow-md:
+    0 2px 6px rgba(18, 32, 31, 0.06), 0 14px 34px rgba(18, 32, 31, 0.09);
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --home-measure: 58rem;
+}
+
+:root[saved-theme="light"] {
+  --light: #fbfaf8;
+  --lightgray: #e7e2dc;
+  --gray: #5e6a68;
+  --darkgray: #35413f;
+  --dark: #15211f;
+  --secondary: #0f766e;
+  --tertiary: #0e7490;
+  --accent-h: 174;
+  --accent-s: 77%;
+  --accent-l: 26%;
+}
+
+:root[saved-theme="dark"] {
+  --light: #121517;
+  --lightgray: #2a3033;
+  --gray: #9aa7a5;
+  --darkgray: #c7d0ce;
+  --dark: #eef3f1;
+  --secondary: #5eead4;
+  --tertiary: #67e8f9;
+  --surface: #181c1e;
+  --surface-soft: #15191b;
+  --border-soft: #2a3033;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 16px 36px rgba(0, 0, 0, 0.35);
+  --accent-soft: rgba(94, 234, 212, 0.12);
+  --accent-h: 172;
+  --accent-s: 66%;
+  --accent-l: 64%;
+}
+
+// --- Base -------------------------------------------------------------------
+html {
+  font-size: 17px;
+
+  @media all and ($mobile) {
+    font-size: 16px;
+  }
+}
+
+body {
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p,
+li,
+tbody {
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.article-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+article h2 {
+  margin-top: 2.6rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+}
+
+article h3 {
+  margin-top: 1.9rem;
+  font-size: 1.16rem;
+}
+
+a {
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--secondary) 28%, transparent);
+}
+
+// Medida de lectura cómoda en pantallas grandes.
+@media all and ($desktop) {
+  .center {
+    width: 100%;
+    min-width: 0;
+    max-width: 46rem;
+    justify-self: center;
+  }
+}
+
+// --- Cabecera y navegación --------------------------------------------------
+.page-title a {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.sidebar.left .search > .search-button {
+  height: 2.4rem;
+  padding: 0 0.95rem 0 0.35rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  background: var(--surface);
+
+  &:hover {
+    border-color: var(--secondary);
+  }
+}
+
+.sidebar.left .search > .search-button > p {
+  color: var(--gray);
+}
+
+.search > .search-container > .search-space > input {
+  border-radius: var(--radius-sm);
+}
+
+.explorer .nav-file-title,
+.explorer .folder-title {
+  font-size: 0.92rem;
+}
+
+.explorer-content a {
+  border-radius: 6px;
+}
+
+// Scrollbars discretas en los paneles con scroll interno.
+.explorer-content,
+.explorer-content .explorer-ul,
+.right.sidebar .toc-content,
+.right.sidebar .backlinks ul {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lightgray) transparent;
+}
+
+// Tarjetas del panel derecho (TOC y backlinks).
+@media all and ($desktop) {
+  .right.sidebar > .toc,
+  .right.sidebar > .backlinks {
+    padding: 0.75rem 0.95rem 0.95rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .right.sidebar > .toc .toc-header h3,
+  .right.sidebar > .backlinks h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .right.sidebar .toc-content.overflow > li > a {
+    opacity: 0.6;
+  }
+
+  .right.sidebar .toc-content.overflow > li > a.in-view {
+    opacity: 0.95;
+  }
+}
+
+// --- Tablas -----------------------------------------------------------------
+.table-container {
+  margin: 1.2rem 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow-x: auto;
+
+  & > table {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+thead th {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface-soft);
+  font-weight: 600;
+}
+
+// Las tablas de parámetros usan una fila de cabecera vacía.
+thead:has(th:empty) th {
+  background: transparent;
+  border-bottom: none;
+}
+
+td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+
+tr {
+  border-bottom: none;
+
+  &:last-child td {
+    border-bottom: none;
+  }
+}
+
+tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-soft) 65%, transparent);
+}
+
+tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+// --- Bloques de contenido ---------------------------------------------------
+blockquote {
+  padding: 0.35rem 0 0.35rem 1.1rem;
+  border-left-width: 3px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.callout {
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  border-radius: var(--radius-sm);
+}
+
+code {
+  border-radius: 5px;
+}
+
+// --- Footer -----------------------------------------------------------------
+#quartz-body > footer {
+  margin-top: 3rem;
+  padding: 1.75rem 0 4rem;
+  border-top: 1px solid var(--lightgray);
+  color: var(--gray);
+  font-size: 0.86rem;
+
+  p {
+    color: var(--gray);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--gray);
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
+// ============================================================================
+// Portada
+// ============================================================================
+
+body[data-slug="index"] {
+  // La portada no necesita grafo ni TOC.
+  .right.sidebar {
+    display: none;
+  }
+
+  .center {
+    min-width: 0;
+    max-width: var(--home-measure);
+  }
+
+  .page-header {
+    margin-top: 2.5rem;
+  }
+
+  .article-title {
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    letter-spacing: -0.045em;
+  }
+
+  // Fecha, tiempo de lectura y propiedades no aportan en la portada.
+  .content-meta,
+  .note-properties {
+    display: none;
+  }
+
+  .markdown-preview-view > p:first-of-type {
+    max-width: 62ch;
+    font-size: 1.1rem;
+    color: var(--gray);
+  }
+
+  article a.internal {
+    background: none;
+    padding: 0;
+  }
+
+  .markdown-preview-view > h2 {
+    margin-top: 2.8rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+// En escritorio, al ocultar el panel derecho, el contenido ocupa su espacio.
+@media all and ($desktop) {
+  body[data-slug="index"] #quartz-body {
+    grid-template-columns: #{$sidePanelWidth} minmax(0, 1fr);
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
+  }
+}
+
+// Listas de la portada como cuadrícula de tarjetas.
+body[data-slug="index"] .markdown-preview-view > ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 1.1rem 0 2.2rem;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    position: relative;
+    margin: 0;
+    padding: 1.05rem 1.15rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--gray);
+    line-height: 1.55;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(
+        in srgb,
+        var(--secondary) 45%,
+        var(--border-soft)
+      );
+      box-shadow: var(--shadow-md);
+    }
+
+    // Título de la tarjeta.
+    & > a:first-child,
+    & > p:first-child > a:first-child {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-family: var(--headerFont);
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--dark);
+
+      &:hover {
+        color: var(--secondary);
+      }
+    }
+  }
+}
+
+// --- Responsive -------------------------------------------------------------
+@media all and ($tablet) {
+  body[data-slug="index"] .markdown-preview-view > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media all and ($desktop) {
+  body[data-slug="index"] .markdown-preview-view > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media all and ($mobile) {
+  .article-title {
+    letter-spacing: -0.025em;
+  }
+
+  body[data-slug="index"] {
+    .page-header {
+      margin-top: 1.25rem;
+    }
+
+    .markdown-preview-view > p:first-of-type {
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-slug="index"] .markdown-preview-view > ul > li {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

@@ -203,7 +203,7 @@ La vida de la caché se ajusta con `settings.cache.ttl` (`"5m"`, `"1h"`, etc.). 
 ## Ver también
 
 - [[agentes/opencode/fundamentos/configuracion|Configuración]]
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 - [[agentes/opencode/guias/desde-claude-code|Desde Claude Code]]
 
 Sources:

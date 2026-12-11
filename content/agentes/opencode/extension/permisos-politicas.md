@@ -215,7 +215,7 @@ Un repositorio no puede reactivar un proveedor que denegaste globalmente. Las po
 
 ## Ver también
 
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 - [[agentes/opencode/extension/mcp|MCP]]
 - [[agentes/opencode/fundamentos/configuracion|Configuración]]
 - [[agentes/opencode/guias/flujo-de-trabajo|Flujo de trabajo diario]]

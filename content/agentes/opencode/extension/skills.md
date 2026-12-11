@@ -150,7 +150,7 @@ Evita IDs duplicados salvo que quieras sobrescribir una skill anterior.
 
 ## Ver también
 
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 - [[agentes/opencode/extension/comandos|Comandos personalizados]]
 - [[agentes/opencode/extension/permisos-politicas|Permisos y políticas]]
 - [[agentes/opencode/guias/desde-claude-code|Desde Claude Code]]

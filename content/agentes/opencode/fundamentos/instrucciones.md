@@ -106,7 +106,7 @@ Si mantienes los dos agentes en el mismo repo:
 
 - [[agentes/opencode/fundamentos/configuracion|Configuración]]
 - [[agentes/opencode/guias/desde-claude-code|Desde Claude Code]]
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 
 Sources:
 - [OpenCode Instructions](https://opencode.ai/docs/instructions/)

@@ -128,7 +128,7 @@ Opciones útiles: `--format json` para parsear, `--file` para adjuntar, `--agent
 
 - [[agentes/opencode/fundamentos/cli-tui|CLI y TUI]]
 - [[agentes/opencode/extension/permisos-politicas|Permisos y políticas]]
-- [[agentes/opencode/extension/agentes|Agentes y subagentes]]
+- [[agentes/opencode/extension/agentes-y-subagentes|Agentes y subagentes]]
 - [[agentes/opencode/extension/comandos|Comandos personalizados]]
 - [[agentes/opencode/fundamentos/configuracion|Configuración]]
 
