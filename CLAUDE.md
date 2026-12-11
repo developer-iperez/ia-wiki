@@ -45,6 +45,7 @@ El motor de Quartz y el despliegue no deben modificarse salvo que el usuario lo 
 npx quartz build --serve   # previsualizar el sitio en http://localhost:8080
 npx quartz build           # compilar (el mismo comando que ejecuta el CI)
 npm run validate:content   # validar descripciones, etiquetas y taxonomía
+npm run check:links        # comprobar enlaces internos (requiere haber compilado)
 ```
 
 ## Flujo de trabajo típico

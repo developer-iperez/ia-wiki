@@ -631,6 +631,49 @@ body[data-slug="index"] .markdown-preview-view > ul {
     letter-spacing: -0.025em;
   }
 
+  // En tablas anchas, la primera columna queda fija al hacer scroll lateral.
+  .table-container {
+    th,
+    td {
+      padding: 0.5rem 0.55rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    table:has(thead th:nth-child(3)) {
+      border-collapse: separate;
+      border-spacing: 0;
+
+      th:first-child,
+      td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        max-width: 8.5rem;
+        background: var(--surface);
+        box-shadow: 1px 0 0 var(--border-soft);
+      }
+    }
+  }
+
+  .table-container table:has(thead th:nth-child(3)) {
+    thead th:first-child {
+      background: var(--surface-soft);
+    }
+
+    thead:has(th:empty) th:first-child {
+      background: var(--surface);
+    }
+
+    tbody tr:nth-child(even) td:first-child {
+      background: color-mix(in srgb, var(--surface-soft) 65%, var(--surface));
+    }
+
+    tbody tr:hover td:first-child {
+      background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
+    }
+  }
+
   body[data-slug="index"] {
     .page-header {
       margin-top: 1.25rem;

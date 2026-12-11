@@ -42,8 +42,12 @@ jobs:
         run: npm ci
       - name: Install Quartz plugins
         run: npx quartz plugin install
+      - name: Validate content
+        run: npm run validate:content
       - name: Build Quartz
         run: npx quartz build
+      - name: Check internal links
+        run: npm run check:links
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
