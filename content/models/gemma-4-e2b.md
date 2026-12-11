@@ -13,6 +13,12 @@ Modelo de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4
 > Nota: se incluye aquí porque no existe ningún "Gemma 4 E3B" — la familia E solo tiene [[models/gemma-4-e4b|Gemma-4-E4B]] (4.5B efectivos) y este E2B (2.3B efectivos).
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 2.3B efectivos (5.1B con embeddings), denso BF16
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** texto + imagen + vídeo + audio → texto (`any-to-any` / `image-text-to-text`)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. Su nicho on-device lo cubre Gemma-4-E4B (más contexto y tools).
 
 ## Highlights

@@ -12,6 +12,12 @@ tags:
 Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [LFM3](https://huggingface.co/collections/LiquidAI/lfm3), publicado en Hugging Face como [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B). Está pensado para agentes locales, tool calling y salidas estructuradas en dispositivos o GPU modesta, y se basa en su nueva arquitectura tri-híbrida (convoluciones cortas, atención con ventana deslizante y atención global).
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 1,73B denso (checkpoint post-entrenado, solo texto)
+> **Contexto:** 256K tokens (entrada + salida) según la ficha oficial
+> **Modalidad:** solo texto; 16 idiomas declarados (incluye español, EN, ZH, FR, DE, IT, JA, KO, PT, AR, VI, TH, ID, HI, RU, PL)
+> **Licencia:** LFM Open License v1.0 (licencia propia de Liquid AI, no Apache 2.0)
+
 > **Estado en ia-lab (2026-12-09):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools). La variante comunitaria `LFM3-1.7B-Looped` se probó y descartó el 2026-12-09: el bucle funciona, pero cuesta un 12-13 % de velocidad y no mejora la calidad; además es un checkpoint Base.
 
 ## Highlights

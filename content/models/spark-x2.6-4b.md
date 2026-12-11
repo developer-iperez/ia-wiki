@@ -11,6 +11,12 @@ tags:
 
 Modelo denso de [SparkLLM / XHToken](https://huggingface.co/XHToken) publicado en [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B) el 19 de octubre de 2026. Es el sucesor del Spark-X2.5-4B con la misma arquitectura y un post-entrenamiento nuevo, orientado a agentes on-device, tool calling, navegación web y código en una GPU modesta.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 4,11B densos (BF16)
+> **Contexto:** 1.048.576 tokens (1M)
+> **Modalidad:** solo texto (inglés y chino)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-24):** instalado como 4B de referencia para agentes y contexto largo. Q4_K_M (3,30 GiB) se conserva; Q8_0 se retiró el 2026-11-26 para liberar espacio. La ficha de pruebas está en `results/agents/spark-x26-20261124/`.
 
 ## Highlights

@@ -10,6 +10,12 @@ tags:
 
 Modelo MoE on-device de [Liquid AI](https://www.liquid.ai/), publicado en [LiquidAI/LFM2.5-8B-A1B](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B). Tiene 8,3B totales con 1,5B activos por token y está afinado para razonamiento, tool use y asistentes locales multilingües.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 8,3B totales, 1,5B activos (MoE, 32 expertos, top-4)
+> **Contexto:** 128.000 tokens
+> **Modalidad:** solo texto → texto
+> **Licencia:** LFM Open License 1.0
+
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-09-15. Carga a 128K con `--cpu-moe` y hace ~30 t/s, pero el recall se rompe a 61K (0/3) y Ling-3.0-tiny lo domina en contexto largo (131K con recall 3/3 @79K) con velocidad similar.
 
 ## Highlights

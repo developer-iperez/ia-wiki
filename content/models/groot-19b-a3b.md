@@ -11,6 +11,12 @@ tags:
 
 Modelo de razonamiento de [GrootTeam](https://huggingface.co/GrootTeam), publicado en [GrootTeam/Groot-19B-A3B-261023](https://huggingface.co/GrootTeam/Groot-19B-A3B-261023) el 23 de octubre de 2026. Parte del Qwen3.6-35B-A3B, recorta el MoE de 256 a 128 expertos y lo post-entrena con menos de 0,1B de tokens para agentes, tool use y código. Es un 19B con ~3B activos que aspira a superar a modelos mayores con menos tokens de salida.
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~19B totales, ~3B activos (MoE, 128 enrutados + 1 compartido, 8 activos) + 0,4B MTP
+> **Contexto:** 262.144 tokens (256K)
+> **Modalidad:** texto + imagen (entrada); salida solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-04):** probado y retirado para liberar espacio, no descartado. Se conservan las recetas y los resultados de Q4 y Q6. En la RTX 5060 Laptop 8 GB + 32 GB de RAM fue más rápido que Qwen3.6 y que los demás modelos de 15-35B probados a 8K (52,4 vs 45,8 t/s), pero su rendimiento cae a 14 t/s a 256K.
 
 ## Highlights

@@ -260,6 +260,26 @@ blockquote {
   border-radius: var(--radius-sm);
 }
 
+// Bloque «De un vistazo» de las fichas de modelo.
+.callout[data-callout="abstract"] {
+  --color: var(--secondary);
+  --border: color-mix(in srgb, var(--secondary) 35%, var(--border-soft));
+  --bg: var(--accent-soft);
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--secondary);
+
+  .callout-title-inner p {
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  .callout-content p {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+}
+
 pre {
   border-radius: var(--radius-sm);
 }

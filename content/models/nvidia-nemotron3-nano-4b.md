@@ -11,6 +11,12 @@ tags:
 
 Modelo pequeño de NVIDIA publicado en [nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF). Es un híbrido Mamba-2 + atención de 3,97B, comprimido desde Nemotron-Nano-9B-v2 con el framework Elastic, pensado para agentes en el borde (Jetson Thor, GeForce RTX, DGX Spark).
 
+> [!abstract] De un vistazo
+> **Parámetros:** 3,97B
+> **Contexto:** 262.144 tokens (262K)
+> **Modalidad:** solo texto → texto
+> **Licencia:** NVIDIA Nemotron Open Model License
+
 > **Estado en ia-lab (2026-11-11):** probado y retirado como alternativa el 2026-09-13. Funciona bien en ventana corta (20K útiles, ~28 t/s, tools ✓/✓), pero lo dominan LFM2.5-2.6B (más rápido y más contexto) y Gemma-4-E2B (más capaz). Se conserva la receta por si se necesita diversidad NVIDIA/Mamba.
 
 ## Highlights

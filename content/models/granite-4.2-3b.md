@@ -11,6 +11,12 @@ tags:
 Modelo compacto de razonamiento de la familia [Granite 4.2](https://huggingface.co/ibm-granite/granite-4.2-3b) (IBM Granite Team, agosto 2026), publicado en Hugging Face como [ibm-granite/granite-4.2-3b](https://huggingface.co/ibm-granite/granite-4.2-3b). Con solo 3B de parámetros densos y razonamiento chain-of-thought nativo, está pensado para **razonamiento, código y agentes on-device**: 128K de contexto nativo (ampliable a 512K) y tres modos de thinking para equilibrar profundidad y latencia.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 3B (denso, BF16)
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto (`text-generation`), conversacional
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado en 2026-08-26; no instalado actualmente. El 8B de la misma familia se probó y descartó por KV cara.
 
 ## Highlights

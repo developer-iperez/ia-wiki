@@ -11,6 +11,12 @@ tags:
 
 Modelo de la familia [Bonsai 2](https://huggingface.co/collections/prism-ml/bonsai-2) (PrismML), publicado en Hugging Face como [prism-ml/Ternary-Bonsai-2-27B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf). Es un modelo de ~27B derivado de Qwen3.8-27B con pesos ternarios {-1, 0, +1}, pensado para ejecutar un 27B completo en una GPU de consumo de 8 GB o en un portátil.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 27,36B totales: 24,35B de backbone (64 bloques) + 2,54B de embedding/LM head + 0,46B de torre de visión
+> **Contexto:** 262.144 tokens (262K)
+> **Modalidad:** texto + imagen (mmproj opcional); salida solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-08):** retirado. El build general `7c02357` rechaza el tipo GGUF 143 de PTQ1_0 y el fork PrismML se borró; ya no hay ningún empaquetado instalado. Los perfiles y las cifras de abajo son históricos y siguen sirviendo de referencia si se recupera un build compatible.
 
 > **Nota de compatibilidad:** `PTQ1_0` y `PQ2_0` solo corren con el fork [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) (kernels ternarios); el llama.cpp stock rechaza esos tipos. `Q2_0` sí corre en stock desde b11556. Desde el 2026-12-08 no se conserva ni el fork ni el modelo.

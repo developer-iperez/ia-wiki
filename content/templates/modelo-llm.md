@@ -11,6 +11,14 @@ tags:
 
 <Frase de contexto: familia/organización, enlace a la fuente (HF/blog), y para qué tamaño/caso está pensado (ej. "ejecución local en una GPU modesta").>
 
+> [!abstract] De un vistazo
+> **Parámetros:** <total, denso o MoE (activos/totales)>
+> **Contexto:** <contexto nativo>
+> **Modalidad:** <texto / texto+imagen / texto+imagen+vídeo>
+> **Licencia:** <licencia>
+
+> **Estado en ia-lab (<fecha>):** <instalado / probado / retirado / descartado y motivo>.
+
 ## Highlights
 
 - <3-5 bullets con los rasgos diferenciales del modelo: arquitectura, entrenamiento, capacidades destacadas>

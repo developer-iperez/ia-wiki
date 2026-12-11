@@ -12,6 +12,12 @@ tags:
 Modelo de la familia [K2-Horizon](https://huggingface.co/collections/IFM/k2-horizon) del Institute of Foundation Models (IFM), publicado en Hugging Face como [IFM/K2-Horizon-3.7B](https://huggingface.co/IFM/K2-Horizon-3.7B) y en formato GGUF como [IFM/K2-Horizon-3.7B-GGUF](https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF). En local usamos el fichero `K2-Horizon-4B-Q4_K_M.gguf` (2,94 GiB) de esa ficha oficial; el nombre "4B" es del fichero, el modelo es de 3,7B de núcleo denso. Es el miembro pequeño de la familia, pensado para agente y código en ventana corta en una GPU de consumo.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 3,7B denso (5,06B parámetros totales según el fichero GGUF; la ficha de AA indica 3,7B)
+> **Contexto:** 524.288 tokens (512K)
+> **Modalidad:** solo texto, EN
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. Su rol de denso de ventana corta lo cubren K2-Horizon-7B (purgado) y Ternary-Bonsai-2-27B.
 
 ## Highlights

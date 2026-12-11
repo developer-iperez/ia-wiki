@@ -11,6 +11,12 @@ tags:
 
 Modelo denso de [Nanbeige LLM Lab](https://huggingface.co/Nanbeige) (BOSS Zhipin) publicado el 9-10 de diciembre de 2026 en [Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B). Mantiene la arquitectura *looped transformer* de Nanbeige4.2-3B (22 capas de pesos ejecutadas dos veces) y añade una destilación on-policy (OPD) desde el Nanbeige4.3-33B más RL. Con 4,17B totales (3B sin embeddings) es el modelo de menos de 20B con mejor índice de Artificial Analysis en el momento de su lanzamiento.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 4,17B totales (3B sin embeddings), denso con looped transformer
+> **Contexto:** 524.288 tokens (512K)
+> **Modalidad:** solo texto (inglés y chino)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-09):** probado y retirado el mismo día. Se borró el GGUF (2,60 GiB). La arquitectura `nanbeige` expande 22 bloques en 44 slots de atención, así que la KV cuesta ~176 KiB/token en f16: 26K de contexto con f16, 49K con q8_0 y 80K con q4_0. Además lee los pesos dos veces por token y rinde como un ~7B en ancho de banda. La receta queda en `scripts/model-params.sh` por si se vuelve a descargar; el informe y los datos se conservan en `results/agents/nanbeige43-20261209/`.
 
 ## Highlights

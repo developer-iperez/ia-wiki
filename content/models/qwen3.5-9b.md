@@ -12,6 +12,12 @@ tags:
 Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publicado en Hugging Face como [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B). Es un modelo denso de ~9B pensado para ejecución local en una GPU de consumo y para agentes con tool-use, con capacidad de entrada de imagen y vídeo además de texto.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~9B denso (ficha oficial: 9B en el modelo de lenguaje; el visor de HF muestra 10B en safetensors)
+> **Contexto:** 262.144 tokens (256K)
+> **Modalidad:** texto + imagen + vídeo de entrada, salida solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-10-11. Pesado y lento (~3-7 t/s); K2-Horizon-3.7B y Qwen3.6 lo superan.
 
 ## Highlights

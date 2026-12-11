@@ -11,6 +11,12 @@ tags:
 Modelo de la familia [LFM2.5](https://www.liquid.ai/blog/lfm2-5-2-6b) (Liquid AI), publicado en Hugging Face como [LiquidAI/LFM2.5-2.6B](https://huggingface.co/LiquidAI/LFM2.5-2.6B). Es un modelo híbrido pensado para **despliegue on-device** (edge): agentes, uso de herramientas y flujos de contexto largo en hardware modesto (CPU de portátil, incluso teléfono).
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 2.69 B (denso)
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto (`text-generation`), conversacional
+> **Licencia:** LFM Open License 1.0 (`license: other`, ver `LICENSE` del repo)
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. Liquid AI lo sustituye por LFM3-1.7B (más rápido, 131K y tools).
 
 ## Highlights

@@ -10,6 +10,12 @@ tags:
 
 Modelo denso de NVIDIA derivado de [Llama-3.1-Minitron-4B-Width-Base](https://huggingface.co/nvidia/Llama-3.1-Minitron-4B-Width-Base), publicado en [nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1). Está post-entrenado para razonamiento, chat, RAG y tool calling, y cabe en una sola GPU de consumo.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 4,5B densos
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto → texto
+> **Licencia:** NVIDIA Open Model License (+ Llama 3.1 Community License)
+
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-09-12. Su plantilla nativa rompe el autoparser de llama.cpp y no permite tool-calling; además, el contexto útil se queda en ~12-13K con una KV cara (~128 KB/token en f16). Lo supera NVIDIA-Nemotron-3-Nano-4B (20K útiles y tools).
 
 ## Highlights

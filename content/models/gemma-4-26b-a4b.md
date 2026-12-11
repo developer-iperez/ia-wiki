@@ -12,6 +12,12 @@ tags:
 Modelo MoE de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4) (Google DeepMind), publicado en Hugging Face como [google/gemma-4-26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B). Es la variante de tamaño medio-grande orientada a servidores y workstations de consumo: con 25,2B totales pero solo 3,8B activos por token, responde casi a la velocidad de un 4B, con calidad cercana al denso 31B.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 25,2B totales, MoE con 3,8B activos (8 de 128 expertos + 1 compartido)
+> **Contexto:** 256K tokens
+> **Modalidad:** texto + imagen → texto (Artificial Analysis lista también vídeo como entrada)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-04):** retirado para liberar espacio, no descartado. Se probó la versión QAT Q4_0 con el asistente MTP: a 128K subió de 35,9 a 48,8 t/s tras 12.208 tokens y dejó 842 MiB libres. Qwen3.6 y Qwen4 cubren su hueco con más margen.
 
 ## Highlights

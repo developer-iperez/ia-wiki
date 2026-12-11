@@ -10,6 +10,12 @@ tags:
 
 Modelo denso de razonamiento de la familia [Granite 4.2](https://huggingface.co/collections/ibm-granite/granite-42-language-models) (IBM), publicado en [ibm-granite/granite-4.2-8b](https://huggingface.co/ibm-granite/granite-4.2-8b). Es el tamaño intermedio de la serie, con thinking nativo, tool calling y 128K de contexto (512K con extensión).
 
+> [!abstract] De un vistazo
+> **Parámetros:** 8B densos
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto → texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-09-13. En la RTX 5060 8 GB su KV es muy cara: el techo útil es 16K con KV-Q4 y ~2 t/s de generación; a 24K baja a ~1 t/s. Tools sí, pero no compensa frente a Ling-3.0-tiny o Qwen3.6-35B-A3B.
 
 ## Highlights

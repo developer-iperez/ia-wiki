@@ -12,6 +12,12 @@ tags:
 Modelo medio de la familia [K2-Horizon](https://huggingface.co/collections/IFM/k2-horizon-gguf) (IFM, Institute of Foundation Models), publicado en Hugging Face como [IFM/K2-Horizon-7B-GGUF](https://huggingface.co/IFM/K2-Horizon-7B-GGUF) (versión GGUF del [IFM/K2-Horizon-7B](https://huggingface.co/IFM/K2-Horizon-7B) original). Es un denso decoder-only de ~7B core con 512K de contexto, pensado para agentes, código y razonamiento en una GPU de consumo con cuantización Q4_K_M.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~7B denso según la ficha (el GGUF figura como 9B al contar embeddings y cabezales)
+> **Contexto:** 524.288 tokens (512K)
+> **Modalidad:** solo texto (entrada y salida)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** purgado el 2026-11-01. Quedó cubierto por Ternary-Bonsai-2-27B (64K, ~36 t/s y más calidad); la receta se conserva en model-params.sh.
 
 ## Highlights

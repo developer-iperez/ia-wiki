@@ -11,6 +11,12 @@ tags:
 Modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbmb/minicpm5) (OpenBMB), publicado en Hugging Face como [openbmb/MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B). Es el segundo modelo de la serie tras el MiniCPM5-1B, un denso de ~2.5B pensado para asistente local, agentes de código y tool-use en dispositivos o GPU modesta.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~2.52B denso (1.98B sin embeddings)
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto (`text-generation`), EN + ZH
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. El inventario conserva MiniCPM5-1B por velocidad; el 2B sigue siendo el equilibrio con thinking.
 
 ## Highlights

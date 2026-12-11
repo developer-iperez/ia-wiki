@@ -11,6 +11,12 @@ tags:
 
 Modelo MoE de [OpenBMB](https://huggingface.co/openbmb) publicado el 3 de diciembre de 2026 en [openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B). Es el primer MoE de la familia MiniCPM5 y está diseñado para agentes on-device: 15B totales, 2,5B activos, 524.288 tokens de contexto y un borrador DSpark opcional. La ficha lo presenta como el mejor modelo de menos de 20B en el índice de Artificial Analysis en el momento de su lanzamiento.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 15B totales, 2,5B activos (MoE, 160 expertos, 16 enrutados + 1 compartido)
+> **Contexto:** 524.288 tokens (512K)
+> **Modalidad:** solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-08):** probado y retirado el mismo día. Se borraron el GGUF Q4_K_M (8,49 GiB) y el borrador DSpark (862 MB). A 128K no supera a Qwen4-35B IQ4 con KV Q8: 35,1 vs 39,3 t/s, 447 vs 1.059 MiB libres y AA 11 frente a 18 (v4.3.2). La receta se conserva en `scripts/model-params.sh` por si se vuelve a descargar.
 
 ## Highlights

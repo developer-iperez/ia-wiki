@@ -11,6 +11,12 @@ tags:
 Primer modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbmb/minicpm5) (OpenBMB), publicado en Hugging Face como [openbmb/MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B). Es un denso de ~1B pensado para asistente local, agentes de código y tool-use en dispositivos o GPU modesta. Lo sucede el [MiniCPM5-2B](minicpm5-2b), con la misma receta escalada.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 1.080.632.832 totales (679.552.512 sin embeddings), denso
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto (`text-generation`), EN + ZH
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** instalado y mantenido para velocidad máxima y agentes simples.
 
 ## Highlights

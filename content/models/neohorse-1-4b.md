@@ -12,6 +12,12 @@ tags:
 Modelo de [TokenRhythm](https://huggingface.co/TokenRhythm), publicado en Hugging Face como [TokenRhythm/NeoHorse-1-4B](https://huggingface.co/TokenRhythm/NeoHorse-1-4B) (con variante GGUF en [TokenRhythm/NeoHorse-1-4B-GGUF](https://huggingface.co/TokenRhythm/NeoHorse-1-4B-GGUF)). Es un post-entreno agéntico de [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) orientado a harnesses de agentes, uso de herramientas, código y seguimiento de instrucciones, con solo pesos de texto (sin visión). Se presenta como prototipo hacia la auto-mejora recursiva; ver el [informe técnico (arXiv 2609.08183)](https://arxiv.org/abs/2609.08183).
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~4B (denso); el GGUF Q4_K_M cargado localmente reporta 4,21B. La ficha no da el número exacto
+> **Contexto:** 262.144 tokens
+> **Modalidad:** solo texto (entrada y salida); sin pesos de visión
+> **Licencia:** Apache 2.0 (conserva el aviso de copyright de Alibaba Cloud)
+
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-10-11. Clon funcional de Qwen3.5-4B sin nicho propio; el cara a cara de calidad nunca se hizo.
 
 ## Highlights

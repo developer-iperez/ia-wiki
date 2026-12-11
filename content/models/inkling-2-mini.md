@@ -11,6 +11,12 @@ tags:
 
 Modelo multimodal de [Thinking Machines Lab](https://thinkingmachines.ai/) publicado el 20 de noviembre de 2026 en [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Es un transformer *looped*: las 12 capas centrales se ejecutan tres veces con los mismos pesos, de modo que 24 capas físicas producen 48 aplicaciones por token. Está pensado para agentes de largo horizonte y código en un portátil o una GPU de 24 GB.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 26,4B totales; 3,4B activos únicos, 5,4B efectivos con tres pasadas por el bloque looped
+> **Contexto:** 1.048.576 tokens (1M)
+> **Modalidad:** texto + imagen (entrada); salida solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-04):** probado y retirado para liberar espacio. En la RTX 5060 Laptop 8 GB + 32 GB de RAM el perfil de 128K con expertos en CPU dio solo 16,4 t/s de generación a 8K; su calidad es alta, pero el coste de inferencia no compensa frente a Qwen4 o Qwen3.6.
 
 ## Highlights

@@ -11,6 +11,12 @@ tags:
 Variante de 1B de la familia [MiniCPM-V 4.7](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B) (OpenBMB), modelo multimodal de imagen, multi-imagen y vídeo publicado en Hugging Face como [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B). Pensado para visión local en dispositivos o GPU modesta. La otra variante de la serie es el 35B-A3B MoE.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~1.3B según la tabla oficial de evaluación (la metadata de Hugging Face muestra 2B params; no está desglosado en la ficha)
+> **Contexto:** no documentado en la ficha. El GGUF local reporta 262.144 tokens
+> **Modalidad:** texto + imagen + vídeo (imagen única, multi-imagen y vídeo según la ficha)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. Se sirve como dos perfiles (visión sin tools / tools sin visión).
 
 ## Highlights

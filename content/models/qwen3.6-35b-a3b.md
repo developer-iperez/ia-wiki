@@ -12,6 +12,12 @@ tags:
 Modelo MoE de la familia [Qwen3.6](https://huggingface.co/collections/Qwen/qwen36) (Alibaba / Qwen Team), publicado como primer peso abierto de la serie 3.6 en [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) y en el [blog de Qwen](https://qwen.ai/blog?id=qwen3.6-35b-a3b). Tiene 35B totales con 3B activos por token, pensado para agentes de código y uso de herramientas en local con una GPU de consumo más RAM de sistema.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 35B totales, 3B activos (MoE, 256 expertos, 8 enrutados + 1 compartido)
+> **Contexto:** 262.144 tokens (262K)
+> **Modalidad:** texto + imagen + vídeo (entrada), salida solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-09):** instalado, pero ya no es el techo de calidad: Qwen4-35B-A3B lo supera en velocidad y en el Progress Index v1 (305,1 vs 260,3) con el mismo perfil de 128K. Se conserva como referencia de calidad y para comparar (131K/262K, ~29-36 t/s según perfil).
 
 ## Highlights

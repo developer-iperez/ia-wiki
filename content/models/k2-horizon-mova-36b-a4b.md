@@ -11,6 +11,12 @@ tags:
 
 Modelo de la familia [K2-Horizon](https://ifm.ai/blog/k2/) (Institute of Foundation Models, IFM), publicado en Hugging Face como [IFM/K2-Horizon-MoVA-36B-A4B](https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B). Es el miembro disperso de la familia: un MoE de 36B totales con 4B activos por token y atención Mixture-of-Values (MoVA), con 524K de contexto nativo.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 36B totales, 4B activos por token (MoE, 100 expertos, top-8 + 1 compartido; MoVA 64 expertos, top-4)
+> **Contexto:** 524.288 tokens (512K)
+> **Modalidad:** solo texto → texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-10-30. Su índice de inteligencia es el más alto del catálogo, pero en 8 GB de VRAM + 32 GB de RAM obliga a expertos en CPU, ocupa 20,82 GiB de disco y deja solo ~24K de contexto útil a ~4 t/s. Queda como referencia de techo, no como modelo instalado.
 
 ## Highlights

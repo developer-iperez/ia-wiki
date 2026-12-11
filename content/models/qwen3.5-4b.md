@@ -12,6 +12,12 @@ tags:
 Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publicado en Hugging Face como [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B). Es multimodal (texto + imagen + vídeo → texto) y, dentro de la familia, es el tamaño más pequeño pensado para ejecución local en una sola GPU modesta.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~4.66 B (denso, **no** es Mixture-of-Experts — a diferencia de otros modelos Qwen con sufijo "A", este es un modelo denso)
+> **Contexto:** 262.144 tokens
+> **Modalidad:** texto + imagen + vídeo → texto (`image-text-to-text`)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. Su papel de cerebro diario lo cubre Qwen3.6-35B-A3B.
 
 ## Highlights

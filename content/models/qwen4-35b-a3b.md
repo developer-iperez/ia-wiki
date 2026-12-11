@@ -11,6 +11,12 @@ tags:
 
 Modelo MoE multimodal de la familia [Qwen4](https://huggingface.co/collections/Qwen/qwen4) (Alibaba / Qwen Team), publicado en [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) el 4 de diciembre de 2026. Es el primer peso abierto de la generación Qwen4 y reutiliza la arquitectura que Qwen3.8-Flash-Next estrenó como preview: atención lineal Gated DeltaNet combinada con atención dispersa, embeddings de n-gramas por capa y 1M de contexto nativo. Pensado para agentes de largo horizonte, código y cargas multimodales en local con una GPU de consumo más RAM.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 35B totales, ~3B activos (MoE, 256 expertos, 8 enrutados + 1 compartido) + ~20,5B PLE + ~2B MTP
+> **Contexto:** 1.048.576 tokens (1M)
+> **Modalidad:** texto + imagen + vídeo (entrada); salida solo texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-12-09):** instalado y recomendado como nuevo techo de calidad local. Perfil diario de 128K con KV Q8, caché MoE de 1.536 MiB y ~39 t/s; las variantes con MTP llegan a 44-49 t/s y el preset `qwen4-mtp` de Hermes funciona a 127.770 tokens.
 
 ## Highlights

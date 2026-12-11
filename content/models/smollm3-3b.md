@@ -10,6 +10,12 @@ tags:
 
 Modelo denso de [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM3-3B), presentado como un 3B "totalmente abierto" con razonamiento dual, 6 idiomas y contexto largo. Fue uno de los candidatos evaluados por ia-lab para el rango 3B, pero se descartó sin descargarlo.
 
+> [!abstract] De un vistazo
+> **Parámetros:** 3B densos
+> **Contexto:** 65.536 tokens (64K)
+> **Modalidad:** solo texto → texto
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** descartado sin descargar el 2026-09-15. No tenía índice AA publicado y su funcionalidad ya estaba cubierta por MiniCPM5-2B (12 en v4.3.2, tools verificados y 64K útiles). Se reevaluaría si AA publica un índice ≥13 o si aparece un GGUF con soporte de tools bien integrado.
 
 ## Highlights

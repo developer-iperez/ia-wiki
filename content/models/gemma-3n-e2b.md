@@ -3,11 +3,18 @@ title: Gemma-3n-E2B
 description: "Modelo multimodal on-device de Google DeepMind, publicado en google/gemma-3n-E2B-it. Es la variante de 2B efectivos de la familia Gemma 3n, pensada para…"
 tags:
   - modelos
+  - hibrido
   - multimodal
   - descartado
 ---
 
 Modelo multimodal on-device de [Google DeepMind](https://ai.google.dev/gemma/docs/gemma-3n), publicado en [google/gemma-3n-E2B-it](https://huggingface.co/google/gemma-3n-E2B-it). Es la variante de ~2B efectivos de la familia Gemma 3n, pensada para móviles, portátiles y dispositivos de bajos recursos, con entrada de texto, imagen, vídeo y audio.
+
+> [!abstract] De un vistazo
+> **Parámetros:** 6B brutos / ~2B efectivos (AA: 5,1B totales, 2,3B activos)
+> **Contexto:** 32.768 tokens (32K)
+> **Modalidad:** texto + imagen + vídeo + audio → texto
+> **Licencia:** Gemma (términos de Google)
 
 > **Estado en ia-lab (2026-11-11):** probado y descartado el 2026-09-15. Sin tool-calling (la plantilla nativa no tiene variable `tools`) y con un contexto útil real de ~17-20K pese a los 32K nativos. Lo cubren Gemma-4-E2B (64K, reasoning y tools) y Spark-X2.5-1.7B/LFM2.5-2.6B en velocidad.
 

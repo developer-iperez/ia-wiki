@@ -12,6 +12,12 @@ tags:
 Modelo de la familia [Bonsai 2 Small](https://huggingface.co/collections/prism-ml/bonsai-2-small) (PrismML), publicado en Hugging Face como [prism-ml/Ternary-Bonsai-2-4B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf). Es un modelo de visión y lenguaje de ~4B con pesos ternarios {-1, 0, +1}, derivado de Qwen3.5-4B, pensado para ejecución local en una GPU modesta o en portátil.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** ~4,21B language model (32 bloques, hidden 2560, embedding y LM head atados) + ~0,33B torre de visión (24 bloques)
+> **Contexto:** 262.144 tokens (heredado del modelo base)
+> **Modalidad:** texto + imagen (`image-text-to-text`)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. El empaquetado conservado de la familia es el 27B PTQ1_0.
 
 ## Highlights

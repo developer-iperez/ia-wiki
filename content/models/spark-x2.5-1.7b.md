@@ -12,6 +12,12 @@ tags:
 Hermano pequeño de [[models/spark-x2.5-4b|Spark-X2.5-4B]], de la familia [Spark-X2.5](https://huggingface.co/XHToken/Spark-X2.5-1.7B) (XHToken / equipo SparkLLM, 2026), publicado en Hugging Face como [XHToken/Spark-X2.5-1.7B](https://huggingface.co/XHToken/Spark-X2.5-1.7B). Es un modelo compacto de propósito general orientado a **agentes y código on-device**: 1.7B de parámetros con 1M de contexto nativo, pensado para ejecución local en hardware muy modesto (una sola GPU pequeña, NPUs Ascend, Apple Silicon e incluso CPU).
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 1.7B (denso, BF16)
+> **Contexto:** 1.048.576 tokens (1M, sin YaRN ni extensiones)
+> **Modalidad:** solo texto (`text-generation`), conversacional
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. Fue agente diario; hoy LFM3-1.7B y Ling cubren ese hueco.
 
 ## Highlights

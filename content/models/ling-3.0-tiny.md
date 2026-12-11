@@ -11,6 +11,12 @@ tags:
 Modelo de la familia [Ling 3.0](https://huggingface.co/collections/inclusionAI/ling-30) (Ant Group / InclusionAI, agosto 2026), publicado en Hugging Face como [inclusionAI/Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny). Es el miembro ligero de la familia: un MoE de 7.9B totales con solo **1.3B de parámetros activos por token**, razonador híbrido pensado para **agentes on-device y locales** (DGX Spark, MacBook Apple Silicon, Mac mini) sin GPUs de datacenter.
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 7.9B MoE (1.3B activos por token: 8 expertos enrutados + 1 compartido de 128)
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** solo texto (`text-generation`), conversacional
+> **Licencia:** MIT
+
 > **Estado en ia-lab (2026-11-11):** instalado y recomendado para documentos largos con agujas y tareas duras.
 
 ## Highlights

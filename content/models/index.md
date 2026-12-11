@@ -11,16 +11,16 @@ La tabla está ordenada por el **Progress Index v1 de Artificial Analysis** (con
 
 | Modelo | Fecha | Resultado clave | Veredicto |
 |---|---|---|---|
-| Qwen4-35B-A3B | 2026-12-04 / 09 | 39,3 t/s a 129K con KV Q8; MTP 44-49 t/s; Hermes a 127.770 tokens | **Instalado, nuevo techo** |
-| Qwen3.6-35B-A3B | 2026-12-07 | Referencia de 128K: 29,0 t/s; 63/64 de contenido; 292,6 s en frío | Instalado, referencia |
-| Gemma-4-26B-A4B QAT | 2026-11-11 / 12-04 | MTP: 59 t/s corto y 48,8 @12K con 842 MiB | Retirado por espacio |
-| Groot-19B-A3B | 2026-12-03 | 56/64 directas; 52,4 t/s @8K; 34,9 @128K; 14,3 @256K | Retirado por espacio |
-| Inkling 2 Mini | 2026-11-26 / 29 | 16,4 t/s @8K; AA 20 | Retirado por velocidad |
-| MiniCPM5-15B-A2.5B | 2026-12-08 | 88,9 t/s corto; 35,1 @128K; AA 11 | Retirado frente a Qwen4 |
-| Nanbeige4.3-3B | 2026-12-09 | 44,7 t/s corto; 14/16 thinking; 10/10 tools; KV ~176 KiB/token | Retirado por KV |
-| Spark-X2.6-4B | 2026-11-24 | 80,4 t/s corto; 30,7 @111K; recall 3/3 @117K | Instalado, 4B de referencia |
-| LFM3-1.7B-Looped | 2026-12-09 | −12 % de velocidad; sin mejora de calidad; recall 0/3 @129K | Descartado |
-| Ternary-Bonsai-2-27B | 2026-12-08 | El build `7c02357` rechaza el GGUF 143; sin fork compatible | Retirado |
+| <a href="./qwen4-35b-a3b">Qwen4-35B-A3B</a> | 2026-12-04 / 09 | 39,3 t/s a 129K con KV Q8; MTP 44-49 t/s; Hermes a 127.770 tokens | **Instalado, nuevo techo** |
+| <a href="./qwen3.6-35b-a3b">Qwen3.6-35B-A3B</a> | 2026-12-07 | Referencia de 128K: 29,0 t/s; 63/64 de contenido; 292,6 s en frío | Instalado, referencia |
+| <a href="./gemma-4-26b-a4b">Gemma-4-26B-A4B QAT</a> | 2026-11-11 / 12-04 | MTP: 59 t/s corto y 48,8 @12K con 842 MiB | Retirado por espacio |
+| <a href="./groot-19b-a3b">Groot-19B-A3B</a> | 2026-12-03 | 56/64 directas; 52,4 t/s @8K; 34,9 @128K; 14,3 @256K | Retirado por espacio |
+| <a href="./inkling-2-mini">Inkling 2 Mini</a> | 2026-11-26 / 29 | 16,4 t/s @8K; AA 20 | Retirado por velocidad |
+| <a href="./minicpm5-15b-a2.5b">MiniCPM5-15B-A2.5B</a> | 2026-12-08 | 88,9 t/s corto; 35,1 @128K; AA 11 | Retirado frente a Qwen4 |
+| <a href="./nanbeige4.3-3b">Nanbeige4.3-3B</a> | 2026-12-09 | 44,7 t/s corto; 14/16 thinking; 10/10 tools; KV ~176 KiB/token | Retirado por KV |
+| <a href="./spark-x2.6-4b">Spark-X2.6-4B</a> | 2026-11-24 | 80,4 t/s corto; 30,7 @111K; recall 3/3 @117K | Instalado, 4B de referencia |
+| <a href="./lfm3-1.7b">LFM3-1.7B-Looped</a> | 2026-12-09 | −12 % de velocidad; sin mejora de calidad; recall 0/3 @129K | Descartado |
+| <a href="./ternary-bonsai-2-27b">Ternary-Bonsai-2-27B</a> | 2026-12-08 | El build `7c02357` rechaza el GGUF 143; sin fork compatible | Retirado |
 
 Detalle completo en las fichas de cada modelo y en los informes de [ia-lab](https://github.com/developer-iperez/ia-lab/tree/main/results/agents).
 

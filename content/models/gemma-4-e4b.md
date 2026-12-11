@@ -13,6 +13,12 @@ Modelo de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4
 > Nota: no existe ningún "Gemma 4 E3B". La familia E solo tiene dos miembros: [[models/gemma-4-e2b|Gemma-4-E2B]] (2.3B efectivos) y este E4B (4.5B efectivos).
 
 
+> [!abstract] De un vistazo
+> **Parámetros:** 4.5B efectivos (8B con embeddings), denso BF16
+> **Contexto:** 131.072 tokens (128K)
+> **Modalidad:** texto + imagen + vídeo + audio → texto (`any-to-any` / `image-text-to-text`)
+> **Licencia:** Apache 2.0
+
 > **Estado en ia-lab (2026-11-11):** instalado y mantenido para respuestas directas/multimodal. Una nota histórica de 2026-10-11 lo daba por borrado; el inventario de 2026-11-01 lo vuelve a incluir (4,64 GiB).
 
 ## Highlights
