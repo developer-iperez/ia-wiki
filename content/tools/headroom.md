@@ -1,5 +1,10 @@
 ---
 title: headroom
+description: "Herramienta de compresión de contexto para agentes de IA: intercepta y comprime salidas de herramientas, logs, ficheros y chunks de RAG antes de que lleguen…"
+tags:
+  - herramientas
+  - contexto
+  - ahorro-de-tokens
 ---
 
 Herramienta de compresión de contexto para agentes de IA: intercepta y comprime salidas de herramientas, logs, ficheros y chunks de RAG antes de que lleguen al LLM. Repo: [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom).

@@ -1,5 +1,12 @@
 ---
 title: K2-Horizon-MoVA-36B-A4B
+description: "Modelo de la familia K2-Horizon (Institute of Foundation Models, IFM), publicado en Hugging Face como IFM/K2-Horizon-MoVA-36B-A4B. Es el miembro disperso de…"
+tags:
+  - modelos
+  - moe
+  - solo-texto
+  - contexto-largo
+  - descartado
 ---
 
 Modelo de la familia [K2-Horizon](https://ifm.ai/blog/k2/) (Institute of Foundation Models, IFM), publicado en Hugging Face como [IFM/K2-Horizon-MoVA-36B-A4B](https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B). Es el miembro disperso de la familia: un MoE de 36B totales con 4B activos por token y atención Mixture-of-Values (MoVA), con 524K de contexto nativo.

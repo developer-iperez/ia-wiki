@@ -1,5 +1,12 @@
 ---
 title: Nanbeige4.3-3B
+description: "Modelo denso de Nanbeige LLM Lab (BOSS Zhipin) publicado el 9-10 de diciembre de 2026 en Nanbeige/Nanbeige4.3-3B. Mantiene la arquitectura looped transformer…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - contexto-largo
+  - retirado
 ---
 
 Modelo denso de [Nanbeige LLM Lab](https://huggingface.co/Nanbeige) (BOSS Zhipin) publicado el 9-10 de diciembre de 2026 en [Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B). Mantiene la arquitectura *looped transformer* de Nanbeige4.2-3B (22 capas de pesos ejecutadas dos veces) y añade una destilación on-policy (OPD) desde el Nanbeige4.3-33B más RL. Con 4,17B totales (3B sin embeddings) es el modelo de menos de 20B con mejor índice de Artificial Analysis en el momento de su lanzamiento.

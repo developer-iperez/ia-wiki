@@ -1,5 +1,12 @@
 ---
 title: Ternary-Bonsai-2-4B
+description: "Modelo de la familia Bonsai 2 Small (PrismML), publicado en Hugging Face como prism-ml/Ternary-Bonsai-2-4B-gguf. Es un modelo de visión y lenguaje de 4B con…"
+tags:
+  - modelos
+  - denso
+  - multimodal
+  - contexto-largo
+  - probado
 ---
 
 Modelo de la familia [Bonsai 2 Small](https://huggingface.co/collections/prism-ml/bonsai-2-small) (PrismML), publicado en Hugging Face como [prism-ml/Ternary-Bonsai-2-4B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf). Es un modelo de visión y lenguaje de ~4B con pesos ternarios {-1, 0, +1}, derivado de Qwen3.5-4B, pensado para ejecución local en una GPU modesta o en portátil.

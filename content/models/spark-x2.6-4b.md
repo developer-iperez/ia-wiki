@@ -1,5 +1,12 @@
 ---
 title: Spark-X2.6-4B
+description: "Modelo denso de SparkLLM / XHToken publicado en XHToken/Spark-X2.6-4B el 19 de octubre de 2026. Es el sucesor del Spark-X2.5-4B con la misma arquitectura y…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - contexto-largo
+  - instalado
 ---
 
 Modelo denso de [SparkLLM / XHToken](https://huggingface.co/XHToken) publicado en [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B) el 19 de octubre de 2026. Es el sucesor del Spark-X2.5-4B con la misma arquitectura y un post-entrenamiento nuevo, orientado a agentes on-device, tool calling, navegación web y código en una GPU modesta.

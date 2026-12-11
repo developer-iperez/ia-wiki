@@ -1,5 +1,11 @@
 ---
 title: Comandos personalizados en OpenCode
+description: "Los comandos convierten una plantilla de prompt en un slash command reutilizable. Son el equivalente a los comandos personalizados de Claude Code, pero en…"
+tags:
+  - agentes
+  - opencode
+  - extensiones
+  - comandos
 ---
 
 Los comandos convierten una plantilla de prompt en un slash command reutilizable. Son el equivalente a los comandos personalizados de Claude Code, pero en OpenCode se definen como archivos Markdown o entradas de configuración y pueden fijar agente, modelo y ejecución en segundo plano.

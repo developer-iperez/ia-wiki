@@ -1,5 +1,11 @@
 ---
 title: Subagentes de Claude Code
+description: "Un subagente es una instancia aislada de Claude Code que la sesión principal lanza para encargarse de una tarea concreta: tiene su propia ventana de…"
+tags:
+  - agentes
+  - claude
+  - extensiones
+  - subagentes
 ---
 
 Un subagente es una instancia aislada de [[agentes/claude/fundamentos/claude-code|Claude Code]] que la sesión principal lanza para encargarse de una tarea concreta: tiene su propia ventana de contexto, sus propios permisos de herramientas y, opcionalmente, su propio modelo. El agente principal solo ve el resumen final que devuelve el subagente, nunca sus pasos intermedios — así la conversación principal no se llena de logs de búsquedas, contenido de ficheros leídos, etc.

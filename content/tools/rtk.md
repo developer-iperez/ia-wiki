@@ -1,5 +1,9 @@
 ---
 title: rtk (Rust Token Killer)
+description: "Proxy CLI en Rust que se sitúa entre un agente de IA (Claude Code, Copilot, Gemini CLI, Cursor...) y la terminal, comprimiendo la salida de los comandos…"
+tags:
+  - herramientas
+  - ahorro-de-tokens
 ---
 
 Proxy CLI en Rust que se sitúa entre un agente de IA (Claude Code, Copilot, Gemini CLI, Cursor...) y la terminal, comprimiendo la salida de los comandos antes de que llegue al contexto del modelo. Repo: [rtk-ai/rtk](https://github.com/rtk-ai/rtk).

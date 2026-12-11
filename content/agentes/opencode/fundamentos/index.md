@@ -1,5 +1,10 @@
 ---
 title: Fundamentos de OpenCode
+description: "Base para usar OpenCode V2 en el día a día: qué es, cómo se maneja desde terminal y TUI, cómo se configura y cómo se conectan modelos, proveedores e…"
+tags:
+  - agentes
+  - opencode
+  - fundamentos
 ---
 
 Base para usar OpenCode V2 en el día a día: qué es, cómo se maneja desde terminal y TUI, cómo se configura y cómo se conectan modelos, proveedores e instrucciones.

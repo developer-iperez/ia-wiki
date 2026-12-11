@@ -1,5 +1,11 @@
 ---
 title: Configuración de OpenCode
+description: "Configuración global y de proyecto de OpenCode: rutas, precedencia entre capas y claves principales."
+tags:
+  - agentes
+  - opencode
+  - fundamentos
+  - configuracion
 ---
 
 OpenCode separa dos capas de configuración:

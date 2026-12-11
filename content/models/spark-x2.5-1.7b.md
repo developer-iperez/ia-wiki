@@ -1,5 +1,12 @@
 ---
 title: Spark-X2.5-1.7B
+description: "Hermano pequeño de Spark-X2.5-4B, de la familia Spark-X2.5 (XHToken / equipo SparkLLM, 2026), publicado en Hugging Face como XHToken/Spark-X2.5-1.7B. Es un…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - contexto-largo
+  - probado
 ---
 
 Hermano pequeño de [[models/spark-x2.5-4b|Spark-X2.5-4B]], de la familia [Spark-X2.5](https://huggingface.co/XHToken/Spark-X2.5-1.7B) (XHToken / equipo SparkLLM, 2026), publicado en Hugging Face como [XHToken/Spark-X2.5-1.7B](https://huggingface.co/XHToken/Spark-X2.5-1.7B). Es un modelo compacto de propósito general orientado a **agentes y código on-device**: 1.7B de parámetros con 1M de contexto nativo, pensado para ejecución local en hardware muy modesto (una sola GPU pequeña, NPUs Ascend, Apple Silicon e incluso CPU).

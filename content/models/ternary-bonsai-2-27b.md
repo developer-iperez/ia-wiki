@@ -1,5 +1,12 @@
 ---
 title: Ternary-Bonsai-2-27B
+description: "Modelo de la familia Bonsai 2 (PrismML), publicado en Hugging Face como prism-ml/Ternary-Bonsai-2-27B-gguf. Es un modelo de 27B derivado de Qwen3.8-27B con…"
+tags:
+  - modelos
+  - denso
+  - multimodal
+  - contexto-largo
+  - retirado
 ---
 
 Modelo de la familia [Bonsai 2](https://huggingface.co/collections/prism-ml/bonsai-2) (PrismML), publicado en Hugging Face como [prism-ml/Ternary-Bonsai-2-27B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf). Es un modelo de ~27B derivado de Qwen3.8-27B con pesos ternarios {-1, 0, +1}, pensado para ejecutar un 27B completo en una GPU de consumo de 8 GB o en un portátil.

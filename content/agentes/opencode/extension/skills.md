@@ -1,5 +1,11 @@
 ---
 title: Skills en OpenCode
+description: "Una skill es un conjunto de instrucciones reutilizables para una tarea concreta. OpenCode la descubre, la anuncia al modelo cuando puede ser relevante y la…"
+tags:
+  - agentes
+  - opencode
+  - extensiones
+  - skills
 ---
 
 Una **skill** es un conjunto de instrucciones reutilizables para una tarea concreta. OpenCode la descubre, la anuncia al modelo cuando puede ser relevante y la carga solo cuando el agente la necesita. Es el mismo concepto que las [[agentes/claude/extension/skills|Skills de Claude]], con un formato muy parecido y algunas diferencias de descubrimiento.

@@ -268,6 +268,163 @@ code {
   border-radius: 5px;
 }
 
+// --- Etiquetas --------------------------------------------------------------
+ul.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.2rem;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    margin: 0;
+  }
+}
+
+a.internal.tag-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+
+  &::before {
+    content: "#";
+    margin-right: 0.05rem;
+    opacity: 0.55;
+  }
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--secondary) 55%, var(--border-soft));
+    background: var(--accent-soft);
+    color: var(--secondary);
+  }
+}
+
+// Páginas de etiqueta: listado en tarjetas.
+body[data-slug^="tags/"] {
+  .right.sidebar {
+    display: none;
+  }
+
+  .center {
+    min-width: 0;
+    max-width: 58rem;
+  }
+}
+
+body[data-slug^="tags/"]:not([data-slug="tags/index"]) {
+  .article-title::before {
+    content: "Etiqueta";
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+
+  .page-listing {
+    margin-top: 1.2rem;
+  }
+
+  .page-listing .section-ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    align-items: start;
+    gap: 0.7rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page-listing .section-li {
+    margin-bottom: 0;
+  }
+
+  .page-listing .section-li .section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .page-listing .section-ul .tags {
+    justify-content: flex-start;
+  }
+
+  .page-listing .meta {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  .page-listing .desc h3 {
+    margin: 0.15rem 0 0.45rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .page-listing .section-ul .tags {
+    margin-top: 0.35rem;
+  }
+}
+
+// Índice de etiquetas: directorio compacto en tarjetas.
+body[data-slug="tags/index"] {
+  .popover-hint > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .popover-hint > div > div {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .popover-hint > div > div > h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  h2 a.tag-link {
+    padding: 0.18rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .page-listing {
+    margin: 0.35rem 0 0;
+  }
+
+  .page-listing > p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  .page-listing .section-ul,
+  .page-listing > p span {
+    display: none;
+  }
+}
+
 // --- Footer -----------------------------------------------------------------
 #quartz-body > footer {
   margin-top: 3rem;
@@ -344,11 +501,38 @@ body[data-slug="index"] {
     font-size: 1.3rem;
     letter-spacing: -0.025em;
   }
+
+  // Fila de temas al final de la portada.
+  .markdown-preview-view > p:last-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+
+    a {
+      display: inline-flex;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+
+      &:hover {
+        border-color: var(--secondary);
+        background: var(--accent-soft);
+        color: var(--secondary);
+      }
+    }
+  }
 }
 
 // En escritorio, al ocultar el panel derecho, el contenido ocupa su espacio.
 @media all and ($desktop) {
-  body[data-slug="index"] #quartz-body {
+  body[data-slug="index"] #quartz-body,
+  body[data-slug^="tags/"] #quartz-body {
     grid-template-columns: #{$sidePanelWidth} minmax(0, 1fr);
     grid-template-areas:
       "grid-sidebar-left grid-header"

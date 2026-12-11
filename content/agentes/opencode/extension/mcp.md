@@ -1,5 +1,11 @@
 ---
 title: MCP en OpenCode
+description: "OpenCode se conecta a servidores Model Context Protocol y expone sus capacidades: herramientas, prompts, recursos e instrucciones. Es el mismo estándar que…"
+tags:
+  - agentes
+  - opencode
+  - extensiones
+  - mcp
 ---
 
 OpenCode se conecta a servidores [Model Context Protocol](https://modelcontextprotocol.io/) y expone sus capacidades: herramientas, prompts, recursos e instrucciones. Es el mismo estándar que usa [[agentes/claude/extension/mcp|Claude Code]], pero la configuración de V2 cambia: los servidores van anidados bajo `mcp.servers`.

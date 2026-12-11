@@ -1,5 +1,10 @@
 ---
 title: claude-mem
+description: "Sistema de memoria persistente y comprimida para agentes de IA (pensado para Claude Code). Repo: thedotmack/claude-mem."
+tags:
+  - herramientas
+  - memoria
+  - contexto
 ---
 
 Sistema de memoria persistente y comprimida para agentes de IA (pensado para Claude Code). Repo: [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem).

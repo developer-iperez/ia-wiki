@@ -1,5 +1,10 @@
 ---
 title: Guías de OpenCode
+description: "Guías prácticas para sacar partido a OpenCode en el día a día y para migrar desde Claude Code."
+tags:
+  - agentes
+  - opencode
+  - guias
 ---
 
 Guías prácticas para sacar partido a OpenCode en el día a día y para migrar desde Claude Code.

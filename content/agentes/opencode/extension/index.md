@@ -1,5 +1,10 @@
 ---
 title: Extender OpenCode
+description: "Mecanismos para ampliar lo que OpenCode sabe y puede hacer: agentes, skills, comandos, plugins, MCP y políticas de permisos."
+tags:
+  - agentes
+  - opencode
+  - extensiones
 ---
 
 Mecanismos para ampliar lo que OpenCode sabe y puede hacer: agentes, skills, comandos, plugins, MCP y políticas de permisos.

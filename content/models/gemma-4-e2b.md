@@ -1,5 +1,11 @@
 ---
 title: Gemma-4-E2B
+description: "Modelo de la familia Gemma 4 (Google DeepMind, abril 2026), publicado en Hugging Face como google/gemma-4-E2B (base) y google/gemma-4-E2B-it (instructivo)…"
+tags:
+  - modelos
+  - denso
+  - multimodal
+  - probado
 ---
 
 Modelo de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4) (Google DeepMind, abril 2026), publicado en Hugging Face como [google/gemma-4-E2B](https://huggingface.co/google/gemma-4-E2B) (base) y [google/gemma-4-E2B-it](https://huggingface.co/google/gemma-4-E2B-it) (instructivo). Es el miembro más pequeño de la familia: 2.3B de parámetros efectivos (5.1B con embeddings), multimodal (texto + imagen + vídeo + audio → texto) con 128K de contexto, pensado para ejecución on-device (móvil, Raspberry Pi, portátil sin GPU).

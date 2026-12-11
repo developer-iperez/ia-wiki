@@ -1,5 +1,12 @@
 ---
 title: NVIDIA-Nemotron-3-Nano-4B
+description: "Modelo pequeño de NVIDIA publicado en nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF. Es un híbrido Mamba-2 + atención de 3,97B, comprimido desde Nemotron-Nano-9B-v2…"
+tags:
+  - modelos
+  - hibrido
+  - solo-texto
+  - contexto-largo
+  - retirado
 ---
 
 Modelo pequeño de NVIDIA publicado en [nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF). Es un híbrido Mamba-2 + atención de 3,97B, comprimido desde Nemotron-Nano-9B-v2 con el framework Elastic, pensado para agentes en el borde (Jetson Thor, GeForce RTX, DGX Spark).

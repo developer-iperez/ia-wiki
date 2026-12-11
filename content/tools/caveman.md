@@ -1,5 +1,9 @@
 ---
 title: caveman
+description: "Skill/plugin de optimización de tokens de salida, compatible con Claude Code, Gemini, Cursor y más de 30 agentes de codificación. Repo: JuliusBrussee/caveman."
+tags:
+  - herramientas
+  - ahorro-de-tokens
 ---
 
 Skill/plugin de optimización de tokens de **salida**, compatible con Claude Code, Gemini, Cursor y más de 30 agentes de codificación. Repo: [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman).

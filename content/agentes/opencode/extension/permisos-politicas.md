@@ -1,5 +1,10 @@
 ---
 title: Permisos y políticas en OpenCode
+description: "Permisos y políticas de OpenCode: cómo se combinan, qué puede hacer cada agente y cómo evitar bloqueos o accesos no deseados."
+tags:
+  - agentes
+  - opencode
+  - extensiones
 ---
 
 OpenCode tiene dos capas de control que conviene no confundir:

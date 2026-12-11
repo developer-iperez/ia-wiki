@@ -1,5 +1,11 @@
 ---
 title: MiniCPM-V-4.7-1B
+description: "Variante de 1B de la familia MiniCPM-V 4.7 (OpenBMB), modelo multimodal de imagen, multi-imagen y vídeo publicado en Hugging Face como…"
+tags:
+  - modelos
+  - denso
+  - multimodal
+  - probado
 ---
 
 Variante de 1B de la familia [MiniCPM-V 4.7](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B) (OpenBMB), modelo multimodal de imagen, multi-imagen y vídeo publicado en Hugging Face como [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B). Pensado para visión local en dispositivos o GPU modesta. La otra variante de la serie es el 35B-A3B MoE.

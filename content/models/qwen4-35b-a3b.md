@@ -1,5 +1,12 @@
 ---
 title: Qwen4-35B-A3B
+description: "Modelo MoE multimodal de la familia Qwen4 (Alibaba / Qwen Team), publicado en Qwen/Qwen4-35B-A3B el 4 de diciembre de 2026. Es el primer peso abierto de la…"
+tags:
+  - modelos
+  - moe
+  - multimodal
+  - contexto-largo
+  - instalado
 ---
 
 Modelo MoE multimodal de la familia [Qwen4](https://huggingface.co/collections/Qwen/qwen4) (Alibaba / Qwen Team), publicado en [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) el 4 de diciembre de 2026. Es el primer peso abierto de la generación Qwen4 y reutiliza la arquitectura que Qwen3.8-Flash-Next estrenó como preview: atención lineal Gated DeltaNet combinada con atención dispersa, embeddings de n-gramas por capa y 1M de contexto nativo. Pensado para agentes de largo horizonte, código y cargas multimodales en local con una GPU de consumo más RAM.

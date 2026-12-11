@@ -1,5 +1,12 @@
 ---
 title: Gemma 4 26B-A4B
+description: "Modelo MoE de la familia Gemma 4 (Google DeepMind), publicado en Hugging Face como google/gemma-4-26B-A4B. Es la variante de tamaño medio-grande orientada a…"
+tags:
+  - modelos
+  - moe
+  - multimodal
+  - contexto-largo
+  - retirado
 ---
 
 Modelo MoE de la familia [Gemma 4](https://huggingface.co/collections/google/gemma-4) (Google DeepMind), publicado en Hugging Face como [google/gemma-4-26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B). Es la variante de tamaño medio-grande orientada a servidores y workstations de consumo: con 25,2B totales pero solo 3,8B activos por token, responde casi a la velocidad de un 4B, con calidad cercana al denso 31B.

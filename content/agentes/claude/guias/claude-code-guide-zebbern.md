@@ -1,5 +1,10 @@
 ---
 title: "Claude Code Guide (zebbern)"
+description: "Guía de referencia de una sola página para Claude Code: instalación, configuración, comandos y funciones avanzadas. Repo: zebbern/claude-code-guide."
+tags:
+  - agentes
+  - claude
+  - guias
 ---
 
 Guía de referencia de una sola página para [[agentes/claude/fundamentos/claude-code|Claude Code]]: instalación, configuración, comandos y funciones avanzadas. Repo: [zebbern/claude-code-guide](https://github.com/zebbern/claude-code-guide).

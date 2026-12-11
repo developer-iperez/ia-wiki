@@ -1,5 +1,10 @@
 ---
 title: Qué es OpenCode
+description: "OpenCode es un agente de codificación open source desarrollado por Anomaly. Igual que Claude Code, trabaja dentro de un proyecto: lee archivos, planifica…"
+tags:
+  - agentes
+  - opencode
+  - fundamentos
 ---
 
 OpenCode es un agente de codificación open source desarrollado por [Anomaly](https://opencode.ai/). Igual que [[agentes/claude/fundamentos/claude-code|Claude Code]], trabaja dentro de un proyecto: lee archivos, planifica cambios, edita código, ejecuta comandos y tests, y repite el ciclo según el resultado. La diferencia principal es que OpenCode es agnóstico de proveedor y separa la interfaz del servidor que ejecuta el trabajo.

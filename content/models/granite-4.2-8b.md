@@ -1,5 +1,11 @@
 ---
 title: Granite-4.2-8B
+description: "Modelo denso de razonamiento de la familia Granite 4.2 (IBM), publicado en ibm-granite/granite-4.2-8b. Es el tamaño intermedio de la serie, con thinking…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - descartado
 ---
 
 Modelo denso de razonamiento de la familia [Granite 4.2](https://huggingface.co/collections/ibm-granite/granite-42-language-models) (IBM), publicado en [ibm-granite/granite-4.2-8b](https://huggingface.co/ibm-granite/granite-4.2-8b). Es el tamaño intermedio de la serie, con thinking nativo, tool calling y 128K de contexto (512K con extensión).

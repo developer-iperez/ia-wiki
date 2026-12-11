@@ -1,5 +1,12 @@
 ---
 title: Qwen3.6-35B-A3B
+description: "Modelo MoE de la familia Qwen3.6 (Alibaba / Qwen Team), publicado como primer peso abierto de la serie 3.6 en Qwen/Qwen3.6-35B-A3B y en el blog de Qwen…"
+tags:
+  - modelos
+  - moe
+  - multimodal
+  - contexto-largo
+  - instalado
 ---
 
 Modelo MoE de la familia [Qwen3.6](https://huggingface.co/collections/Qwen/qwen36) (Alibaba / Qwen Team), publicado como primer peso abierto de la serie 3.6 en [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) y en el [blog de Qwen](https://qwen.ai/blog?id=qwen3.6-35b-a3b). Tiene 35B totales con 3B activos por token, pensado para agentes de código y uso de herramientas en local con una GPU de consumo más RAM de sistema.

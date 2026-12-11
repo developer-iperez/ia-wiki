@@ -1,5 +1,10 @@
 ---
 title: Familia de modelos Claude
+description: "Anthropic organiza sus modelos en niveles según capacidad, velocidad y coste. En agosto de 2026 la generación vigente es la \"Claude 5\": Fable 5 (el más…"
+tags:
+  - agentes
+  - claude
+  - fundamentos
 ---
 
 Anthropic organiza sus modelos en niveles según capacidad, velocidad y coste. En agosto de 2026 la generación vigente es la "Claude 5": **Fable 5** (el más capaz, primer modelo de un nivel nuevo llamado "Mythos-class"), **Opus 5**, **Sonnet 5** — el modelo con el que estás leyendo esta nota — y **Haiku 4.5** (aún no reemplazado por un "Haiku 5" en el momento de escribir esto).

@@ -1,5 +1,11 @@
 ---
 title: Ling-3.0-tiny
+description: "Modelo de la familia Ling 3.0 (Ant Group / InclusionAI, agosto 2026), publicado en Hugging Face como inclusionAI/Ling-3.0-tiny. Es el miembro ligero de la…"
+tags:
+  - modelos
+  - moe
+  - solo-texto
+  - instalado
 ---
 
 Modelo de la familia [Ling 3.0](https://huggingface.co/collections/inclusionAI/ling-30) (Ant Group / InclusionAI, agosto 2026), publicado en Hugging Face como [inclusionAI/Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny). Es el miembro ligero de la familia: un MoE de 7.9B totales con solo **1.3B de parámetros activos por token**, razonador híbrido pensado para **agentes on-device y locales** (DGX Spark, MacBook Apple Silicon, Mac mini) sin GPUs de datacenter.

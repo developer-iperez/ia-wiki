@@ -1,5 +1,10 @@
 ---
 title: CLI y TUI de OpenCode
+description: "OpenCode tiene dos formas principales de uso interactivo: la TUI de pantalla completa y la CLI para lanzar tareas sin abrir la interfaz. Ambas comparten el…"
+tags:
+  - agentes
+  - opencode
+  - fundamentos
 ---
 
 OpenCode tiene dos formas principales de uso interactivo: la **TUI** de pantalla completa y la **CLI** para lanzar tareas sin abrir la interfaz. Ambas comparten el mismo servidor y las mismas sesiones.

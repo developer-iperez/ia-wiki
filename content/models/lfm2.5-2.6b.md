@@ -1,5 +1,11 @@
 ---
 title: LFM2.5-2.6B
+description: "Modelo de la familia LFM2.5 (Liquid AI), publicado en Hugging Face como LiquidAI/LFM2.5-2.6B. Es un modelo híbrido pensado para despliegue on-device (edge)…"
+tags:
+  - modelos
+  - hibrido
+  - solo-texto
+  - probado
 ---
 
 Modelo de la familia [LFM2.5](https://www.liquid.ai/blog/lfm2-5-2-6b) (Liquid AI), publicado en Hugging Face como [LiquidAI/LFM2.5-2.6B](https://huggingface.co/LiquidAI/LFM2.5-2.6B). Es un modelo híbrido pensado para **despliegue on-device** (edge): agentes, uso de herramientas y flujos de contexto largo en hardware modesto (CPU de portátil, incluso teléfono).

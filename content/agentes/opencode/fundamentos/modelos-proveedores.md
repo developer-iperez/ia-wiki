@@ -1,5 +1,11 @@
 ---
 title: Modelos y proveedores en OpenCode
+description: "OpenCode es agnóstico de proveedor. El catálogo de modelos viene de models.dev, de las integraciones de proveedor y de tu propia configuración. Para elegir…"
+tags:
+  - agentes
+  - opencode
+  - fundamentos
+  - configuracion
 ---
 
 OpenCode es agnóstico de proveedor. El catálogo de modelos viene de [models.dev](https://models.dev), de las integraciones de proveedor y de tu propia configuración. Para elegir modelo:

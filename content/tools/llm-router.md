@@ -1,5 +1,9 @@
 ---
 title: llm-router
+description: "Enrutador de modelos de IA que intercepta los prompts de herramientas de codificación (Claude Code, Codex, Gemini CLI, Cursor, VS Code) y los dirige…"
+tags:
+  - herramientas
+  - ahorro-de-tokens
 ---
 
 Enrutador de modelos de IA que intercepta los prompts de herramientas de codificación ([[agentes/claude/fundamentos/claude-code|Claude Code]], Codex, Gemini CLI, Cursor, VS Code) y los dirige automáticamente al modelo más barato capaz de resolver cada tarea, con fallback entre proveedores si uno falla. Repo: [ypollak2/llm-router](https://github.com/ypollak2/llm-router).

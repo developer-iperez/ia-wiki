@@ -1,5 +1,12 @@
 ---
 title: LFM3-1.7B
+description: "Modelo de texto de Liquid AI de la familia LFM3, publicado en Hugging Face como LiquidAI/LFM3-1.7B. Está pensado para agentes locales, tool calling y salidas…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - contexto-largo
+  - instalado
 ---
 
 Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [LFM3](https://huggingface.co/collections/LiquidAI/lfm3), publicado en Hugging Face como [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B). Está pensado para agentes locales, tool calling y salidas estructuradas en dispositivos o GPU modesta, y se basa en su nueva arquitectura tri-híbrida (convoluciones cortas, atención con ventana deslizante y atención global).

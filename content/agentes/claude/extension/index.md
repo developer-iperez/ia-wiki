@@ -1,5 +1,10 @@
 ---
 title: Extender Claude Code
+description: "Mecanismos para ampliar lo que Claude Code sabe y puede hacer: skills, subagentes, hooks y MCP."
+tags:
+  - agentes
+  - claude
+  - extensiones
 ---
 
 Mecanismos para ampliar lo que Claude Code sabe y puede hacer: skills, subagentes, hooks y MCP.

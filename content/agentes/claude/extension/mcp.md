@@ -1,5 +1,11 @@
 ---
 title: MCP (Model Context Protocol)
+description: "MCP es el estándar abierto creado por Anthropic (noviembre de 2024) que permite a un modelo de IA conectarse con herramientas externas, bases de datos y APIs…"
+tags:
+  - agentes
+  - claude
+  - extensiones
+  - mcp
 ---
 
 MCP es el estándar abierto creado por Anthropic (noviembre de 2024) que permite a un modelo de IA conectarse con herramientas externas, bases de datos y APIs mediante una interfaz común, en vez de necesitar una integración a medida para cada servicio. La analogía habitual: MCP es "el USB-C de la IA" — un conector universal. En diciembre de 2025 Anthropic donó el protocolo a la Linux Foundation, consolidándolo como estándar de facto; en 2026 lo usan Claude, ChatGPT, Gemini, Cursor, GitHub Copilot y VS Code, con más de 10.000 servidores públicos activos.

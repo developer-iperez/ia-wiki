@@ -1,5 +1,11 @@
 ---
 title: codegraph
+description: "Grafo de conocimiento del código pre-indexado, que se auto-sincroniza con cada cambio y da a los agentes de IA (Claude Code, Codex, Gemini CLI, Cursor…"
+tags:
+  - herramientas
+  - contexto
+  - grafo
+  - ahorro-de-tokens
 ---
 
 Grafo de conocimiento del código pre-indexado, que se auto-sincroniza con cada cambio y da a los agentes de IA ([[agentes/claude/fundamentos/claude-code|Claude Code]], Codex, Gemini CLI, Cursor, OpenCode, Copilot...) el código exacto que necesitan en una sola llamada: menos tokens, menos tool calls, 100% local. Repo: [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph).

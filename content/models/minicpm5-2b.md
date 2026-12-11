@@ -1,5 +1,11 @@
 ---
 title: MiniCPM5-2B
+description: "Modelo de la familia MiniCPM5 (OpenBMB), publicado en Hugging Face como openbmb/MiniCPM5-2B. Es el segundo modelo de la serie tras el MiniCPM5-1B, un denso…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - probado
 ---
 
 Modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbmb/minicpm5) (OpenBMB), publicado en Hugging Face como [openbmb/MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B). Es el segundo modelo de la serie tras el MiniCPM5-1B, un denso de ~2.5B pensado para asistente local, agentes de código y tool-use en dispositivos o GPU modesta.

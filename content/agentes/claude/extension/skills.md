@@ -1,5 +1,11 @@
 ---
 title: Skills de Claude
+description: "Una Skill es un módulo de capacidad instalable que amplía lo que Claude Code (o Claude en general) sabe hacer por defecto. En vez de repetir las mismas…"
+tags:
+  - agentes
+  - claude
+  - extensiones
+  - skills
 ---
 
 Una **Skill** es un módulo de capacidad instalable que amplía lo que [[agentes/claude/fundamentos/claude-code|Claude Code]] (o Claude en general) sabe hacer por defecto. En vez de repetir las mismas instrucciones en cada conversación, se empaquetan una única vez en una carpeta y Claude las aplica automáticamente cuando detecta que vienen al caso.

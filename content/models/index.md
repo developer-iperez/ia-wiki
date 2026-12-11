@@ -1,5 +1,6 @@
 ---
 title: Modelos LLM open source
+description: "Comparativa de 35 modelos LLM open source para ejecución local, ordenada por el Progress Index de Artificial Analysis, con benchmarks y configuración recomendada."
 ---
 
 Resúmenes de modelos LLM open source pensados para ejecución local (plantilla: `content/templates/modelo-llm.md`). El catálogo incluye modelos instalados, probados pero no instalados y descartados; el estado de cada uno se resume en la sección [Estado en ia-lab](#estado-en-ia-lab-2026-12-09).

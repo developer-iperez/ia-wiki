@@ -1,5 +1,11 @@
 ---
 title: Llama-3.1-Nemotron-Nano-4B-v1.1
+description: "Modelo denso de NVIDIA derivado de Llama-3.1-Minitron-4B-Width-Base, publicado en nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1. Está post-entrenado para…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - descartado
 ---
 
 Modelo denso de NVIDIA derivado de [Llama-3.1-Minitron-4B-Width-Base](https://huggingface.co/nvidia/Llama-3.1-Minitron-4B-Width-Base), publicado en [nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1). Está post-entrenado para razonamiento, chat, RAG y tool calling, y cabe en una sola GPU de consumo.

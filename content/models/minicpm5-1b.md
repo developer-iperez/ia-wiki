@@ -1,5 +1,11 @@
 ---
 title: MiniCPM5-1B
+description: "Primer modelo de la familia MiniCPM5 (OpenBMB), publicado en Hugging Face como openbmb/MiniCPM5-1B. Es un denso de 1B pensado para asistente local, agentes…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - instalado
 ---
 
 Primer modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbmb/minicpm5) (OpenBMB), publicado en Hugging Face como [openbmb/MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B). Es un denso de ~1B pensado para asistente local, agentes de código y tool-use en dispositivos o GPU modesta. Lo sucede el [MiniCPM5-2B](minicpm5-2b), con la misma receta escalada.

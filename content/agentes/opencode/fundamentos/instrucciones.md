@@ -1,5 +1,11 @@
 ---
 title: Instrucciones y AGENTS.md
+description: "OpenCode usa AGENTS.md como mecanismo nativo de instrucciones persistentes del proyecto. Es el equivalente funcional a CLAUDE.md en Claude Code, pero con una…"
+tags:
+  - agentes
+  - opencode
+  - fundamentos
+  - configuracion
 ---
 
 OpenCode usa **`AGENTS.md`** como mecanismo nativo de instrucciones persistentes del proyecto. Es el equivalente funcional a `CLAUDE.md` en Claude Code, pero con una diferencia importante: **OpenCode V2 no lee `CLAUDE.md` como fallback**. Si vienes de Claude Code, tienes que renombrarlo, copiarlo o declararlo explícitamente.

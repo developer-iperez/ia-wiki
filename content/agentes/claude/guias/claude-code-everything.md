@@ -1,5 +1,10 @@
 ---
 title: "Claude Code: Everything You Need to Know"
+description: "Guía práctica de Claude Code centrada en modelos mentales claros, desde el setup hasta la orquestación multi-agente. Repo…"
+tags:
+  - agentes
+  - claude
+  - guias
 ---
 
 Guía práctica de [[agentes/claude/fundamentos/claude-code|Claude Code]] centrada en **modelos mentales claros**, desde el setup hasta la orquestación multi-agente. Repo: [wesammustafa/Claude-Code-Everything-You-Need-to-Know](https://github.com/wesammustafa/Claude-Code-Everything-You-Need-to-Know).

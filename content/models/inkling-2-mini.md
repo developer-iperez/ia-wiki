@@ -1,5 +1,12 @@
 ---
 title: Inkling 2 Mini
+description: "Modelo multimodal de Thinking Machines Lab publicado el 20 de noviembre de 2026 en thinkingmachines/Inkling-2-Mini. Es un transformer looped: las 12 capas…"
+tags:
+  - modelos
+  - moe
+  - multimodal
+  - contexto-largo
+  - retirado
 ---
 
 Modelo multimodal de [Thinking Machines Lab](https://thinkingmachines.ai/) publicado el 20 de noviembre de 2026 en [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Es un transformer *looped*: las 12 capas centrales se ejecutan tres veces con los mismos pesos, de modo que 24 capas físicas producen 48 aplicaciones por token. Está pensado para agentes de largo horizonte y código en un portátil o una GPU de 24 GB.

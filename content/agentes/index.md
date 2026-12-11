@@ -1,5 +1,6 @@
 ---
 title: Agentes de codificación
+description: "Herramientas que trabajan como agentes autónomos dentro de un repositorio: leen el código, planifican cambios, editan archivos, ejecutan comandos y verifican…"
 ---
 
 Herramientas que trabajan como agentes autónomos dentro de un repositorio: leen el código, planifican cambios, editan archivos, ejecutan comandos y verifican el resultado. No son solo autocompletado ni chat: mantienen el contexto del proyecto y encadenan acciones hasta cerrar una tarea.

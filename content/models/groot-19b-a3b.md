@@ -1,5 +1,12 @@
 ---
 title: Groot-19B-A3B
+description: "Modelo de razonamiento de GrootTeam, publicado en GrootTeam/Groot-19B-A3B-261023 el 23 de octubre de 2026. Parte del Qwen3.6-35B-A3B, recorta el MoE de 256 a…"
+tags:
+  - modelos
+  - moe
+  - multimodal
+  - contexto-largo
+  - retirado
 ---
 
 Modelo de razonamiento de [GrootTeam](https://huggingface.co/GrootTeam), publicado en [GrootTeam/Groot-19B-A3B-261023](https://huggingface.co/GrootTeam/Groot-19B-A3B-261023) el 23 de octubre de 2026. Parte del Qwen3.6-35B-A3B, recorta el MoE de 256 a 128 expertos y lo post-entrena con menos de 0,1B de tokens para agentes, tool use y código. Es un 19B con ~3B activos que aspira a superar a modelos mayores con menos tokens de salida.

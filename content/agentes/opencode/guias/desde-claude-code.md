@@ -1,5 +1,10 @@
 ---
 title: De Claude Code a OpenCode
+description: "Si vienes de Claude Code, OpenCode resulta familiar: mismo modelo mental de agente que lee el repo, edita archivos, ejecuta comandos y verifica. Pero los…"
+tags:
+  - agentes
+  - opencode
+  - guias
 ---
 
 Si vienes de [[agentes/claude/fundamentos/claude-code|Claude Code]], OpenCode resulta familiar: mismo modelo mental de agente que lee el repo, edita archivos, ejecuta comandos y verifica. Pero los nombres, las rutas y algunas piezas cambian. Esta guía resume las equivalencias y las diferencias que más importan al migrar.

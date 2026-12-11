@@ -24,6 +24,21 @@ const isSamePage = (url: URL): boolean => {
   return sameOrigin && samePath
 }
 
+// El explorador centra la nota activa con `scrollIntoView`, que también arrastra
+// el scroll de la página. Lo limitamos al contenedor del propio explorador.
+const nativeScrollIntoView = Element.prototype.scrollIntoView as (...args: any[]) => void
+Element.prototype.scrollIntoView = function (this: Element, ...args: any[]) {
+  const list = (this as HTMLElement).closest<HTMLElement>("ul.explorer-ul")
+  if (list) {
+    const listRect = list.getBoundingClientRect()
+    const itemRect = (this as HTMLElement).getBoundingClientRect()
+    const delta = itemRect.top - listRect.top - (listRect.height - itemRect.height) / 2
+    list.scrollTo({ top: list.scrollTop + delta, behavior: "smooth" })
+    return
+  }
+  nativeScrollIntoView.apply(this, args)
+} as typeof Element.prototype.scrollIntoView
+
 const getOpts = ({ target }: Event): { url: URL; scroll?: boolean } | undefined => {
   if (!isElement(target)) return
   if (target.attributes.getNamedItem("target")?.value === "_blank") return

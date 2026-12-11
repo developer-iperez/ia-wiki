@@ -1,5 +1,12 @@
 ---
 title: Qwen3.5-9B
+description: "Modelo de la familia Qwen3.5 (Alibaba), publicado en Hugging Face como Qwen/Qwen3.5-9B. Es un modelo denso de 9B pensado para ejecución local en una GPU de…"
+tags:
+  - modelos
+  - denso
+  - multimodal
+  - contexto-largo
+  - descartado
 ---
 
 Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publicado en Hugging Face como [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B). Es un modelo denso de ~9B pensado para ejecución local en una GPU de consumo y para agentes con tool-use, con capacidad de entrada de imagen y vídeo además de texto.

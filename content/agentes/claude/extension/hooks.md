@@ -1,5 +1,10 @@
 ---
 title: Hooks de Claude Code
+description: "Un hook es un comando de shell (o un endpoint HTTP, una tool MCP, o incluso un prompt evaluado por Claude) que Claude Code ejecuta automáticamente en puntos…"
+tags:
+  - agentes
+  - claude
+  - extensiones
 ---
 
 Un hook es un comando de shell (o un endpoint HTTP, una tool MCP, o incluso un prompt evaluado por Claude) que [[agentes/claude/fundamentos/claude-code|Claude Code]] ejecuta automáticamente en puntos concretos de su ciclo de vida: antes de correr una herramienta, después de editar un fichero, al terminar la respuesta, etc. A diferencia de pedirle a Claude "siempre haz X después de Y", un hook es una automatización **determinista** — se ejecuta siempre, sin depender de que el modelo decida acordarse.

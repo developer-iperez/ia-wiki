@@ -1,5 +1,11 @@
 ---
 title: agentmemory
+description: "Sistema de memoria persistente para agentes de IA de codificación, con búsqueda híbrida y captura automática vía hooks. Repo: rohitg00/agentmemory."
+tags:
+  - herramientas
+  - memoria
+  - contexto
+  - grafo
 ---
 
 Sistema de memoria persistente para agentes de IA de codificación, con búsqueda híbrida y captura automática vía hooks. Repo: [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory).

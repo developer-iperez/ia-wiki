@@ -1,5 +1,9 @@
 ---
 title: Claude
+description: "Notas sobre Claude Code y su ecosistema. Forma parte de Agentes de codificación."
+tags:
+  - agentes
+  - claude
 ---
 
 Notas sobre Claude Code y su ecosistema. Forma parte de [[agentes/index|Agentes de codificación]].

@@ -1,5 +1,11 @@
 ---
 title: Agentes y subagentes en OpenCode
+description: "Un agente en OpenCode es un perfil con nombre que combina un system prompt, un modelo preferido, permisos y detalles de presentación. Es el equivalente a los…"
+tags:
+  - agentes
+  - opencode
+  - extensiones
+  - subagentes
 ---
 
 Un **agente** en OpenCode es un perfil con nombre que combina un system prompt, un modelo preferido, permisos y detalles de presentación. Es el equivalente a los [[agentes/claude/extension/subagentes|subagentes de Claude Code]], pero OpenCode distingue entre agentes **primarios** y **subagentes** y permite definir ambos con el mismo formato.

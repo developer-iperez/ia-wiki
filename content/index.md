@@ -25,3 +25,7 @@ Notas sobre **modelos LLM open source**, **agentes de codificación** y **herram
 - [[models/ling-3.0-tiny|Ling-3.0-tiny]] solo 1,3B activos y muy competitivo en contexto largo y agentes.
 - [[models/minicpm5-1b|MiniCPM5-1B]] el modelo más rápido del inventario para agentes simples.
 - [[models/granite-4.2-3b|Granite-4.2-3B]] 3B denso con razonamiento nativo y 128K de contexto.
+
+## Temas
+
+[Modelos](tags/modelos) [Instalados](tags/instalado) [MoE](tags/moe) [Multimodal](tags/multimodal) [Contexto largo](tags/contexto-largo) [Herramientas](tags/herramientas) [Agentes](tags/agentes) [Todas las etiquetas](tags/)

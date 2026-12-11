@@ -1,5 +1,10 @@
 ---
 title: Plugins en OpenCode
+description: "Un plugin es un paquete que modifica el comportamiento de OpenCode o añade funciones nuevas. Un mismo paquete puede tener varias partes: servidor, TUI…"
+tags:
+  - agentes
+  - opencode
+  - extensiones
 ---
 
 Un **plugin** es un paquete que modifica el comportamiento de OpenCode o añade funciones nuevas. Un mismo paquete puede tener varias partes: servidor, TUI, escritorio (GUI) y RPC. Es el mecanismo más potente de extensión y el equivalente más cercano a los [[agentes/claude/extension/hooks|hooks de Claude Code]], aunque va bastante más allá: puede añadir herramientas, comandos, agentes, integraciones y elementos de interfaz.

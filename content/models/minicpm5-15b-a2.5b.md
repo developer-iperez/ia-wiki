@@ -1,5 +1,12 @@
 ---
 title: MiniCPM5-15B-A2.5B
+description: "Modelo MoE de OpenBMB publicado el 3 de diciembre de 2026 en openbmb/MiniCPM5-15B-A2.5B. Es el primer MoE de la familia MiniCPM5 y está diseñado para agentes…"
+tags:
+  - modelos
+  - moe
+  - solo-texto
+  - contexto-largo
+  - retirado
 ---
 
 Modelo MoE de [OpenBMB](https://huggingface.co/openbmb) publicado el 3 de diciembre de 2026 en [openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B). Es el primer MoE de la familia MiniCPM5 y está diseñado para agentes on-device: 15B totales, 2,5B activos, 524.288 tokens de contexto y un borrador DSpark opcional. La ficha lo presenta como el mejor modelo de menos de 20B en el índice de Artificial Analysis en el momento de su lanzamiento.

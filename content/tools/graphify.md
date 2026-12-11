@@ -1,5 +1,10 @@
 ---
 title: graphify
+description: "Convierte cualquier codebase —código, docs, esquemas SQL, configs y PDFs— en un grafo de conocimiento consultable, con un skill /graphify para Claude Code…"
+tags:
+  - herramientas
+  - contexto
+  - grafo
 ---
 
 Convierte cualquier codebase —código, docs, esquemas SQL, configs y PDFs— en un grafo de conocimiento consultable, con un skill `/graphify` para Claude Code, Cursor, Codex y Gemini CLI: parseo AST local y determinista, cada arista explicada, sin vector store. Repo: [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify).

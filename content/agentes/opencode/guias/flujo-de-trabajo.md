@@ -1,5 +1,10 @@
 ---
 title: Flujo de trabajo diario con OpenCode
+description: "Una rutina práctica para usar OpenCode como agente de código, desde la exploración hasta la verificación y el commit. Está pensada para la TUI, pero casi…"
+tags:
+  - agentes
+  - opencode
+  - guias
 ---
 
 Una rutina práctica para usar OpenCode como agente de código, desde la exploración hasta la verificación y el commit. Está pensada para la TUI, pero casi todo aplica también a `opencode run` y a la interfaz web/escritorio.

@@ -1,5 +1,11 @@
 ---
 title: LFM2.5-8B-A1B
+description: "Modelo MoE on-device de Liquid AI, publicado en LiquidAI/LFM2.5-8B-A1B. Tiene 8,3B totales con 1,5B activos por token y está afinado para razonamiento, tool…"
+tags:
+  - modelos
+  - moe
+  - solo-texto
+  - descartado
 ---
 
 Modelo MoE on-device de [Liquid AI](https://www.liquid.ai/), publicado en [LiquidAI/LFM2.5-8B-A1B](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B). Tiene 8,3B totales con 1,5B activos por token y está afinado para razonamiento, tool use y asistentes locales multilingües.

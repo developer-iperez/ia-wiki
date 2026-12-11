@@ -1,5 +1,11 @@
 ---
 title: Comandos útiles de Claude Code
+description: "Resumen de los comandos más útiles del día a día con Claude Code, separados entre los que se lanzan desde la terminal (antes de entrar en una sesión) y los…"
+tags:
+  - agentes
+  - claude
+  - fundamentos
+  - comandos
 ---
 
 Resumen de los comandos más útiles del día a día con [[agentes/claude/fundamentos/claude-code|Claude Code]], separados entre los que se lanzan desde la terminal (antes de entrar en una sesión) y los slash commands que se usan dentro de una sesión ya iniciada.

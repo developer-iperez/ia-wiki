@@ -1,5 +1,9 @@
 ---
 title: codeburn
+description: "Herramienta local y gratuita que rastrea el uso de tokens y coste de IA en 36 herramientas (Claude Code, Cursor, Codex, Gemini...), desglosado por modelo…"
+tags:
+  - herramientas
+  - ahorro-de-tokens
 ---
 
 Herramienta local y gratuita que rastrea el uso de tokens y coste de IA en 36 herramientas (Claude Code, Cursor, Codex, Gemini...), desglosado por modelo, proyecto y tarea. Repo: [getagentseal/codeburn](https://github.com/getagentseal/codeburn).

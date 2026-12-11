@@ -1,5 +1,10 @@
 ---
 title: Guías de Claude Code
+description: "Guías externas de referencia sobre Claude Code."
+tags:
+  - agentes
+  - claude
+  - guias
 ---
 
 Guías externas de referencia sobre Claude Code.

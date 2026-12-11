@@ -1,5 +1,11 @@
 ---
 title: SmolLM3-3B
+description: "Modelo denso de Hugging Face, presentado como un 3B \"totalmente abierto\" con razonamiento dual, 6 idiomas y contexto largo. Fue uno de los candidatos…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - descartado
 ---
 
 Modelo denso de [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM3-3B), presentado como un 3B "totalmente abierto" con razonamiento dual, 6 idiomas y contexto largo. Fue uno de los candidatos evaluados por ia-lab para el rango 3B, pero se descartó sin descargarlo.

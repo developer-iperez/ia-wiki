@@ -1,5 +1,12 @@
 ---
 title: NeoHorse-1-4B
+description: "Modelo de TokenRhythm, publicado en Hugging Face como TokenRhythm/NeoHorse-1-4B (con variante GGUF en TokenRhythm/NeoHorse-1-4B-GGUF). Es un post-entreno…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - contexto-largo
+  - descartado
 ---
 
 Modelo de [TokenRhythm](https://huggingface.co/TokenRhythm), publicado en Hugging Face como [TokenRhythm/NeoHorse-1-4B](https://huggingface.co/TokenRhythm/NeoHorse-1-4B) (con variante GGUF en [TokenRhythm/NeoHorse-1-4B-GGUF](https://huggingface.co/TokenRhythm/NeoHorse-1-4B-GGUF)). Es un post-entreno agéntico de [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) orientado a harnesses de agentes, uso de herramientas, código y seguimiento de instrucciones, con solo pesos de texto (sin visión). Se presenta como prototipo hacia la auto-mejora recursiva; ver el [informe técnico (arXiv 2609.08183)](https://arxiv.org/abs/2609.08183).

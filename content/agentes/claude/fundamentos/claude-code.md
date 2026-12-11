@@ -1,5 +1,10 @@
 ---
 title: Claude Code
+description: "Claude Code es la herramienta de codificación agéntica de Anthropic que corre en la terminal (y se integra con VS Code y los IDEs de JetBrains). A diferencia…"
+tags:
+  - agentes
+  - claude
+  - fundamentos
 ---
 
 Claude Code es la herramienta de codificación agéntica de Anthropic que corre en la terminal (y se integra con VS Code y los IDEs de JetBrains). A diferencia de los asistentes clásicos que autocompletan línea a línea, funciona como un agente autónomo: lee la base de código completa, planifica cambios que pueden tocar varios archivos a la vez, los aplica, ejecuta comandos y tests, revisa la salida de errores y vuelve a intentarlo si algo falla.

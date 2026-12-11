@@ -1,5 +1,10 @@
 ---
 title: Fundamentos de Claude Code
+description: "Base para usar Claude Code en el día a día: qué es, comandos y modelos."
+tags:
+  - agentes
+  - claude
+  - fundamentos
 ---
 
 Base para usar Claude Code en el día a día: qué es, comandos y modelos.

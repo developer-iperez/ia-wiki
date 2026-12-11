@@ -1,5 +1,12 @@
 ---
 title: Spark-X2.5-4B
+description: "Modelo de la familia Spark-X2.5 (XHToken / equipo SparkLLM, 2026), publicado en Hugging Face como XHToken/Spark-X2.5-4B. Es un modelo compacto de propósito…"
+tags:
+  - modelos
+  - denso
+  - solo-texto
+  - contexto-largo
+  - descartado
 ---
 
 Modelo de la familia [Spark-X2.5](https://huggingface.co/XHToken/Spark-X2.5-4B) (XHToken / equipo SparkLLM, 2026), publicado en Hugging Face como [XHToken/Spark-X2.5-4B](https://huggingface.co/XHToken/Spark-X2.5-4B). Es un modelo compacto de propósito general orientado a **agentes y código on-device**: 4B de parámetros con 1M de contexto nativo, pensado para ejecución local en una sola GPU (también NPUs Ascend y Apple Silicon).

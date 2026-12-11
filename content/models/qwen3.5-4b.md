@@ -1,5 +1,12 @@
 ---
 title: Qwen3.5-4B
+description: "Modelo de la familia Qwen3.5 (Alibaba), publicado en Hugging Face como Qwen/Qwen3.5-4B. Es multimodal (texto + imagen + vídeo → texto) y, dentro de la…"
+tags:
+  - modelos
+  - denso
+  - multimodal
+  - contexto-largo
+  - probado
 ---
 
 Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publicado en Hugging Face como [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B). Es multimodal (texto + imagen + vídeo → texto) y, dentro de la familia, es el tamaño más pequeño pensado para ejecución local en una sola GPU modesta.
