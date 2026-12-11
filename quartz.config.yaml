@@ -4,8 +4,6 @@ configuration:
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
-  analytics:
-    provider: plausible
   locale: es-ES
   baseUrl: developer-iperez.github.io/ia-wiki
   ignorePatterns:
@@ -83,6 +81,7 @@ plugins:
     layout:
       position: right
       priority: 30
+      condition: has-toc
   - source: "@quartz-community/crawl-links"
     enabled: true
     options:
