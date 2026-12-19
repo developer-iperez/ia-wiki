@@ -17,7 +17,7 @@ Modelo de la familia [Ling 3.0](https://huggingface.co/collections/inclusionAI/l
 > **Modalidad:** solo texto (`text-generation`), conversacional
 > **Licencia:** MIT
 
-> **Estado en ia-lab (2026-11-11):** instalado y recomendado para documentos largos con agujas y tareas duras.
+> **Estado en ia-lab (2026-12-12):** instalado y recomendado para documentos largos con agujas y tareas duras. En la VM `ia.local` se desplegó además como modelo de calidad de `llama-advanced` (Q4_K_M, ~22 t/s, 14/27 estricto y 10/12 en el tutor).
 
 ## Highlights
 
@@ -61,6 +61,15 @@ Lectura rápida: con solo 1.3B activos empata con [[models/minicpm5-2b|MiniCPM5-
 - [Página del modelo en AA](https://artificialanalysis.ai/models/ling-3-0-tiny): Intelligence Index **11 (v4.3.2, según la copia de AA del 2026-10-15 en Wayback Machine)**, puesto #36/141; en la web actual AA muestra v5.0 sin valor (N/A). Velocidad 57 tok/s (mediana entre proveedores), precio \$0.00/\$0.00 por 1M tokens in/out (InclusionAI y Novita), latencia al primer token ~3.3 s, contexto 262K.
 - La model card oficial declara **25 puntos en el índice v4.1.1** y **16 en el Agentic Index** (por encima incluso del Gemma-4-31B en agentes), con >160 tok/s y ~18 s end-to-end para 500 tokens incluyendo thinking. La diferencia con el 11 de v4.3.2 es cambio de versión del índice (v4.1.1 → v4.3.2), no del modelo — mismo patrón que [[models/gemma-4-e4b|Gemma-4-E4B]]/[[models/gemma-4-e2b|Gemma-4-E2B]].
 - Lectura: en v4.3.2 queda por debajo de [[models/qwen3.5-4b|Qwen3.5-4B]] (13) y [[models/minicpm5-2b|MiniCPM5-2B]] (12) en índice compuesto. Es rapidísimo por API (132–172 tok/s en InclusionAI) pero muy verboso en el índice (230M tokens, según la misma copia).
+
+### Pruebas en ia.local (CPU) y AA-local (2026-12-12)
+
+En la VM `ia.local` (3 vCPU Intel i3-8109U, 9,7 GiB, sin GPU; ik_llama.cpp `5975424`, 2 hilos, KV Q8, repack), con `Ling-3.0-tiny-Q4_K_M.gguf`:
+
+- llama-bench: pp512 **79,0 t/s**, pp2048 **75,7 t/s**, tg128 **22,1 t/s**.
+- Batería de 27 casos: **14/27 estrictos y 17/27 de contenido**, tools **3/3**; tutor de inglés **10/12**, empatado con MiniCPM5-2B.
+- Resumen en español de 620 tokens: correcto pero sin números (21,1 t/s, 41,6 s).
+- En el benchmark AA-local (muestra `fast`): 9,2 de AA-local y 0,0 de acierto (0/30 Omni; 0/3 LCR, las tres truncadas por el límite de la prueba).
 
 ## Configuración recomendada
 

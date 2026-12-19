@@ -17,7 +17,7 @@ Modelo denso de [Nanbeige LLM Lab](https://huggingface.co/Nanbeige) (BOSS Zhipin
 > **Modalidad:** solo texto (inglés y chino)
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-12-09):** probado y retirado el mismo día. Se borró el GGUF (2,60 GiB). La arquitectura `nanbeige` expande 22 bloques en 44 slots de atención, así que la KV cuesta ~176 KiB/token en f16: 26K de contexto con f16, 49K con q8_0 y 80K con q4_0. Además lee los pesos dos veces por token y rinde como un ~7B en ancho de banda. La receta queda en `scripts/model-params.sh` por si se vuelve a descargar; el informe y los datos se conservan en `results/agents/nanbeige43-20261209/`.
+> **Estado en ia-lab (2026-12-11):** probado y retirado (reevaluado con DFlash2 y retirado de nuevo). Se borró el GGUF (2,60 GiB). La arquitectura `nanbeige` expande 22 bloques en 44 slots de atención, así que la KV cuesta ~176 KiB/token en f16: 26K de contexto con f16, 49K con q8_0 y 80K con q4_0. Además lee los pesos dos veces por token y rinde como un ~7B en ancho de banda. Con DFlash2 la velocidad sube 2,1-4,4× pero el borrador recorta el contexto y a 128K no cabe. La receta queda en `scripts/model-params.sh` por si se vuelve a descargar; el informe y los datos se conservan en `results/agents/nanbeige43-20261209/`.
 
 ## Highlights
 
@@ -72,6 +72,21 @@ Calidad con el muestreo del autor: **14/16 con thinking** (solo falla la normali
 
 Frente a Spark-X2.6-4B, Nanbeige es 1,5-1,8× más lento (55,1 vs 80,4 t/s corto) y tiene menos ventana práctica, pero recupera 3 claves distintas a 24K donde Spark da 1/3 y gana el subconjunto de razonamiento.
 
+### Nanbeige4.3-3B + DFlash2 (2026-12-11)
+
+Se probó el borrador oficial `Nanbeige4.3-3B-Dflash2-Q4_K_M.gguf` (490 MB, 5 capas) con `--spec-type draft-dflash2 --spec-draft-n-max 7` y build `7c02357`. La decodificación especulativa sube mucho, pero el borrador ocupa ~0,9-1,1 GB y recorta el contexto:
+
+| Perfil | Contexto | Baseline tg | + DFlash2 tg | Ganancia |
+|---|---:|---:|---:|---:|
+| Corto (512) | 8K | 53,2 t/s | **138,1 t/s** | 2,60× |
+| 8K f16 | 16K | 45,1 t/s | **98,2 t/s** | 2,18× |
+| 16K f16 | 18K | 38,3 t/s | **79,7 t/s** | 2,08× |
+| 24K q8 | 26,6K | 19,4 t/s | **58,0 t/s** | 2,99× |
+| 30K q8 | 32,8K | 17,0 t/s | **36,0 t/s** | 2,12× |
+| 45K q4 | 49,2K | 6,8 t/s | **29,9 t/s** | 4,40× |
+
+El prefill apenas cambia (0 a −4,5 %), recall 3/3 en todos los perfiles, calidad y tools equivalentes al baseline (tools 10/10; thinking 15/16 frente a 14/16), aunque el texto greedy no sale byte a byte idéntico. A 128K no cabe ni con DFlash2 (65K con q4 ya da OOM) y a ≤32K hay alternativas más rápidas con más contexto, así que los GGUF se borraron el 2026-12-11.
+
 ## Configuración recomendada
 
 - **Sampling**: el del autor (thinking); `temperature=0.7`, `top_p=0.95` para no-thinking.
@@ -91,3 +106,4 @@ Sources:
 - [Nanbeige4.3-3B en Artificial Analysis](https://artificialanalysis.ai/models/nanbeige4-3-3b)
 - [Nota de lanzamiento de Nanbeige](https://mp.weixin.qq.com/s/Q0tHqVS5GxU3rNl2XHVNng)
 - [Informe de Nanbeige4.3-3B en ia-lab](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/nanbeige43-20261209/INFORME.md)
+- [A/B de Nanbeige4.3-3B + DFlash2](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/nanbeige43-20261209/INFORME.md)

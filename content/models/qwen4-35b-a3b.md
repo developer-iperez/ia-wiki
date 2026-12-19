@@ -17,7 +17,7 @@ Modelo MoE multimodal de la familia [Qwen4](https://huggingface.co/collections/Q
 > **Modalidad:** texto + imagen + vídeo (entrada); salida solo texto
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-12-09):** instalado y recomendado como nuevo techo de calidad local. Perfil diario de 128K con KV Q8, caché MoE de 1.536 MiB y ~39 t/s; las variantes con MTP llegan a 44-49 t/s y el preset `qwen4-mtp` de Hermes funciona a 127.770 tokens.
+> **Estado en ia-lab (2026-12-17):** instalado y recomendado como techo de calidad local. El perfil diario de 128K en llama.cpp `v1.2.0` ronda 43-45 t/s y las variantes MTP×2 llegan a ~52 t/s; para 128K-192K con agentes, la combinación **Strata + GSQ-RCO-IQ3_XXS** es la recomendada (~99 t/s a 128K y ~94 t/s a 192K, +59 % de decode frente a llama.cpp).
 
 ## Highlights
 
@@ -95,6 +95,26 @@ El MTP actualizado a 129.024 tokens dio 44,6 / 42,9 / 49,0 t/s (frío / prefijo 
 
 En Hermes, el preset `qwen4-mtp` completó una tarea real con **127.770 tokens de prompt** (97,5 % de la ventana), 223,8 s de prefill, **83,6 % de aceptación del borrador**, 458 MiB libres y respuesta correcta en 4 min 51 s. Hay que desactivar la compactación de Hermes y usar `--reasoning low`: la plantilla de Qwen4 no admite `medium` y devuelve 400.
 
+### Diciembre 2026: builds nuevos, Strata y DFlash2
+
+**Builds de llama.cpp.** El master `cbd1574` (11-dic) y la release **`v1.2.0`** (`7b923e60`, 17-dic, default actual del sistema) dejan el perfil diario `q8-balanced` (KV Q8, caché MoE 1.536 MiB, expertos en CPU, sin MTP) en torno a **43,6-45,3 t/s** a 129.024 tokens y ~739-786 t/s de prefill. Frente a `cbd1574`, `v1.2.0` mantiene el decode (±1 %) y gana **+458 MiB de VRAM libre** con MTP×2 (740 → 1.198 MiB). Con el build nuevo, MTP×2 y caché MoE 1.536 MiB da **52,3 / 51,5 / 54,4 t/s** (frío / prefijo / recall) con 738 MiB libres. La calidad a 8.047 tokens es **52/64 estrictas y 62/64 de contenido**, sin regresión.
+
+**Strata + GSQ-RCO-IQ3_XXS.** Motor Strata (0.2.29, motor `q4_lite` 0.1.77 y luego 0.1.79/0.1.83) con el pack ISTA-DASLab **GSQ-RCO-IQ3_XXS** (3,25 bpw + PLE Q8) sobre el GGUF de Qwen4. Con `--kv int8`, `--vram-reserve-mib 256`, `--prefill 8192`, `--spec 3` y MTP×3:
+
+| Prueba | llama.cpp UD-IQ4_XS | Strata IQ3_XXS |
+|---|---:|---:|
+| Decode 128K | 62,5 t/s | **99,2 t/s** (+59 %) |
+| Prefill 128K | 2.051 t/s | **2.268 t/s** (+10 %) |
+| Decode corto / 32K | ~120 / 106,7 t/s | 112 / 105,4 t/s |
+| Calidad (64 casos, contenido) | 63/64 | 62/64 |
+| Tool-calling | 4/4 | 4/4 |
+
+El contexto no está limitado por la VRAM: con `--kv-resident 16384` el KV extra va a RAM. A 160K / 192K / 256K marcó **97,7 / 94,0 / 88,5 t/s** con recall 3/3. Perfil recomendado: **192K** para agentes (94 t/s, ~6,2 GiB de RAM disponible) o **128K navegador** (98,2 t/s y 890 MiB de VRAM con `--vram-reserve-mib 768`). El IQ3_XXS es una alternativa que iguala la calidad del Q4 dentro del ruido y multiplica la velocidad a ventana completa; el UD-IQ3_S de llama.cpp se retiró el 12-dic para liberar 28 GiB. El detalle está en `results/agents/strata-qwen4-iq3xxs-20261212/INFORME.md`.
+
+**DFlash2 a 192K.** El pack DFlash2 de Strata mejora a 192K un **+14,8 %** con prefijo cacheado (110,2 vs 96,0 t/s) y deja +108 MiB, pero a 128K pierde un 17-23 % (85,2 vs 102,3 t/s cacheados) y la calidad queda dentro del ruido (50/64 estrictas y 60/64 de contenido frente a 51/64 y 61/64). No compensa como perfil por defecto; queda como variante de 192K en el menú.
+
+**Benchmark local AA-local (2026-12-12).** En el barrido de 20 % de cobertura de AA v4.3.2 (Omniscience + AA-LCR, juez local), Strata IQ3_XXS obtiene **41,2 de AA-local (32,2 de acierto)**, frente a **33,3 (29,2)** de Qwen4 IQ4_XS en llama.cpp con la muestra reducida `fast`. En la muestra grande `quick` de Strata: MMLU-Pro 62,0 %, GSM8K 95,3 %, IFEval 77,5 %, HumanEval 83,0 %, AA-LCR 66,7 %. En la batería `fast` de Qwen4: MMLU-Pro 66,7 %, GSM8K 93,8 %, IFEval 70,0 %, HumanEval 75,0 %. El modelo "pasa" el ciclo de agente en pruebas reales con OpenCode (`smoke` 21 s y tarea multi-fichero 30 s, 5/5 tests).
+
 ## Configuración recomendada
 
 Sampling oficial:
@@ -106,27 +126,35 @@ Sampling oficial:
 
 - **Esfuerzo**: `high` por defecto. En local conviene `low` para agentes con Hermes (la plantilla no soporta `medium`); `xhigh` solo para tareas muy difíciles.
 - **Salida**: en contexto de 1M, la ficha recomienda hasta 262.144 tokens de razonamiento y 131.072 de respuesta final. En el portátil, limitar a 8-16K para uso interactivo.
-- **Contexto**: el perfil diario usa 128K con KV Q8 y caché MoE de 1.536 MiB. Para 256K, 38 capas MoE en CPU y KV Q8 dejan ~250 MiB libres.
+- **Contexto**: el perfil diario usa 128K con KV Q8 y caché MoE de 1.536 MiB. Para 192K con agentes, el mejor equilibrio medido es Strata IQ3_XXS (94 t/s); en llama.cpp, 262K exige 38 capas MoE en CPU y deja ~250 MiB libres.
+- **Motor**: para 128K-192K con Strata, `--kv int8 --vram-reserve-mib 256 --prefill 8192 --spec 3` y MTP×3; el perfil de 192K está en `results/agents/strata-qwen4-iq3xxs-20261212/config-192k.json`.
 
 ```bash
-# Perfil diario de 128K (ia-lab)
+# Perfil diario de 128K en llama.cpp v1.2.0 (ia-lab)
 llama-server -m Qwen4-35B-A3B-UD-IQ4_XS.gguf \
   -c 131072 -ctk q8_0 -ctv q8_0 -ngl 99 -b 2048 -ub 1024 -ncmoe 99 \
   --moe-cache-mib 1536 --moe-cache-cpu-share 0.9 -fa on -fit off \
   --temp 1.0 --top-p 0.95 --top-k 20 --jinja --port 8080
 
-# Variante con MTP (más rápida, menos margen)
+# Variante con MTP×2 (más rápida, ~740 MiB libres)
 llama-server -m Qwen4-35B-A3B-UD-IQ4_XS.gguf \
   -c 131072 -ctk q8_0 -ctv q8_0 -ngl 99 -b 2048 -ub 1024 -ncmoe 99 \
-  --moe-cache-mib 1024 --moe-cache-cpu-share 0.9 -fa on -fit off \
+  --moe-cache-mib 1536 --moe-cache-cpu-share 0.9 -fa on -fit off \
   --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-cpu-moe \
   --temp 1.0 --top-p 0.95 --top-k 20 --jinja --port 8080
+
+# Alternativa recomendada para 192K con Strata + IQ3_XXS
+strata serve --profile results/agents/strata-qwen4-iq3xxs-20261212/config-192k.json \
+  --port 8085 --host 127.0.0.1
 ```
 
-Notas: el build `7c02357` es el que incorpora el kernel Q8 en la ruta dispersa de Flash Attention; con builds anteriores KV Q8 caía a ~20 t/s a 128K. La cuantización IQ3_S está disponible como alternativa de más margen, pero pierde calidad. El modelo necesita ~32 GB de disco para IQ4_XS y el PLE se lee desde disco/RAM, así que conviene SSD.
+Notas: el build `7c02357` incorporó el kernel Q8 en la ruta dispersa de Flash Attention; **`v1.2.0`** es el default desde el 17-dic y añade ~458 MiB de margen con MTP. El IQ3_S de llama.cpp se retiró; el IQ3_XXS de Strata es el que conviene para 128K-192K. El modelo necesita ~32 GB de disco para IQ4_XS (y ~38 GB para el pack de Strata) y el PLE se lee desde disco/RAM, así que conviene SSD.
 
 Sources:
 - [Qwen/Qwen4-35B-A3B en Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 - [Blog de Hugging Face: Welcome Qwen 4](https://huggingface.co/blog/qwen4)
 - [Qwen4-35B-A3B en Artificial Analysis](https://artificialanalysis.ai/models/qwen4-35b-a3b)
-- [Informe de Qwen4 en ia-lab](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/qwen4-20261208-q8/INFORME.md)
+- [Informe de Qwen4 en ia-lab (KV Q8)](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/qwen4-20261208-q8/INFORME.md)
+- [Informe de Strata + Qwen4 IQ3_XXS](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/strata-qwen4-iq3xxs-20261212/INFORME.md)
+- [Informe de DFlash2 con Qwen4](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/qwen4-dflash2-20261217/INFORME.md)
+- [Benchmark local AA-local (ia-lab)](https://github.com/developer-iperez/ia-lab/blob/main/results/benchmarks/INFORME.md)

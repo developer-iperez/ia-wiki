@@ -17,7 +17,7 @@ Primer modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbm
 > **Modalidad:** solo texto (`text-generation`), EN + ZH
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-11-11):** instalado y mantenido para velocidad máxima y agentes simples.
+> **Estado en ia-lab (2026-12-12):** instalado y mantenido para velocidad máxima y agentes simples. En `ia.local` también quedó como opción de latencia baja, aunque con 5/27 estrictos y tools 1/3 no se recomienda para tutor ni razonamiento.
 
 ## Highlights
 
@@ -60,6 +60,10 @@ Lectura rápida: destaca en mates, código y agentes (τ²-Bench 79.5 frente a �
 
 - **Intelligence Index v4.3.2: 9 (estimado por AA)** (copia de AA del 2026-10-15 en Wayback Machine, variante *reasoning*). La [página actual](https://artificialanalysis.ai/models/minicpm5-1b) muestra el índice v5.0 como N/A, tanto para reasoning como para non-reasoning.
 - Lectura: los números de la tabla de arriba son del vendor; AA no valida de momento el compuesto con el índice vigente.
+
+### Medidas recientes (diciembre 2026)
+
+En `ia.local` (ik, 2 hilos, CPU): pp512 122,5 / pp2048 104,9 / tg128 34,1 t/s; 5/27 estrictos, tools 1/3, tutor 4/12 con criterio común (fugas de portugués/español y formato). Con llama.cpp `v1.2.0` el prefill corto retrocede −2,2 % (21.091 → 20.629 t/s), sin pérdida en decode. En AA-local (`fast`): 25,0 de AA-local pero **0,0 de acierto real**: se abstuvo en las 30 preguntas de Omniscience (el componente de no-alucinación premia abstenerse) y falló las 3 de AA-LCR; MMLU-Pro 9,5 %, GSM8K 31,2 %, IFEval 50 %, HumanEval 58,3 %.
 
 ## Configuración recomendada
 

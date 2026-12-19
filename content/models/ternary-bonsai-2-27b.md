@@ -19,7 +19,7 @@ Modelo de la familia [Bonsai 2](https://huggingface.co/collections/prism-ml/bons
 
 > **Estado en ia-lab (2026-12-08):** retirado. El build general `7c02357` rechaza el tipo GGUF 143 de PTQ1_0 y el fork PrismML se borró; ya no hay ningún empaquetado instalado. Los perfiles y las cifras de abajo son históricos y siguen sirviendo de referencia si se recupera un build compatible.
 
-> **Nota de compatibilidad:** `PTQ1_0` y `PQ2_0` solo corren con el fork [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) (kernels ternarios); el llama.cpp stock rechaza esos tipos. `Q2_0` sí corre en stock desde b11556. Desde el 2026-12-08 no se conserva ni el fork ni el modelo.
+> **Nota de compatibilidad (2026-12-17):** `PTQ1_0` (tipo GGUF 143) entró en el core de llama.cpp en **v1.2.0** (16-dic) para CPU/Metal/SYCL, pero el soporte **CUDA** sigue abierto en el PR [#29676](https://github.com/ggml-org/llama.cpp/pull/29676). `PQ2_0` sigue requiriendo el fork [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) y `Q2_0` corre en stock desde b11556. El fork y el modelo se retiraron el 2026-12-08; no hay ningún empaquetado instalado.
 
 ## Highlights
 

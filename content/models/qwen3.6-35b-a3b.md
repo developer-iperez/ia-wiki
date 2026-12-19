@@ -68,6 +68,8 @@ En la comparativa de 128K frente a Qwen4, con `-c 131072`, KV FP16 y caché MoE 
 
 Con MTP y caché MoE ajustada, Qwen3.6 sigue siendo competitivo a contexto medio: 46,7 t/s cortos a 32K con 2.560 MiB de caché, y ~40,7 t/s a 128K tras un prompt de ~8K. Para 262K, el perfil de lectura con expertos en CPU mantiene ~33 t/s.
 
+Con llama.cpp `v1.2.0` (17-dic) el prefill corto sube ~2,7 % (418 → 429,5 t/s en el A/B con `cbd1574`), sin cambio apreciable en decode. En el benchmark local AA-local (muestra `fast`, 2026-12-12): **24,2 de AA-local (22,5 de acierto)**, MMLU-Pro 47,6 %, GSM8K 93,8 %, IFEval 70,0 %, HumanEval **91,7 % (11/12, el mejor de la colección)**, decode corto 19,6 t/s con `--cpu-moe` y ~30,3 t/s a 128K. Su punto débil en ese barrido es conocimiento y AA-LCR (0/3, todas truncadas con el límite de la prueba).
+
 ## Configuración recomendada
 
 Sampling oficial, según la ficha de Hugging Face (el modelo piensa por defecto):

@@ -17,7 +17,7 @@ Modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbmb/minic
 > **Modalidad:** solo texto (`text-generation`), EN + ZH
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-11-11):** probado; no instalado actualmente. El inventario conserva MiniCPM5-1B por velocidad; el 2B sigue siendo el equilibrio con thinking.
+> **Estado en ia-lab (2026-12-12):** probado; no instalado en el portátil principal. El inventario conserva MiniCPM5-1B por velocidad; el 2B sigue siendo el equilibrio con thinking y en `ia.local` quedó como modelo de calidad de `llama-advanced` (16/27 estrictos y 10/12 en tutor, 13,0 t/s).
 
 ## Highlights
 

@@ -18,7 +18,7 @@ Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [L
 > **Modalidad:** solo texto; 16 idiomas declarados (incluye español, EN, ZH, FR, DE, IT, JA, KO, PT, AR, VI, TH, ID, HI, RU, PL)
 > **Licencia:** LFM Open License v1.0 (licencia propia de Liquid AI, no Apache 2.0)
 
-> **Estado en ia-lab (2026-12-09):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools). La variante comunitaria `LFM3-1.7B-Looped` se probó y descartó el 2026-12-09: el bucle funciona, pero cuesta un 12-13 % de velocidad y no mejora la calidad; además es un checkpoint Base.
+> **Estado en ia-lab (2026-12-12):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools). La variante comunitaria `LFM3-1.7B-Looped` se probó y descartó el 2026-12-09: el bucle funciona, pero cuesta un 12-13 % de velocidad y no mejora la calidad; además es un checkpoint Base. En `ia.local` fue reemplazado como `llama-fast` por Qwen3.5-0.8B el 12-dic.
 
 ## Highlights
 
@@ -73,6 +73,12 @@ Lectura rápida: según el vendor destaca en instrucciones, tool use y código p
 | Herramientas | 6/6 | 6/6 | igual |
 
 El bucle sobrevive al GGUF y mantiene la ventana de 262K a 38,7 t/s, pero no mejora la calidad en la batería del repo y rompe el recall a 129K. Al ser Base no sustituye al instruct instalado. Reevaluar solo si aparece una versión instruct del loop.
+
+### Medidas recientes (diciembre 2026)
+
+- Con llama.cpp `v1.2.0` frente a `cbd1574`, el benchmark corto queda prácticamente igual (+0,1 % prefill, +0,5 % decode).
+- En `ia.local` (ik, 2 hilos, CPU): pp512 61,1 / pp2048 59,4 / tg128 17,7 t/s; 12/27 estrictos, tools 3/3, 8/12 en tutor y 14,2 t/s en el resumen en español (el más fiel, 54,1 s).
+- En el benchmark AA-local (`fast`): 11,7 de AA-local y 2,5 de acierto; MMLU-Pro 23,8 %, GSM8K 25 % (15/16 truncadas, no válido), IFEval 50 %, HumanEval 50 %, decode corto 204,9 t/s y 103 t/s a 128K.
 
 ## Configuración recomendada
 

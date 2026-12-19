@@ -1,28 +1,49 @@
 ---
 title: Modelos LLM open source
-description: "Comparativa de 35 modelos LLM open source para ejecución local, ordenada por el Progress Index de Artificial Analysis, con benchmarks y configuración recomendada."
+description: "Comparativa de 48 modelos open source para ejecución local, ordenada por el Progress Index de Artificial Analysis, con benchmarks y configuración recomendada."
 ---
 
-Resúmenes de modelos LLM open source pensados para ejecución local (plantilla: `content/templates/modelo-llm.md`). El catálogo incluye modelos instalados, probados pero no instalados y descartados; el estado de cada uno se resume en la sección [Estado en ia-lab](#estado-en-ia-lab-2026-12-09).
+Resúmenes de modelos LLM open source pensados para ejecución local (plantilla: `content/templates/modelo-llm.md`). El catálogo incluye modelos instalados, probados pero no instalados y descartados; el estado de cada uno se resume en la sección [Estado en ia-lab](#estado-en-ia-lab-2026-12-19).
 
-La tabla está ordenada por el **Progress Index v1 de Artificial Analysis** (consultado el 2026-12-09), de mayor a menor. Los modelos sin entrada en AA van al final, en orden alfabético. Los valores se refrescan con la tabla pública de AA/BenchLeader; las fichas conservan la fecha de su propia consulta y los valores históricos del Intelligence Index v4.3.2.
+La tabla está ordenada por el **Progress Index v1 de Artificial Analysis** (consultado el 2026-12-19), de mayor a menor. Los modelos sin entrada en AA van al final, en orden alfabético. Los valores se refrescan con la tabla pública de AA/BenchLeader; las fichas conservan la fecha de su propia consulta y los valores históricos del Intelligence Index v4.3.2.
 
 ## Últimas pruebas en ia-lab (noviembre-diciembre 2026)
 
 | Modelo | Fecha | Resultado clave | Veredicto |
 |---|---|---|---|
-| <a href="./qwen4-35b-a3b">Qwen4-35B-A3B</a> | 2026-12-04 / 09 | 39,3 t/s a 129K con KV Q8; MTP 44-49 t/s; Hermes a 127.770 tokens | **Instalado, nuevo techo** |
-| <a href="./qwen3.6-35b-a3b">Qwen3.6-35B-A3B</a> | 2026-12-07 | Referencia de 128K: 29,0 t/s; 63/64 de contenido; 292,6 s en frío | Instalado, referencia |
+| <a href="./qwen4-35b-a3b">Qwen4-35B-A3B</a> | 2026-12-12 / 17 | Strata IQ3_XXS: 99,2 t/s @128K (+59 %); 192K a 94 t/s; v1.2.0 +458 MiB con MTP×2 | **Instalado, nuevo techo** |
+| <a href="./qwen3.6-35b-a3b">Qwen3.6-35B-A3B</a> | 2026-12-12 | AA-local 24,2; HumanEval 91,7 %; prefill +2,7 % con v1.2.0 | Instalado, referencia |
+| <a href="./gemma-4-e4b">Gemma-4-E4B</a> | 2026-12-17 | MTP×3 62,5 t/s @129K; 256K YaRN×2 a 33 t/s; KV f16 obligatoria | Instalado, mantener |
+| <a href="./spark-x2.6-4b">Spark-X2.6-4B</a> | 2026-12-17 | DSpark×4: 53,2 t/s @82K (96K KV-Q8) y 104,3 @28K; 192K máximo | Instalado, 4B de referencia |
+| <a href="./unlimited-svg">Unlimited-SVG</a> | 2026-12-18 | Imagen → SVG; 285-354 t/s, 6/6 SVG válidos, 7.265 MiB pico | **Instalado (build parcheado)** |
 | <a href="./gemma-4-26b-a4b">Gemma-4-26B-A4B QAT</a> | 2026-11-11 / 12-04 | MTP: 59 t/s corto y 48,8 @12K con 842 MiB | Retirado por espacio |
 | <a href="./groot-19b-a3b">Groot-19B-A3B</a> | 2026-12-03 | 56/64 directas; 52,4 t/s @8K; 34,9 @128K; 14,3 @256K | Retirado por espacio |
 | <a href="./inkling-2-mini">Inkling 2 Mini</a> | 2026-11-26 / 29 | 16,4 t/s @8K; AA 20 | Retirado por velocidad |
 | <a href="./minicpm5-15b-a2.5b">MiniCPM5-15B-A2.5B</a> | 2026-12-08 | 88,9 t/s corto; 35,1 @128K; AA 11 | Retirado frente a Qwen4 |
-| <a href="./nanbeige4.3-3b">Nanbeige4.3-3B</a> | 2026-12-09 | 44,7 t/s corto; 14/16 thinking; 10/10 tools; KV ~176 KiB/token | Retirado por KV |
-| <a href="./spark-x2.6-4b">Spark-X2.6-4B</a> | 2026-11-24 | 80,4 t/s corto; 30,7 @111K; recall 3/3 @117K | Instalado, 4B de referencia |
+| <a href="./nanbeige4.3-3b">Nanbeige4.3-3B</a> | 2026-12-11 | DFlash2 2,1-4,4×, pero a 128K no cabe; 14/16 thinking | Retirado de nuevo |
 | <a href="./lfm3-1.7b">LFM3-1.7B-Looped</a> | 2026-12-09 | −12 % de velocidad; sin mejora de calidad; recall 0/3 @129K | Descartado |
-| <a href="./ternary-bonsai-2-27b">Ternary-Bonsai-2-27B</a> | 2026-12-08 | El build `7c02357` rechaza el GGUF 143; sin fork compatible | Retirado |
+| <a href="./ternary-bonsai-2-27b">Ternary-Bonsai-2-27B</a> | 2026-12-17 | PTQ1_0 en core v1.2.0 solo CPU/Metal/SYCL; CUDA sigue en PR | Retirado |
+| <a href="./qwen3.5-0.8b">Qwen3.5-0.8B</a> | 2026-12-12 | ia.local: 30,9 t/s, 11/27; elegido para `llama-fast` (VM) | Probado / desplegado en ia.local |
+| <a href="./ternary-bonsai-2-2b">Ternary-Bonsai-2-2B</a> | 2026-11-18 | ia.local CPU: 23,9 t/s; 16/32; inventó datos en Hermes | Descartado |
 
-Detalle completo en las fichas de cada modelo y en los informes de [ia-lab](https://github.com/developer-iperez/ia-lab/tree/main/results/agents).
+Detalle completo en las fichas de cada modelo y en los informes de [ia-lab](https://github.com/developer-iperez/ia-lab/tree/main/results/agents). Los candidatos de la VM `ia.local` (Qwen3.5-2B, Qwen3-0.6B, Qwen2.5-0.5B, LFM2.5-1.2B, LFM2.5-350M, Qwen3-1.7B, Falcon3-1B, Falcon-H1-0.5B, Granite-4.0-H-1B y Gemma-3-1B) tienen ficha propia y no se conservan en el portátil principal.
+
+## Benchmark local AA-local (2026-12-12)
+
+Barrido con los mismos prompts y el hardware del portátil (RTX 5060 Laptop 8 GB). `AA-local` solo cubre el 20 % ejecutable del índice AA v4.3.2 (Omniscience 15 % + AA-LCR 5 %) y **no es comparable** con el índice completo; `Strata` usó muestra `quick` y el resto `fast`.
+
+| Modelo | AA v4.3.2 | AA-local | AA-local acc | Omni acc | AA-LCR | MMLU-Pro | GSM8K | IFEval | HumanEval | Decode corto / 128K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Strata Qwen4 IQ3_XXS (quick) | 18 | **41,2** | **32,2** | 20,7 % | 66,7 % | 62,0 % | 95,3 % | 77,5 % | 83,0 % | 142,8 / 117,0 t/s |
+| Qwen4 IQ4_XS (fast) | 18 | 33,3 | 29,2 | 16,7 % | 66,7 % | 66,7 % | 93,8 % | 70,0 % | 75,0 % | 49,1 / 43,3 t/s |
+| Qwen3.6-35B-A3B (fast) | 18 | 24,2 | 22,5 | 30,0 % | 0,0 %* | 47,6 % | 93,8 % | 70,0 % | **91,7 %** | 19,6 / 30,3 t/s |
+| Gemma-4-E4B (fast) | 9 | 24,2 | 18,3 | 13,3 % | 33,3 % | 33,3 % | 87,5 % | 50,0 % | 75,0 % | 76,2 / 44,3 t/s |
+| Spark-X2.6-4B (fast) | — | 15,8 | 10,0 | 13,3 % | 0,0 %* | 9,5 % | 75,0 % | 60,0 % | 83,3 % | 84,9 / 33,6 t/s |
+| LFM3-1.7B (fast) | — | 11,7 | 2,5 | 3,3 % | 0,0 %* | 23,8 % | 25,0 %** | 50,0 % | 50,0 % | 204,9 / 103,0 t/s |
+| Ling-3.0-tiny (fast) | 11 | 9,2 | 0,0 | 0,0 % | 0,0 %* | 47,6 % | 93,8 % | 40,0 % | 83,3 % | 185,4 / 123,0 t/s |
+| MiniCPM5-1B (fast) | 9 | 25,0 | 0,0 | 0,0 % | 0,0 % | 9,5 % | 31,2 % | 50,0 % | 58,3 % | 271,5 / 87,5 t/s |
+
+\* AA-LCR con solo 3 preguntas y 192 tokens de salida: respuestas truncadas, no es una medida real de contexto largo. \*\* GSM8K de LFM3 inválido por 15/16 truncadas. `AA-local` premia la abstención en Omniscience; por eso MiniCPM5-1B tiene 25,0 con 0,0 de acierto real. El detalle y las advertencias metodológicas están en [benchmarks/INFORME.md](https://github.com/developer-iperez/ia-lab/blob/main/results/benchmarks/INFORME.md).
 
 ## Fichas
 
@@ -45,22 +66,35 @@ Detalle completo en las fichas de cada modelo y en los informes de [ia-lab](http
 - [[models/g9v3|G9v3-3B]]
 - [[models/gemma-4-e4b|Gemma-4-E4B]]
 - [[models/llama-3.1-nemotron-nano-4b|Llama-3.1-Nemotron-Nano-4B]]
+- [[models/qwen3.5-2b|Qwen3.5-2B]]
 - [[models/nvidia-nemotron3-nano-4b|NVIDIA-Nemotron-3-Nano-4B]]
 - [[models/lfm2.5-2.6b|LFM2.5-2.6B]]
 - [[models/minicpm5-1b|MiniCPM5-1B]]
 - [[models/lfm2.5-8b-a1b|LFM2.5-8B-A1B]]
 - [[models/gemma-4-e2b|Gemma-4-E2B]]
+- [[models/qwen3.5-0.8b|Qwen3.5-0.8B]]
 - [[models/gemma-3n-e2b|Gemma-3n-E2B]]
+- [[models/falcon-h1-0.5b-instruct|Falcon-H1-0.5B-Instruct]]
+- [[models/falcon3-1b-instruct|Falcon3-1B-Instruct]]
+- [[models/gemma-3-1b|Gemma-3-1B]]
+- [[models/granite-4.0-h-1b|Granite-4.0-H-1B]]
 - [[models/groot-19b-a3b|Groot-19B-A3B]]
+- [[models/lfm2.5-1.2b|LFM2.5-1.2B]]
+- [[models/lfm2.5-350m|LFM2.5-350M]]
 - [[models/minicpm-v-4.7-1b|MiniCPM-V-4.7-1B]]
 - [[models/neohorse-1-4b|NeoHorse-1-4B]]
+- [[models/qwen2.5-0.5b-instruct|Qwen2.5-0.5B-Instruct]]
+- [[models/qwen3-0.6b|Qwen3-0.6B]]
+- [[models/qwen3-1.7b|Qwen3-1.7B]]
 - [[models/smollm3-3b|SmolLM3-3B]]
 - [[models/spark-x2.5-1.7b|Spark-X2.5-1.7B]]
 - [[models/spark-x2.5-4b|Spark-X2.5-4B]]
 - [[models/spark-x2.6-4b|Spark-X2.6-4B]]
 - [[models/ternary-bonsai-2-27b|Ternary-Bonsai-2-27B]]
+- [[models/ternary-bonsai-2-2b|Ternary-Bonsai-2-2B]]
 - [[models/ternary-bonsai-2-4b|Ternary-Bonsai-2-4B]]
 - [[models/ternary-bonsai-2-9b|Ternary-Bonsai-2-9B]]
+- [[models/unlimited-svg|Unlimited-SVG]]
 
 ## Comparativa
 
@@ -85,53 +119,79 @@ Tabla mantenida a mano: cada modelo nuevo suma una fila. Detalle completo en su 
 | <a href="./granite-4.2-8b">Granite-4.2-8B</a> | 8B denso | 128K (512K ext.) | denso GQA (40 capas) | 214,8 | razonamiento, código, agentes | solo texto | Apache 2.0 |
 | <a href="./granite-4.2-3b">Granite-4.2-3B</a> | 3B denso | 128K (512K ext.) | denso GQA (40 capas) | 196,3 | razonamiento, código, agentes | solo texto | Apache 2.0 |
 | <a href="./g9v3">G9v3-3B</a> | ~3B denso | 128K | densa GQA (52 capas) | 190,8 | QA de documento largo | solo texto | Apache 2.0 |
-| <a href="./gemma-4-e4b">Gemma-4-E4B</a> | 4,5B efectivos (8B total) | 128K | densa híbrida local+global, PLE | 187,3 | multimodal compacto, código, agentes | texto+imagen+vídeo+audio | Apache 2.0 |
+| <a href="./gemma-4-e4b">Gemma-4-E4B</a> | 4,5B efectivos (8B total) | 128K (256K experimental con YaRN) | densa híbrida local+global, PLE | 187,3 | multimodal compacto, código, agentes | texto+imagen+vídeo+audio | Apache 2.0 |
 | <a href="./llama-3.1-nemotron-nano-4b">Llama-3.1-Nemotron-Nano-4B</a> | 4,5B denso | 128K | Llama GQA (32 capas) | 183* | razonamiento, RAG, tool calling | solo texto | NVIDIA Open Model License |
+| <a href="./qwen3.5-2b">Qwen3.5-2B</a> | ~2B denso | 262K | híbrida Gated DeltaNet + atención completa (24 capas) | 177,8 | uso local en CPU, español, multimodal | texto+imagen+vídeo | Apache 2.0 |
 | <a href="./nvidia-nemotron3-nano-4b">NVIDIA-Nemotron-3-Nano-4B</a> | 3,97B | 262K | híbrida Mamba-2 + 4 atención | 177,1 | retrieval en ventana corta, edge | solo texto | NVIDIA Nemotron Open Model License |
 | <a href="./lfm2.5-2.6b">LFM2.5-2.6B</a> | 2,69B denso | 128K | híbrida convolución + GQA | 172,2 | agentes/herramientas on-device, eficiencia | solo texto | LFM Open License 1.0 |
 | <a href="./minicpm5-1b">MiniCPM5-1B</a> | ~1,08B denso | 128K | Llama GQA (24 capas) | 168,7 | velocidad máxima, agentes simples | solo texto | Apache 2.0 |
 | <a href="./lfm2.5-8b-a1b">LFM2.5-8B-A1B</a> | 8,3B MoE (1,5B activos) | 128K | híbrida conv + GQA (24 capas) | 168,6 | agentes/tool use, multilingüe | solo texto | LFM Open License 1.0 |
 | <a href="./gemma-4-e2b">Gemma-4-E2B</a> | 2,3B efectivos (5,1B total) | 128K | densa híbrida local+global, PLE | 165,6 | on-device/móvil, multimodal ligero | texto+imagen+vídeo+audio | Apache 2.0 |
+| <a href="./qwen3.5-0.8b">Qwen3.5-0.8B</a> | ~0,8B denso | 262K | híbrida Gated DeltaNet + atención completa (24 capas) | 131,3 | velocidad en CPU, resumen, multimodal | texto+imagen+vídeo | Apache 2.0 |
 | <a href="./gemma-3n-e2b">Gemma-3n-E2B</a> | 6B brutos (2,3B efectivos) | 32K | MatFormer/PLE | 127,3 | multimodal on-device | texto+imagen+vídeo+audio | Gemma |
+| <a href="./falcon-h1-0.5b-instruct">Falcon-H1-0.5B-Instruct</a> | ~0,5B híbrido | 16K | Transformer + Mamba (36 capas) | — | experimento de arquitectura híbrida | solo texto | Falcon LLM License |
+| <a href="./falcon3-1b-instruct">Falcon3-1B-Instruct</a> | ~1B denso | 8K | Llama GQA (18 capas) | — | multilingüe EN/FR/ES/PT | solo texto | Falcon LLM License |
+| <a href="./gemma-3-1b">Gemma-3-1B</a> | ~1B denso | 32K | Gemma 3 denso (26 capas) | — | chat/resumen sin tools, 140+ idiomas | solo texto | Gemma |
+| <a href="./granite-4.0-h-1b">Granite-4.0-H-1B</a> | ~1B (1,46B en GGUF) | 128K | híbrida Mamba-2 + atención (40 capas) | — | tools, RAG, 12 idiomas | solo texto | Apache 2.0 |
 | <a href="./groot-19b-a3b">Groot-19B-A3B</a> | 19B MoE (3B activos) | 256K (~1M vía YaRN) | híbrida 30 lineales + 10 atención; MoE 128 (8+1) | — | agentes/código con ventana 256K | texto+imagen | Apache 2.0 |
+| <a href="./lfm2.5-1.2b">LFM2.5-1.2B</a> | ~1,2B híbrido | 128K | conv + GQA (16 capas) | — | edge/CPU, contexto largo pequeño | solo texto | LFM Open License 1.0 |
+| <a href="./lfm2.5-350m">LFM2.5-350M</a> | ~350M híbrido | 128K | conv + GQA (16 capas) | — | velocidad extrema en CPU (no fiable) | solo texto | LFM Open License 1.0 |
 | <a href="./minicpm-v-4.7-1b">MiniCPM-V-4.7-1B</a> | ~1,3B denso | no documentado | multimodal (visión + texto) | — | visión y texto en GPU modesta | texto+imagen+vídeo | Apache 2.0 |
 | <a href="./neohorse-1-4b">NeoHorse-1-4B</a> | ~4B denso | 256K | Qwen3.5-4B post-entrenado | — | agentes, tool use | solo texto | Apache 2.0 |
+| <a href="./qwen2.5-0.5b-instruct">Qwen2.5-0.5B-Instruct</a> | 0,49B denso | 32K | Qwen2 GQA (24 capas) | — | velocidad en CPU y contexto medio | solo texto | Apache 2.0 |
+| <a href="./qwen3-0.6b">Qwen3-0.6B</a> | 0,6B denso | 32K (131K YaRN) | Qwen3 GQA (28 capas) | — | latencia ultrabaja, chat corto | solo texto | Apache 2.0 |
+| <a href="./qwen3-1.7b">Qwen3-1.7B</a> | 1,7B denso | 32K (131K YaRN) | Qwen3 GQA (28 capas) | — | tools en CPU, tareas cortas | solo texto | Apache 2.0 |
 | <a href="./smollm3-3b">SmolLM3-3B</a> | 3B denso | 64K (128K vía YaRN) | GQA + NoPE (36 capas) | — | razonamiento dual, tool calling | solo texto | Apache 2.0 |
 | <a href="./spark-x2.5-1.7b">Spark-X2.5-1.7B</a> | 1,7B denso | 1M | híbrida full + SWA (1:3) | — | instrucciones, eficiencia on-device | solo texto | Apache 2.0 |
 | <a href="./spark-x2.5-4b">Spark-X2.5-4B</a> | 4B denso | 1M | híbrida full + SWA (1:3) | — | agentes, código, matemáticas | solo texto | Apache 2.0 |
-| <a href="./spark-x2.6-4b">Spark-X2.6-4B</a> | 4,11B denso | 1M | híbrida full + SWA (1:3), 36 capas | — | agentes, tool use, código, 1M | solo texto | Apache 2.0 |
+| <a href="./spark-x2.6-4b">Spark-X2.6-4B</a> | 4,11B denso | 1M | híbrida full + SWA (1:3), 36 capas | — | agentes, tool use, código, 1M; DSpark | solo texto | Apache 2.0 |
 | <a href="./ternary-bonsai-2-27b">Ternary-Bonsai-2-27B</a> | ~27,36B denso (ternario PTQ1_0) | 262K | híbrida lineal + completa (~75/25) | — | agente/código de gama alta en 8 GB | texto+imagen | Apache 2.0 |
+| <a href="./ternary-bonsai-2-2b">Ternary-Bonsai-2-2B</a> | ~2B denso (ternario PQ2_0/Q2_0) | 262K | híbrida lineal + completa (3:1) | — | experimento ternario en CPU | texto+imagen | Apache 2.0 |
 | <a href="./ternary-bonsai-2-4b">Ternary-Bonsai-2-4B</a> | ~4,2B denso (ternario Q2_0) | 256K | híbrida lineal + completa (3:1) | — | ventana grande en GPU modesta | texto+imagen | Apache 2.0 |
 | <a href="./ternary-bonsai-2-9b">Ternary-Bonsai-2-9B</a> | ~9B denso (ternario Q2_0) | 256K | híbrida lineal + completa (3:1) | — | 9B entero en 8 GB de VRAM | texto+imagen | Apache 2.0 |
+| <a href="./unlimited-svg">Unlimited-SVG</a> | ~3,34B MoE (~0,5B activos) | 32K (hasta 30K de SVG) | DeepEncoder + LM MoE de 12 capas (64+2 expertos, 6 activos) | — | imagen → SVG editable | imagen → SVG | MIT |
 
-**Índice AA** = [Artificial Analysis](https://artificialanalysis.ai/) **Progress Index v1**, consultado el 2026-12-09 en la tabla pública de AA/BenchLeader. Es una escala estable basada en teoría de respuesta al ítem y **no es comparable** con el Intelligence Index v4.3.2 ni con el v5.0.2. `—` = sin entrada en AA; `*` = sin entrada actual, se conserva el último valor consultado (2026-11-11). Los valores pueden moverse ligeramente cuando AA añade modelos nuevos; las fichas indican la fecha de su propia consulta.
+**Índice AA** = [Artificial Analysis](https://artificialanalysis.ai/) **Progress Index v1**, consultado el 2026-12-19 en la tabla pública de AA/BenchLeader. Es una escala estable basada en teoría de respuesta al ítem y **no es comparable** con el Intelligence Index v4.3.2 ni con el v5.0.2. `—` = sin entrada en AA; `*` = sin entrada actual, se conserva el último valor consultado (2026-11-11). Los valores pueden moverse ligeramente cuando AA añade modelos nuevos; las fichas indican la fecha de su propia consulta.
 
-## Estado en ia-lab (2026-12-09)
+## Estado en ia-lab (2026-12-19)
 
-Inventario y veredictos de `ia-lab/MODELS.md`. Las velocidades son las medidas en la RTX 5060 Laptop 8 GB + 32 GB de RAM.
+Inventario y veredictos de `ia-lab/MODELS.md` y de la VM `ia.local`. Las velocidades son las medidas en la RTX 5060 Laptop 8 GB + 32 GB de RAM salvo donde se indique CPU/`ia.local`.
 
 | Modelo | Estado | Fecha | Notas |
 |---|---|---|---|
-| Qwen4-35B-A3B | **Instalado, recomendado (techo)** | 2026-12-09 | IQ4_XS 32 GB; 128K KV Q8 a 39,3 t/s; MTP 44-49; Hermes a 127.770 tokens |
-| Qwen3.6-35B-A3B | Instalado, referencia | 2026-12-09 | 128K a 29-36 t/s; 63/64 de contenido; Qwen4 lo supera en velocidad e índice |
-| Spark-X2.6-4B | Instalado, mantener | 2026-11-24 | Q4 3,30 GiB; 131K KV Q8 con recall 3/3; 30,7 t/s @111K |
-| Ling-3.0-tiny | **Instalado, recomendado** | 2026-10-27 | 131K reales, recall 3/3 @79K, ~95-100 t/s, tools |
-| LFM3-1.7B | **Instalado, recomendado** | 2026-10-28 | 1 GB, 131K, ~186 t/s corto / ~90 @100K, tools; Looped descartado |
-| Gemma-4-E4B | Instalado, mantener | 2026-10-27 | 131K full-GPU, ~54-56 t/s; MTP 121 t/s corto |
-| MiniCPM5-1B | Instalado, mantener | 2026-09-04 | 1 GB, ~80 t/s, tools; velocidad máxima y agentes simples |
+| Qwen4-35B-A3B | **Instalado, recomendado (techo)** | 2026-12-17 | llama.cpp v1.2.0 IQ4_XS 128K a 43-45 t/s, MTP×2 ~52 t/s; Strata IQ3_XXS a 99,2 t/s @128K y 94 t/s @192K |
+| Qwen3.6-35B-A3B | Instalado, referencia | 2026-12-12 | 128K a 29-36 t/s; AA-local 24,2 y HumanEval 91,7 %; Qwen4 lo supera |
+| Spark-X2.6-4B | Instalado, mantener | 2026-12-17 | Q4 3,30 GiB + DSpark×4; 96K KV-Q8 recomendado (53,2 t/s @82K, 22/24, recall 3/3) |
+| Ling-3.0-tiny | **Instalado, recomendado** | 2026-12-12 | 131K reales, recall 3/3 @79K, ~95-100 t/s; en ia.local modelo de calidad (10/12 tutor) |
+| LFM3-1.7B | **Instalado, recomendado** | 2026-12-12 | 1 GB, 131K, ~186 t/s corto / ~90 @100K, tools; Looped descartado; reemplazado en ia.local por Qwen3.5-0.8B |
+| Gemma-4-E4B | Instalado, mantener | 2026-12-17 | 128K full-GPU con MTP×3 a 62,5 t/s; KV f16 obligatoria; 256K experimental con YaRN×2 |
+| MiniCPM5-1B | Instalado, mantener | 2026-12-12 | 1 GB, ~80 t/s, tools; velocidad máxima y agentes simples |
+| Unlimited-SVG | **Instalado (build parcheado)** | 2026-12-18 | Q8_0 + mmproj BF16 en `/datos2`; 285-354 t/s; requiere llama.cpp con parche `unlimitedsvg` |
 | Groot-19B-A3B | Retirado (no descartado) | 2026-12-04 | 56/64; 52,4 t/s @8K; 34,9 @128K; 14,3 @256K |
 | Gemma-4-26B-A4B | Retirado (no descartado) | 2026-12-04 | QAT con MTP: 48,8 t/s @12K; borrado para liberar espacio |
 | Inkling-2-Mini | Retirado (no descartado) | 2026-12-04 | 16,4 t/s @8K; AA 20; calidad alta pero inviable por velocidad en 8 GB |
 | MiniCPM5-15B-A2.5B | Retirado | 2026-12-08 | 35,1 t/s @128K y 447 MiB; AA 11 frente a Qwen4 18 |
-| Nanbeige4.3-3B | Retirado | 2026-12-09 | 44,7 t/s corto; 14/16 thinking; 10/10 tools; KV ~176 KiB/token |
-| Ternary-Bonsai-2-27B | Retirado (incompatible) | 2026-12-08 | El build `7c02357` rechaza el GGUF 143; sin fork PrismML |
+| Nanbeige4.3-3B | Retirado | 2026-12-11 | 44,7 t/s corto; DFlash2 hasta 4,4× pero sin 128K; KV ~176 KiB/token |
+| Ternary-Bonsai-2-27B | Retirado (incompatible) | 2026-12-17 | PTQ1_0 en core v1.2.0 solo CPU/Metal/SYCL; CUDA abierto en PR #29676; sin fork |
 | LFM3-1.7B-Looped | Descartado | 2026-12-09 | −12 % de velocidad, sin mejora de calidad; es Base |
+| Qwen3.5-0.8B | Probado / desplegado en ia.local | 2026-12-12 | CPU: 30,9 t/s, 11/27; elegido para `llama-fast` (:8082) con 29,3 t/s de resumen |
+| Qwen3.5-2B | Probado, no instalado (ia.local) | 2026-12-12 | CPU: 14/27, tools 3/3, 7/12 tutor; reserva tras MiniCPM5-2B |
+| Qwen3-0.6B | Probado, no instalado (ia.local) | 2026-12-12 | CPU: 43,3 t/s, 7/27, tools 1/3; rápido pero flojo en contexto largo |
+| Qwen2.5-0.5B-Instruct | Probado, no instalado (ia.local) | 2026-12-12 | CPU: 46,6 t/s, 3/12 tutor; LoRA de tutor no mejora (4/12 vs 5/12) |
+| Qwen3-1.7B | Probado, no instalado (ia.local) | 2026-12-12 | CPU: 16,2 t/s, 9/27, tools 3/3; descartado frente a Qwen3.5-0.8B |
+| LFM2.5-1.2B | Probado, no instalado (ia.local) | 2026-12-12 | CPU: 25,0 t/s, 7/27; 128K en config pero sin ventaja práctica |
+| LFM2.5-350M | Descartado (ia.local) | 2026-12-12 | CPU: 53,7 t/s, 5/27; alucina en el resumen |
+| Falcon3-1B-Instruct | Descartado (ia.local) | 2026-12-12 | CPU: 20,2 t/s, 1/27, 1/3 tools; 8K de contexto |
+| Falcon-H1-0.5B-Instruct | Descartado (ia.local) | 2026-12-12 | CPU: 37,1 t/s, 1/27, 0/3 tools; alucina comandos; requiere llama.cpp nativo |
+| Granite-4.0-H-1B | Descartado (ia.local) | 2026-12-12 | CPU: 15,4 t/s, 9/27, tools 3/3; lento y escueto; requiere llama.cpp nativo |
+| Gemma-3-1B | Probado, no instalado (ia.local) | 2026-12-12 | CPU: 22,8 t/s, 10/27, 0/3 tools; resumen correcto sin números |
+| Ternary-Bonsai-2-2B | Descartado (ia.local) | 2026-11-18 | CPU: 23,9 t/s, 16/32, tools 14/15 simulados; no fiable en Hermes |
 | K2-Horizon-MoVA-36B-A4B | Descartado | 2026-10-30 | 24K útiles a ~4 t/s, 20,82 GiB; inviable en 8+32 GB |
 | K2-Horizon-7B | Purgado | 2026-11-01 | Cubierto por Bonsai 27B (64K, ~36 t/s); receta conservada |
 | K2-Horizon-3.7B (4B) | Probado, no instalado | 2026-10-08 | Denso con KV cara; 16K útiles y tools |
 | Qwen3.5-9B | Descartado | 2026-10-11 | ~3-7 t/s; K2 3.7B y Qwen3.6 lo superan |
 | Qwen3.5-4B | Probado, no instalado | 2026-09-12 | 32K útiles; su rol lo cubren Qwen3.6 y Qwen4 |
-| MiniCPM5-2B | Probado, no instalado | 2026-09-09 | 64K KV-Q4 y recall 3/3 @47K; se conserva el 1B por velocidad |
+| MiniCPM5-2B | Probado, no instalado | 2026-12-12 | 64K KV-Q4 y recall 3/3 @47K; en ia.local modelo de calidad (16/27 y 10/12 tutor) |
 | G9v3-3B | Descartado | 2026-10-11 | Sin tool-calling; Ling cubre el QA de documento largo |
 | NeoHorse-1-4B | Descartado | 2026-10-11 | Clon funcional de Qwen3.5-4B sin nicho propio |
 | LFM2.5-2.6B | Probado, no instalado | 2026-08-06 | Sustituido por LFM3-1.7B (más rápido, 131K, tools) |
@@ -160,4 +220,4 @@ Modelos del catálogo de ia-lab que aún no se han descargado o probado. No tien
 | [Nemotron 3.5 Bolt E4B 4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) | — (sin puntuación) | Post-entreno de Gemma-4-E4B, 8B/4B, 64K, Q4_K_M 6,18 GiB y drafter DFlash oficial | Pendiente de probar |
 | [Dory1.0-4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF) | — (estimación NVIDIA 13,8/17,7/18,4 en v4.3.2) | 4B looped con 256K, Q5_K_M 3,67 GB; bloqueado por soporte de llama.cpp | Bloqueado |
 
-Los modelos descargados y probados desde la revisión de noviembre (Groot, Inkling, MiniCPM5-15B, Nanbeige, LFM3-Looped) ya tienen ficha y veredicto; ninguno se conserva en disco salvo Qwen4 y Spark-X2.6.
+Los modelos descargados y probados desde la revisión de noviembre (Groot, Inkling, MiniCPM5-15B, Nanbeige, LFM3-Looped, Unlimited-SVG y la tanda de `ia.local`) ya tienen ficha y veredicto; en el portátil principal solo se conservan Qwen4, Qwen3.6, Spark-X2.6, Ling, LFM3, Gemma 4 E4B, MiniCPM5-1B y Unlimited-SVG.

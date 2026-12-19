@@ -17,7 +17,7 @@ Modelo denso de [SparkLLM / XHToken](https://huggingface.co/XHToken) publicado e
 > **Modalidad:** solo texto (inglés y chino)
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-11-24):** instalado como 4B de referencia para agentes y contexto largo. Q4_K_M (3,30 GiB) se conserva; Q8_0 se retiró el 2026-11-26 para liberar espacio. La ficha de pruebas está en `results/agents/spark-x26-20261124/`.
+> **Estado en ia-lab (2026-12-17):** instalado como 4B de referencia para agentes y contexto largo. Q4_K_M (3,30 GiB) se conserva; Q8_0 se retiró el 2026-11-26. Desde el 17-dic se conserva el borrador oficial **DSpark** en `models/.drafts/spark-x26/`: con DSpark×4 el perfil recomendado es **96K KV-Q8** (53,2 t/s @82K, 22/24 y recall 3/3).
 
 ## Highlights
 
@@ -73,17 +73,36 @@ Equipo: RTX 5060 Laptop de 8 GB, 32 GB de RAM y llama.cpp b12359, full GPU con `
 
 `llama-bench` pp512/tg128: Q4 **4.215 / 80,4 t/s**, Q8 **4.417 / 68,4 t/s**. En 24 preguntas cortas sin thinking, Q8 acertó 23/24 y Q4 22/24 con puntuación estricta; las dos sondas de herramientas funcionaron en ambos. El recall usa un documento sintético repetitivo y no demuestra comprensión general.
 
+### DSpark: decodificación especulativa oficial (2026-12-17)
+
+El borrador oficial `XHToken/Spark-X2.6-4B-DSpark-GGUF` (1,17 GiB) ya carga en llama.cpp `v1.2.0` con `--spec-type draft-dspark`. Ajuste óptimo: `--spec-draft-n-max 4`, `--spec-draft-p-min 0`, `--spec-draft-sampling greedy`, `--spec-draft-ngl 99`, KV del borrador igual que la del objetivo y `-ngl 99 -fa on -b 512 -ub 512`. Añade ~1,6 GiB de VRAM y no mejora el prefill.
+
+| Perfil con DSpark×4 | Contexto / KV | Decode | Calidad / recall | VRAM libre carga → mín. |
+|---|---:|---:|---|---:|
+| **96K KV-Q8 (recomendado)** | 96K / Q8 | **53,2 t/s @82K** (40,7 sin borrador; +31 %) | 22/24; recall 3/3 @88K | 1.138 → 1.010 MiB |
+| 64K KV-F16 | 64K / F16 | **69,1 t/s @56K** (+32 %) | 22/24; recall 3/3 @58K | 646 → 542 MiB |
+| 128K KV-Q4 | 128K / Q4 | **40,7 t/s @118K** (14,2 base; +187 %); 52,2 con thinking | 20/24; recall 3/3 @117K | 1.550 → 1.422 MiB |
+| 192K KV-Q4 (máximo con borrador) | 192K / Q4 | **32,3 t/s @176K** | recall 3/3 @176K | 582 → 454 MiB |
+| 32K KV-F16 (máxima velocidad) | 32K / F16 | **104,3 t/s @28K**; prefill 3.031 t/s | 22/24 | 1.798 → 1.694 MiB |
+
+DSpark no degrada la calidad (22/24 frente a 21/24 de baseline en F16; 23/24 salidas idénticas); la cuantización de KV sí pesa: F16/Q8 dan 22/24, Q5_0 21/24 y Q4_0 20/24. DSpark×4 no cabe a 256K Q4 (OOM); 192K es el máximo práctico con borrador y 256K sin borrador (651 MiB libres, ~7,8 t/s) sigue siendo el máximo de lectura. El borrador en CPU o parcial en GPU no compensa.
+
+**Benchmark local AA-local (2026-12-12)** con perfil `fast` y KV Q8 sin borrador: 15,8 de AA-local (10,0 de acierto), MMLU-Pro 9,5 %, GSM8K 75,0 % (2/16 truncadas), IFEval 60,0 %, HumanEval 83,3 %, decode corto 84,9 t/s y a 128K 33,6 t/s. Sin índice AA publicado.
+
 ## Configuración recomendada
 
 - **Sampling**: `temperature=1.0`, `top_p=0.95`, `top_k=-1` (desactivado).
 - **Thinking**: activo por defecto; `high` para matemáticas/código, `low` para equilibrio y `none` para respuestas rápidas (`enable_thinking: false` en la plantilla).
-- **Contexto**: 131K con KV Q8 es el mejor equilibrio en 8 GB; 262K con KV Q4 solo para lectura, con prefill de ~290 s.
+- **Contexto**: con DSpark, **96K KV-Q8** es el mejor equilibrio en 8 GB (53,2 t/s a 82K, 22/24; deja ~1,0 GiB libres) o 64K F16 si se prioriza máxima calidad de KV. Sin borrador, 131K KV-Q8 sigue siendo el perfil histórico y 262K KV-Q4 solo para lectura (~7,8 t/s, prefill ~290 s). El 1M nativo no es viable en 8 GB.
 
 ```bash
-# Perfil recomendado de 128K en 8 GB
+# Perfil recomendado de 96K con DSpark en 8 GB (llama.cpp v1.2.0)
 llama-server -m Spark-X2.6-4B-Q4_K_M.gguf \
-  -ngl 99 -fa on -c 131072 -ctk q8_0 -ctv q8_0 \
+  -md models/.drafts/spark-x26/Spark-X2.6-4B-DSpark.gguf \
+  -ngl 99 -fa on -c 98304 -ctk q8_0 -ctv q8_0 \
   -b 512 -ub 512 --parallel 1 --jinja \
+  --spec-type draft-dspark --spec-draft-n-max 4 --spec-draft-p-min 0 \
+  --spec-draft-sampling greedy --spec-draft-ngl 99 \
   --temp 1.0 --top-p 0.95 --top-k -1 --port 8080
 ```
 
@@ -91,3 +110,4 @@ Sources:
 - [XHToken/Spark-X2.6-4B en Hugging Face](https://huggingface.co/XHToken/Spark-X2.6-4B)
 - [Repositorio Spark-X2.6 en GitHub](https://github.com/XHToken/Spark-X2.6)
 - [Pruebas de Spark-X2.6 en ia-lab](https://github.com/developer-iperez/ia-lab/tree/main/results/agents/spark-x26-20261124)
+- [Pruebas de Spark-X2.6 + DSpark](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/spark-x26-dspark-20261217/INFORME.md)
