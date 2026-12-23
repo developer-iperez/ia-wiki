@@ -17,7 +17,7 @@ Modelo multimodal de [Thinking Machines Lab](https://thinkingmachines.ai/) publi
 > **Modalidad:** texto + imagen (entrada); salida solo texto
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-12-04):** probado y retirado para liberar espacio. En la RTX 5060 Laptop 8 GB + 32 GB de RAM el perfil de 128K con expertos en CPU dio solo 16,4 t/s de generación a 8K; su calidad es alta, pero el coste de inferencia no compensa frente a Qwen4 o Qwen3.6.
+> **Estado en ia-lab (2026-12-20):** **retirado definitivamente**. Se reintentó el 20-dic con el build SQ-10 de Thinking Machines (9,76 GiB) y motor Strata 0.1.83: 22,7-24,1 t/s en corto, 23,4 @32K y solo 5,9 @128K (564 s), ~4,4× más lento que Qwen4 IQ3_XXS en corto/32K y ~15× a 128K. La calidad con `reasoning_effort: low` fue buena (60/64 contenido, 36/64 estrictas; semánticamente 64/64), tools 4/4 y agent-real PASS en 92,5 s, pero no compensa el coste en disco/motor (se borraron modelo, pack, preset, config y motor `strata-inkling` 0.1.83 de 617 MB). Antes, el 4-dic, ya se había retirado tras la prueba en llama.cpp con 16,4 t/s @8K.
 
 ## Highlights
 
@@ -68,6 +68,20 @@ El perfil equilibrado de **128K FP16** usaba expertos en CPU, `--no-op-offload`,
 
 No se llegó a probar el 1M nativo: el cuello de botella es la velocidad, no la ventana. El modelo se retiró el 2026-12-04 junto con Groot y Gemma 4 26B para liberar disco.
 
+### Reintento con Strata SQ-10 (2026-12-20)
+
+Se instaló el build **SQ-10** (pensado para 4-8 GB en modo híbrido): `Inkling-2-Mini-SQ-10.strata` 9,76 GiB, visión v2 0,61 GiB, `dflash2.safetensors` 0,53 GiB, pack `packs/inkling-2-mini-sq-10` y motor `strata-inkling` 0.1.83 (646 MB). Preset «Inkling-2-Mini SQ-10 128K» con 128K, `--vram-experts-gb 1.99 --ram-experts-gb 6.03` y KV fp8 con Auto Host KV Offload; carga en 15 s, 6.238 MiB de VRAM usados (1.471 libres) y 14,6 GiB de RAM. DFlash2 quedó apagado (1,03× < 1,10×).
+
+| Contexto | Tokens | Prefill t/s | Decode t/s | Recall |
+|---|---:|---:|---:|---:|
+| Corto | 5.944 | 499 | 22,7-24,1 | 3/3 |
+| 32K | 31.429 | 452 | 23,4 | 3/3 |
+| 128K | 123.889 | 230 | **5,9** (564 s la pasada) | 3/3 |
+
+- Frente a Qwen4 GSQ-RCO IQ3_XXS en Strata (101-106 / 100,7 / 91,2 t/s): ~4,4× más lento en corto/32K y ~15× a 128K.
+- **Calidad**: con `reasoning_effort: low` y 512 tokens de margen da **60/64 contenido** (36/64 estrictas); solo falla formato (`24 €` por `24` ×2 y `2,5,8` por `2, 5, 8` ×2), semánticamente 64/64; tools 4/4 con y sin thinking. Con `reasoning_effort: off` da resultados raros (49/64). En agent-real (OpenCode taskman, thinking low): **PASS en 92,5 s** (6 pasos, 5 shell, 0 cambios en tests), más rápido que Cascade (103,2 s) y Qwen4 IQ4 en llama.cpp (155,5 s), pero 2,4× más lento que Qwen4 IQ3_XXS en Strata (39,0 s).
+- **Veredicto**: cabe y funciona con buena calidad y visión, pero en 8 GB híbrido es demasiado lento para sustituir a Qwen4; útil solo como alternativa puntual en corto/32K y 128K impracticable. Se borraron modelo (11 GB), pack, preset, caché y motor; el informe se conserva.
+
 ## Configuración recomendada
 
 - **Sampling**: `temperature=1.0` según la ficha; el resto de parámetros no están documentados. Para agentes, usar el sampling del harness.
@@ -86,3 +100,4 @@ Sources:
 - [Model card de Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/)
 - [Anuncio de Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/)
 - [Pruebas de Inkling 2 Mini en ia-lab](https://github.com/developer-iperez/ia-lab/tree/main/results/agents/inkling2-mini-20261129)
+- [Reintento con Strata SQ-10 y retirada (20-dic)](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/inkling2-mini-strata-20261220/INFORME.md)

@@ -17,7 +17,7 @@ Modelo de la familia [Ling 3.0](https://huggingface.co/collections/inclusionAI/l
 > **Modalidad:** solo texto (`text-generation`), conversacional
 > **Licencia:** MIT
 
-> **Estado en ia-lab (2026-12-12):** instalado y recomendado para documentos largos con agujas y tareas duras. En la VM `ia.local` se desplegó además como modelo de calidad de `llama-advanced` (Q4_K_M, ~22 t/s, 14/27 estricto y 10/12 en el tutor).
+> **Estado en ia-lab (2026-12-22):** instalado y recomendado para documentos largos con agujas y tareas duras. En llama.cpp `v1.2.0` a 115K da **125 t/s** (f16, 1.868 MiB libres); `ngram-simple` acelera la edición de código 185 → 1.005 t/s a costa de −7 % en prosa, por lo que es variante y no default. El borrador DFlash comunitario se descartó (no cabe a 128K y hunde 25K-55K). En `ia.local` es el modelo de calidad de `llama-advanced`: 22,5/45 en la batería de generación frente a 11,0 de MiniCPM5-2B.
 
 ## Highlights
 
@@ -71,6 +71,37 @@ En la VM `ia.local` (3 vCPU Intel i3-8109U, 9,7 GiB, sin GPU; ik_llama.cpp `5975
 - Resumen en español de 620 tokens: correcto pero sin números (21,1 t/s, 41,6 s).
 - En el benchmark AA-local (muestra `fast`): 9,2 de AA-local y 0,0 de acierto (0/30 Omni; 0/3 LCR, las tres truncadas por el límite de la prueba).
 
+### Generación de material B1/B2 y despliegue en ia.local (2026-12-12)
+
+Batería de 9 encargos largos B1/B2 (gramática, reading, listening, Use of English, JSON, explicación en español, writing con rúbrica, corrección y mini-examen), `max_tokens` 2.048 y sin thinking:
+
+| Métrica | Ling-3.0-tiny | MiniCPM5-2B |
+|---|---:|---:|
+| Puntuación total (sobre 45) | **22,5** | 11,0 |
+| Generación | 21,6-22,1 t/s | 11,9-12,7 t/s |
+| Tiempo total de la batería | ~501 s | ~399 s |
+| RAM del modelo / disponible | 4,82 GB / ~3,3 GB | 1,4 GB / ~7,9 GB |
+
+- **Fortalezas**: contenido largo y abierto (reading, diálogo, email modelo, JSON válido); es el único que sostiene salidas de más de 1.000 tokens con coherencia. MiniCPM5-2B no sirve para generar material: copia el enunciado, responde en español y deja placeholders o claves inventadas.
+- **Límites**: falla en tareas muy estructuradas con muchas secciones (G1 se truncó a 2.048 tokens y repitió; G3 duplicó el bloque; G4 inventó transformaciones), inventa reglas gramaticales en español y en JSON no respeta la distribución de tipos ni el nivel. Usar con guardarraíles: una tarea por petición, plantillas cerradas con validación, revisión humana de claves/gramática y nivel explícito.
+- **Aplicado el 12-dic**: `llama-advanced` (`:8083`, alias `met-local`) pasa de MiniCPM5-2B a Ling Q4_K_M con `-c 8192 -t 2 -tb 2 -b 512 -ub 256`, KV q8, `--n-predict 4096` y `--chat-template-kwargs '{"enable_thinking":false}'`; ~22,8 t/s y ~6,83-6,95 GB de RAM (~3,2 GB disponibles). MiniCPM5-2B queda en disco como rollback.
+
+### llama.cpp v1.2.0, n-gramas y DFlash (2026-12-22/23)
+
+Con `Ling-3.0-tiny-Q4_K_M.gguf` y llama.cpp `v1.2.0`, a 115.038 tokens reales (salvo donde se indique), ventana 128K:
+
+| Perfil | Prefill t/s | Generación frío / caché | VRAM libre | Recall / tool |
+|---|---:|---:|---:|---|
+| 128K FP16, `-ub 512` (defecto) | 1.509 | **124,8 / 125,5** | 1.868 MiB | 3/3 · sí |
+| 128K FP16, `-ub 2048` | 1.582 | 125,8 / 126,2 | 1.274 MiB | 3/3 · sí |
+| 128K KV Q8 | 1.504 | 86,2 / 86,3 | 2.112 MiB | 3/3 · sí |
+| 128K + `ngram-simple` | 1.502 | 108,5 / 111,3 | 1.868 MiB | 3/3 · sí |
+| 64K FP16 | 2.498 | 140,3 / 144,1 | 2.364 MiB | 3/3 · sí |
+
+- **`ngram-simple`** (variante, no defecto): reescribir un archivo pasa de 184,8 a **1.004,9 t/s** (3/3 exactas), tras 57K de 149,3 a 671,7 t/s; prosa 187,1 → 173,4 t/s (−7 %) y en 128K lleno −12 %.
+- **DFlash2 comunitario descartado** (`yury-kapoyko/Ling-3.0-tiny-UBTree-dflash-GGUF` q8_0, 199 MB, 3 propuestas): en corto a 64K mejora código (182,9→230,7 t/s) y JSON (184,2→283,1), pero no cabe a 128K (KV Q8 pide 2.720 MiB; con KV Q4 falla el búfer de cómputo) y con contexto cae a 25K (165,9→97,4-127,0 t/s) y 55K (151,2→73,3; 65,4 con n-gramas; con KV FP16 no cabe). GGUF borrado; sin cambios de perfil.
+- **256K descartado**: el servidor recorta el slot a 131.072 tokens. También se descartaron lote 2.048 y KV Q8 (86 vs 125 t/s).
+
 ## Configuración recomendada
 
 **Parámetros de muestreo** (oficiales, únicos):
@@ -82,6 +113,18 @@ En la VM `ia.local` (3 vCPU Intel i3-8109U, 9,7 GiB, sin GPU; ik_llama.cpp `5975
 - Piensa por defecto (parser `ling3`). Para desactivarlo en una petición: `"chat_template_kwargs": {"enable_thinking": false}`.
 - Tool calling con parsers propios `ling3` (en vLLM: `--tool-call-parser ling3 --reasoning-parser ling3 --enable-auto-tool-choice`).
 - En el protocolo AA usan `max_new_tokens=32K` con 256K de contexto (Terminal-Bench 2.1, harness Terminus 2, 3 runs por tarea).
+- **En local (llama.cpp v1.2.0)**: 128K FP16 es el perfil por defecto (125 t/s @115K y 1.868 MiB libres); 64K opcional (140 t/s @55K, 2.364 MiB libres). Para editar archivos, variante con `--spec-type ngram-simple` (hasta 1.005 t/s; −7 % en prosa). 256K no es viable: el servidor recorta a 131.072.
+
+```bash
+# Perfil local por defecto (llama.cpp v1.2.0, RTX 5060 8 GB)
+llama-server -m Ling-3.0-tiny-Q4_K_M.gguf -ngl 99 -fa on -c 131072 \
+  --temp 1.0 --top-p 0.95 --top-k 20 --jinja --port 8080
+
+# Variante para editar código (misma VRAM, -7 % en prosa)
+llama-server -m Ling-3.0-tiny-Q4_K_M.gguf -ngl 99 -fa on -c 131072 \
+  --temp 1.0 --top-p 0.95 --top-k 20 --spec-type ngram-simple \
+  --jinja --port 8080
+```
 
 **Servir localmente**:
 
@@ -120,3 +163,6 @@ Sources:
 - [Cookbook SGLang para Ling-3.0-tiny](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.0-tiny)
 - [Ling 3.0 Tiny en Artificial Analysis](https://artificialanalysis.ai/models/ling-3-0-tiny)
 - [Ling 3.0 Tiny: API providers en AA](https://artificialanalysis.ai/models/ling-3-0-tiny/providers)
+- [Ajuste de Ling y LFM3 en llama.cpp (22-dic)](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/llamacpp-ajuste-20261222/INFORME.md)
+- [Borrador DFlash de Ling (descartado)](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/ling-dflash-20261223/INFORME.md)
+- [Batería de generación B1/B2 y despliegue en ia.local](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/ia-local-myteacher-generation-20261212/INFORME.md)

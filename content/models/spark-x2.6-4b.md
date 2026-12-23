@@ -6,7 +6,7 @@ tags:
   - denso
   - solo-texto
   - contexto-largo
-  - instalado
+  - retirado
 ---
 
 Modelo denso de [SparkLLM / XHToken](https://huggingface.co/XHToken) publicado en [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B) el 19 de octubre de 2026. Es el sucesor del Spark-X2.5-4B con la misma arquitectura y un post-entrenamiento nuevo, orientado a agentes on-device, tool calling, navegación web y código en una GPU modesta.
@@ -17,7 +17,7 @@ Modelo denso de [SparkLLM / XHToken](https://huggingface.co/XHToken) publicado e
 > **Modalidad:** solo texto (inglés y chino)
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-12-17):** instalado como 4B de referencia para agentes y contexto largo. Q4_K_M (3,30 GiB) se conserva; Q8_0 se retiró el 2026-11-26. Desde el 17-dic se conserva el borrador oficial **DSpark** en `models/.drafts/spark-x26/`: con DSpark×4 el perfil recomendado es **96K KV-Q8** (53,2 t/s @82K, 22/24 y recall 3/3).
+> **Estado en ia-lab (2026-12-23):** retirado para liberar espacio (no descartado): el Q4_K_M (3,30 GiB) y el borrador DSpark (1,17 GiB) se borraron el 23-dic; las mediciones y perfiles se conservan en `scripts/model-params.sh` y se puede volver a descargar (`XHToken/Spark-X2.6-4B` y `XHToken/Spark-X2.6-4B-DSpark-GGUF`). Antes de retirarlo, el 17-dic el borrador oficial **DSpark** dejó el perfil recomendado en **96K KV-Q8** (53,2 t/s @82K, 22/24 y recall 3/3); Q8_0 se retiró el 2026-11-26.
 
 ## Highlights
 
@@ -61,7 +61,7 @@ Lectura rápida: el salto grande está en agentes, tool use, navegación y códi
 
 ## Pruebas locales en ia-lab
 
-Equipo: RTX 5060 Laptop de 8 GB, 32 GB de RAM y llama.cpp b12359, full GPU con `-fa on -b 512 -ub 512 --parallel 1`. Se probaron las dos cuantizaciones oficiales: Q4_K_M (3,30 GiB, conservada) y Q8_0 (4,07 GiB, retirada).
+Equipo: RTX 5060 Laptop de 8 GB, 32 GB de RAM y llama.cpp b12359, full GPU con `-fa on -b 512 -ub 512 --parallel 1`. Se probaron las dos cuantizaciones oficiales: Q4_K_M (3,30 GiB, retirado el 23-dic) y Q8_0 (4,07 GiB, retirado el 26-nov).
 
 | Pesos / KV | Ventana | VRAM libre | Recall sintético | Observación |
 |---|---:|---:|---|---|
@@ -87,6 +87,8 @@ El borrador oficial `XHToken/Spark-X2.6-4B-DSpark-GGUF` (1,17 GiB) ya carga en l
 
 DSpark no degrada la calidad (22/24 frente a 21/24 de baseline en F16; 23/24 salidas idénticas); la cuantización de KV sí pesa: F16/Q8 dan 22/24, Q5_0 21/24 y Q4_0 20/24. DSpark×4 no cabe a 256K Q4 (OOM); 192K es el máximo práctico con borrador y 256K sin borrador (651 MiB libres, ~7,8 t/s) sigue siendo el máximo de lectura. El borrador en CPU o parcial en GPU no compensa.
 
+**Build `v1.2.0` (17-dic).** Frente a `cbd1574`, el prefill corto retrocede **−5,6 %** (4.296,5 → 4.057,1 t/s en `llama-bench -p 512`) y el decode −1,7 % (84,8 → 83,3 t/s); se asocia al cambio de GELU tanh a erf exacto (#34431), sin aislar. El resto de modelos de la colección se mantuvo.
+
 **Benchmark local AA-local (2026-12-12)** con perfil `fast` y KV Q8 sin borrador: 15,8 de AA-local (10,0 de acierto), MMLU-Pro 9,5 %, GSM8K 75,0 % (2/16 truncadas), IFEval 60,0 %, HumanEval 83,3 %, decode corto 84,9 t/s y a 128K 33,6 t/s. Sin índice AA publicado.
 
 ## Configuración recomendada
@@ -111,3 +113,4 @@ Sources:
 - [Repositorio Spark-X2.6 en GitHub](https://github.com/XHToken/Spark-X2.6)
 - [Pruebas de Spark-X2.6 en ia-lab](https://github.com/developer-iperez/ia-lab/tree/main/results/agents/spark-x26-20261124)
 - [Pruebas de Spark-X2.6 + DSpark](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/spark-x26-dspark-20261217/INFORME.md)
+- [A/B de llama.cpp v1.2.0 vs cbd1574](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/build-v1.2.0-20261217/INFORME.md)

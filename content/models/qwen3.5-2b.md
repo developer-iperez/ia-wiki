@@ -17,7 +17,7 @@ Modelo de la familia [Qwen3.5](https://qwen.ai/blog?id=qwen3.5) (Alibaba), publi
 > **Modalidad:** texto + imagen + vídeo → texto
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-12-12):** probado en la VM `ia.local` (CPU). Quedó como candidato/reserva tras pasar el servicio de calidad a MiniCPM5-2B; en la batería de 27 casos hizo 14/27 y 3/3 tools, y en el tutor 7/12 (el único que acertó las dos preguntas de español).
+> **Estado en ia-lab (2026-12-12):** probado en la VM `ia.local` (CPU). Quedó como candidato/reserva tras pasar el servicio de calidad a MiniCPM5-2B (que a su vez fue reemplazado por Ling-3.0-tiny el 12-dic); en la batería de 27 casos hizo 14/27 y 3/3 tools, y en el tutor 7/12 (el único que acertó las dos preguntas de español).
 
 ## Highlights
 

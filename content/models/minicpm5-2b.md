@@ -17,7 +17,7 @@ Modelo de la familia [MiniCPM5](https://huggingface.co/collections/openbmb/minic
 > **Modalidad:** solo texto (`text-generation`), EN + ZH
 > **Licencia:** Apache 2.0
 
-> **Estado en ia-lab (2026-12-12):** probado; no instalado en el portátil principal. El inventario conserva MiniCPM5-1B por velocidad; el 2B sigue siendo el equilibrio con thinking y en `ia.local` quedó como modelo de calidad de `llama-advanced` (16/27 estrictos y 10/12 en tutor, 13,0 t/s).
+> **Estado en ia-lab (2026-12-12):** probado; no instalado en el portátil principal. El inventario conserva MiniCPM5-1B por velocidad; el 2B sigue siendo el equilibrio con thinking. En `ia.local` fue el modelo de calidad de `llama-advanced` del 11 al 12-dic (16/27 estrictos, 10/12 en tutor y 13,0 t/s); el 12-dic lo reemplazó Ling-3.0-tiny tras la batería de generación (22,5/45 frente a 11,0/45) y MiniCPM5-2B queda en disco como rollback.
 
 ## Highlights
 
@@ -64,6 +64,12 @@ Lectura rápida: domina con claridad su rango de 2B en código, mates, contexto 
 - Los valores con † en la tabla de arriba vienen ya del release oficial de AA según el vendor: SciCode 26.3, HLE 8.9, GPQA-Diamond 70.2, AA-LCR 59.0, τ³-Banking 20.8, Terminal-Bench v2.1 8.6, GDPval-AA v2 19.6. El resto (AIME, MATH-500, LiveCodeBench, SWE-bench, BFCL…) son reproducciones internas de OpenBMB, aún sin réplica externa fila a fila.
 - Lectura: AA valida el compuesto (12 en v4.3.2), pero no cada fila del vendor; el SWE-bench Verified 46.4 en 2.5B sigue siendo el dato que más conviene reproducir antes de darlo por bueno en producción.
 
+## Pruebas en ia.local y relevo por Ling (2026-12-11/12)
+
+- **4 modelos de ia.local (11-dic)**: `MiniCPM5-2B-IQ4_XS.gguf` (1,40 GB) en CPU (ik_llama.cpp `5975424`, 2 hilos, KV Q8) dio pp512 43,7 / pp2048 39,3 / tg128 **13,0 t/s**, **16/27 estrictos**, tools 3/3 y **10/12 en el tutor de inglés** (el mejor de los cuatro). Se desplegó en `llama-advanced.service` (`:8083`, alias `met-local`, `-c 8192`, `-n 4096`, `--reasoning off`, `--parallel 1`); smoke real 13,5 t/s.
+- **Batería de generación B1/B2 (12-dic)**: frente a Ling-3.0-tiny, MiniCPM5-2B obtuvo **11,0/45** frente a **22,5/45** (9 encargos largos). Genera a 11,9-12,7 t/s (vs 21,6-22,1), con ~399 s totales (vs ~501) y consume 1,4 GB de RAM (vs 4,82). Sus fallos son de fondo: copia el enunciado, responde en español cuando debe ser inglés, deja placeholders y claves inventadas; el JSON llegó a ser inválido. No sirve como modelo de generación de material.
+- **Relevo**: el 12-dic `llama-advanced` pasó a Ling-3.0-tiny Q4_K_M en el mismo puerto y alias; MiniCPM5-2B quedó en disco como rollback (backup de la unidad `llama-advanced.service.bak-minicpm5-2b-20261212`). Para tutor interactivo empata con Ling en 10/12 y consume 3,4 GB menos de RAM; para generar material, Ling es claramente mejor con guardarraíles.
+
 ## Configuración recomendada
 
 - **Sampling oficial**: `temperature=1.0, top_p=0.95`.
@@ -97,3 +103,5 @@ Sources:
 - [MiniCPM4 Tech Report (arXiv 2506.07900)](https://arxiv.org/pdf/2506.07900)
 - [Tiered Data Management (arXiv 2602.09003)](https://arxiv.org/pdf/2602.09003)
 - [MiniCPM5-2B en Artificial Analysis](https://artificialanalysis.ai/models/minicpm5-2b)
+- [Pruebas de los 4 modelos de ia.local](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/ia-local-4models-20261211/INFORME.md)
+- [Batería de generación B1/B2 y relevo por Ling](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/ia-local-myteacher-generation-20261212/INFORME.md)

@@ -18,7 +18,7 @@ Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [L
 > **Modalidad:** solo texto; 16 idiomas declarados (incluye español, EN, ZH, FR, DE, IT, JA, KO, PT, AR, VI, TH, ID, HI, RU, PL)
 > **Licencia:** LFM Open License v1.0 (licencia propia de Liquid AI, no Apache 2.0)
 
-> **Estado en ia-lab (2026-12-12):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools). La variante comunitaria `LFM3-1.7B-Looped` se probó y descartó el 2026-12-09: el bucle funciona, pero cuesta un 12-13 % de velocidad y no mejora la calidad; además es un checkpoint Base. En `ia.local` fue reemplazado como `llama-fast` por Qwen3.5-0.8B el 12-dic.
+> **Estado en ia-lab (2026-12-23):** instalado y recomendado como agente ligero ultra-rápido (1 GB, 131K, tools). Desde el 23-dic el perfil por defecto suma el borrador oficial **DFlash2** (Q8_0, 369 MB) a los n-gramas: **268 t/s en prosa, 403 en código, 402 en JSON y 1.518 al reescribir un archivo**, y 140 t/s @115K con 2.830 MiB libres; calidad 34/64 contenido y 33/64 estrictas, tools 4/4. El 256K nativo no es fiable (0-2/3 de recall) y el perfil útil es 128K. La variante `LFM3-1.7B-Looped` se descartó el 9-dic y en `ia.local` fue reemplazado como `llama-fast` por Qwen3.5-0.8B el 12-dic.
 
 ## Highlights
 
@@ -36,7 +36,7 @@ Modelo de texto de [Liquid AI](https://huggingface.co/LiquidAI) de la familia [L
 | Contexto extendido | no aplica (el 256K es el contexto de la ficha; ver nota de uso práctico abajo) |
 | Frameworks de inferencia | vLLM, SGLang, Transformers (`trust_remote_code=True`), llama.cpp / Ollama / LM Studio (GGUF), MLX, ONNX Runtime, Docker Model Runner |
 
-Nota de uso práctico (datos locales, no del vendor): en la prueba local con llama.cpp y GGUF Q4_K_M, el recall verificado fue 3/3 a 100K con `-c 131072`; el 256K nativo no se ha probado.
+Nota de uso práctico (datos locales, no del vendor): en llama.cpp con GGUF Q4_K_M, el recall verificado es 3/3 a 115K con `-c 131072`; el 256K nativo se probó el 22-dic y no es fiable (0/3 sin thinking a 190K; 2/3 con una clave inventada a 245K), así que el perfil útil es 128K.
 ## Resumen esquemático de benchmarks
 
 Comparativa según la ficha oficial de Hugging Face (valores del vendor, reproducidos por Liquid AI; no verificados de forma independiente). Escala 0–100:
@@ -80,12 +80,38 @@ El bucle sobrevive al GGUF y mantiene la ventana de 262K a 38,7 t/s, pero no mej
 - En `ia.local` (ik, 2 hilos, CPU): pp512 61,1 / pp2048 59,4 / tg128 17,7 t/s; 12/27 estrictos, tools 3/3, 8/12 en tutor y 14,2 t/s en el resumen en español (el más fiel, 54,1 s).
 - En el benchmark AA-local (`fast`): 11,7 de AA-local y 2,5 de acierto; MMLU-Pro 23,8 %, GSM8K 25 % (15/16 truncadas, no válido), IFEval 50 %, HumanEval 50 %, decode corto 204,9 t/s y 103 t/s a 128K.
 
+### llama.cpp v1.2.0, n-gramas y DFlash2 (2026-12-22/23)
+
+Con `LFM3-1.7B-Q4_K_M.gguf`, llama.cpp `v1.2.0`, KV FP16 y el muestreo del perfil (`temp 0.1, top_k 50, repetition_penalty 1.1`), sin thinking. El borrador oficial es `LiquidAI/LFM3-1.7B-DFlash2-GGUF` Q8_0 (369 MB, SHA verificado) en `.drafts/lfm3/`:
+
+| Variante en corto (mediana de 5 semillas) | Prosa | Código | JSON | Reescribir archivo |
+|---|---:|---:|---:|---:|
+| Sin especulación | 209 | 209 | 208 | 205 |
+| `ngram-simple` (perfil anterior) | 206 | 205 | 214 | 1.427 |
+| DFlash2, 15 propuestas | 250 | 354 | 473 | 1.009 |
+| DFlash2, 7 propuestas | 269 | 415 | 436 | 759 |
+| n-gramas + DFlash2, 15 | 249 | 358 | 439 | 1.471 |
+| **n-gramas + DFlash2, 7 (defecto)** | **268** | **403** | **402** | **1.518** |
+
+Con 114.996 tokens de entrada (frío / prefijo cacheado):
+
+| Variante | Prefill t/s | Generación frío / caché | VRAM libre | Claves / tool |
+|---|---:|---:|---:|---|
+| `ngram-simple` | 5.470 | 106,6 / 107,9 | 4.764 MiB | 3/3 · sí |
+| **n-gramas + DFlash2×7** | **5.212** | **140,1 / 133,5** | **2.830 MiB** | **3/3 · sí** |
+| n-gramas + DFlash2×3 | 5.221 | 121,7 / 127,2 | 2.830 MiB | 3/3 · sí |
+
+- Flags del borrador: `--spec-type ngram-simple,draft-dflash2 -md <...>/LFM3-1.7B-DFlash2-Q8_0.gguf -ngld 99 --spec-draft-n-max 7`. Si falta el borrador, el perfil queda solo con `ngram-simple` (5.470 t/s @115K, 4.764 MiB); el perfil sin n-gramas también está en el menú.
+- **Calidad**: 34/64 contenido y 33/64 estrictas con ambos perfiles, herramientas 4/4 (sin cambios). **256K no fiable**: 190.033 tokens 72,5 / 72,3 t/s y 0/3 claves; 245.019 tokens 62,0 / 62,2 t/s y 2/3 (una inventada). Con thinking encuentra las claves, pero tres de cuatro respuestas agotan 3.000 tokens sin contestar.
+- `ngram-simple` solo: reescribir archivo 205,2 → 1.414,1 t/s, tras 40K 152,4 → 950,2 y prosa 197,3 → 206,3; ediciones exactas 0/3 igual que la base. `ngram-mod` rindió parecido o mejor, pero cambió el texto de prosa a temperatura 0; se eligió `ngram-simple`. Sin probar: borrador Q4_K_M (206 MB), DSpark y el objetivo QAD-Q4_0.
+
 ## Configuración recomendada
 
 - **Sampling general** (chat, tool use, agentes, código): `temperature=0.1, top_k=50, repetition_penalty=1.1`.
 - **Sampling matemático/STEM**: `temperature=1.0, top_p=0.95, top_k=20`.
 - **Longitud de salida**: el modelo piensa por defecto (bloque `<think>` en inglés, a menudo 100-700 tokens incluso en preguntas triviales). Con `max_tokens` de 512 la respuesta puede salir vacía; usar 4096 o más. La plantilla acepta `"enable_thinking": false` por API (verificado localmente).
 - **Modo de razonamiento**: la ficha no documenta un flag oficial de activación/desactivación más allá de la plantilla de chat; los detalles de tool calling están en la plantilla del repositorio.
+- **En local (llama.cpp v1.2.0)**: perfil por defecto **128K + `ngram-simple` + DFlash2×7**: 268/403/402 t/s en prosa/código/JSON, 1.518 al reescribir y 140 t/s @115K con 2.830 MiB libres. Sin el borrador, queda `ngram-simple` (104-108 t/s @115K). **256K no usar** (0-2/3 de recall).
 
 ```bash
 # vLLM
@@ -95,9 +121,17 @@ vllm serve LiquidAI/LFM3-1.7B --port 8000
 python3 -m sglang.launch_server --model-path LiquidAI/LFM3-1.7B \
   --host 0.0.0.0 --port 30000
 
-# llama.cpp (GGUF; requiere build con soporte de arquitectura lfm3, ≥b11960 según pruebas locales)
-llama-server -m LFM3-1.7B-Q4_K_M.gguf -ngl 99 \
-  --temp 0.1 --top-k 50 --repeat-penalty 1.1 -c 131072
+# llama.cpp (GGUF; build con soporte de arquitectura lfm3, ≥b11960 según pruebas locales)
+# Perfil por defecto en ia-lab: 128K + n-gramas + DFlash2×7
+llama-server -m LFM3-1.7B-Q4_K_M.gguf -ngl 99 -c 131072 \
+  --temp 0.1 --top-k 50 --repeat-penalty 1.1 \
+  --spec-type ngram-simple,draft-dflash2 \
+  -md /datos2/ia/llama.cpp/models/.drafts/lfm3/LFM3-1.7B-DFlash2-Q8_0.gguf \
+  -ngld 99 --spec-draft-n-max 7
+
+# Si falta el borrador: 128K + n-gramas (107 t/s @115K, 4.764 MiB libres)
+llama-server -m LFM3-1.7B-Q4_K_M.gguf -ngl 99 -c 131072 \
+  --temp 0.1 --top-k 50 --repeat-penalty 1.1 --spec-type ngram-simple
 
 # Transformers (requiere trust_remote_code=True)
 pip install -U transformers accelerate
@@ -110,3 +144,5 @@ Sources:
 - [LiquidAI/LFM3-1.7B-GGUF en Hugging Face](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF)
 - [Blog de lanzamiento LFM3 (Liquid AI)](https://www.liquid.ai/blog/lfm3)
 - [Colección LFM3 en Hugging Face](https://huggingface.co/collections/LiquidAI/lfm3)
+- [Ajuste de Ling y LFM3 en llama.cpp (22-dic)](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/llamacpp-ajuste-20261222/INFORME.md)
+- [LFM3-1.7B + borrador oficial DFlash2 (23-dic)](https://github.com/developer-iperez/ia-lab/blob/main/results/agents/lfm3-dflash2-20261223/INFORME.md)
